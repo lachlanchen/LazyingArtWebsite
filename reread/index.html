@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>On a second reading · LazyingArt</title>
+  <meta name="description" content="What did you notice the second time you read a book? Write two lines and keep them as a picture.">
+  <link rel="canonical" href="https://lazying.art/reread/">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/reread/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/reread/zh.html">
+  <meta property="og:title" content="Which book felt different the second time?">
+  <meta property="og:description" content="What did you notice the second time you read a book? Write two lines and keep them as a picture.">
+  <meta property="og:url" content="https://lazying.art/reread/">
+  <meta property="og:image" content="https://lazying.art/reread/sample.png">
+  <meta property="og:image:alt" content="Pride and Prejudice · Which daughter will the rich new neighbour marry? Hang on. Did anyone ask him if he wants to get married?">
+  <link rel="icon" href="/logos/apps/bunko.png">
+  <link rel="stylesheet" href="card.css">
+  <script type="module" src="card.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="/try/">Pocket book club</a><a href="zh.html" lang="zh-Hant">繁體中文</a></header>
+  <main>
+    <h1>Which book felt different the second time?</h1>
+    <div class="spread">
+      <figure id="preview" tabindex="-1">
+        <img id="picture" alt="Pride and Prejudice · Which daughter will the rich new neighbour marry? Hang on. Did anyone ask him if he wants to get married?" width="1080" height="1350" src="sample.png">
+        <figcaption id="caption">Example · Two questions inspired by chapter one</figcaption>
+      </figure>
+      <div class="story">
+        <fieldset id="editor" hidden>
+          <legend>Make your own card</legend>
+          <p>Try the same scene twice. Who did you side with the first time? Who gets your vote now?</p>
+        <label>Book title<input id="title" maxlength="44" placeholder="Pride and Prejudice" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>First read<input id="then" maxlength="78" placeholder="Which daughter will the rich new neighbour marry?" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>Second read<input id="now" maxlength="78" placeholder="Hang on. Did anyone ask him if he wants to get married?" dir="auto" autocomplete="off" spellcheck="false"></label>
+          <div class="actions">
+            <a id="save" download="reading-card.png" class="primary">Save picture</a>
+            <button type="button" id="copy">Copy text</button>
+            <a href="#preview" class="up">View card ↑</a>
+          </div>
+          <p id="message" role="status"></p>
+          <textarea hidden id="manual" rows="6" readonly aria-label="Text to copy"></textarea>
+          <small>Free, no login. This page keeps your words in this tab only. Save before leaving or switching languages. On mobile you can also hold the picture to save it.</small>
+        </fieldset>
+        <p id="fallback">Try the two prompts on paper or in a note. To make a picture here, turn on JavaScript.</p>
+        <div class="note">
+          <h2>Leave a note for your next read</h2>
+          <p>Paste the lines into your notes and add the page number. When you come back, add a third line.</p>
+          <p><a href="https://aimemo.lazying.art/">Open AiMemo ↗</a> · Text notes are free on the web after sign-in. <a href="/aimemo-plans/">Optional AI plans</a></p>
+          <div class="stores"><a href="https://apps.apple.com/app/id6757573920">App Store · paid</a><a href="https://play.google.com/store/apps/details?id=art.lazying.aimemo">Google Play</a></div>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <h2>Who wants a wedding?</h2>
+      <p>Read the opening of Jane Austen’s Pride and Prejudice. The first sentence tells you what the new neighbour supposedly wants. The second tells you who decided for him.</p>
+      <a href="https://lachlan.lazying.art/Bunko/?book=pride-and-prejudice">Read free in Bunko ↗</a>
+      <small>English with AI-generated Chinese and Japanese translations. Our card is a reading prompt. <a href="https://www.gutenberg.org/ebooks/1342">Project Gutenberg edition</a></small>
+    </aside>
+  </main>
+  <footer><a href="/">LazyingArt</a> · We make AiMemo and Bunko. Prices and availability vary by region.</footer>
+</body>
+</html>

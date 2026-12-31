@@ -1,0 +1,52 @@
+:root{
+  --ink:#1a3d39;
+  --paper:#fffaf0;
+  --edge:#c7c5b4;
+  --accent:#983923;
+  --serif: Georgia,"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif;
+  font:1.02rem/1.5 system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:65rem;margin:auto;padding:0 clamp(1rem,4vw,3.25rem) 2rem;overflow-wrap:anywhere}
+header,.actions,.stores{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--edge);padding:.75rem 0}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #9f4123;outline-offset:4px}
+.brand,h1,h2,legend{font-family:var(--serif);font-weight:700;line-height:1.17}
+.brand{font-size:1.35rem;color:inherit;letter-spacing:-.045em;text-decoration:none}
+h1{font-size:clamp(2.1rem,4.5vw,3.1rem);letter-spacing:-.038em;text-wrap:balance;margin:1.2rem 0 1.5rem}
+h2,legend{font-size:1.37rem;padding:0;margin:0;letter-spacing:-.018em}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.65rem,4.6vw,3.6rem);align-items:start}
+figure{margin:0;scroll-margin-top:1.25rem}
+#picture{display:block;width:100%;height:auto;box-shadow:0 9px 22px #2c241c23,0 0 0 1px #28180a17}
+figcaption{text-align:center;margin-top:1rem;color:#4e6259;font-size:.92rem}
+.story,fieldset{min-width:0;margin:0;border:0;padding:0}
+p{margin:.55em 0 .85em}
+label{display:block;font-weight:650;margin:.7rem 0}
+input,textarea{display:block;width:100%;font:400 1rem/1.45 system-ui,sans-serif;background:#fffefa;border:1px solid #879788;color:inherit;border-radius:.38rem;margin:.2rem 0 .5rem;padding:.67rem}
+input::placeholder{color:#6a7068;opacity:1}
+.actions,.stores{margin:.95rem 0 .8rem}
+button,.primary,.stores a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;font:600 1rem/1.15 system-ui,sans-serif;padding:.6rem .85rem;border:1px solid var(--ink);border-radius:.4rem;cursor:pointer;color:inherit;background:transparent;text-decoration:none}
+.primary,.stores a{background:var(--ink);color:white}
+.actions .up{display:none}
+button:hover,.primary:hover,.stores a:hover{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+[aria-disabled="true"],:disabled{opacity:.57;pointer-events:none}
+#message{color:var(--accent);font-weight:600}
+#message:empty{margin:0}
+small,footer{display:block;font-size:.92rem;color:#475c56}
+small{margin:.6rem 0}
+.note,aside,footer{padding-top:1.3rem;margin-top:1.3rem;border-top:1px solid var(--edge)}
+.stores a{background:transparent;font-size:.94rem;color:var(--ink)}
+@media(max-width:46rem){
+  body{max-width:29.5rem}
+  .spread{grid-template-columns:1fr;gap:1.4rem}
+  figure{margin:auto;width:min(90%,19rem)}
+  h1{font-size:clamp(1.69rem,6.8vw,2rem);margin:1rem 0}
+  .actions .up{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem}
+  .actions{gap:.55rem}
+  button,.primary{padding:.56rem .68rem}
+}

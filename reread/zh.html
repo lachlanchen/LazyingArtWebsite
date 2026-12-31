@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>再讀一遍 · LazyingArt</title>
+  <meta name="description" content="同一本書，這次讀到哪裡，你的想法變了？寫兩句話，存成一張讀書卡。">
+  <link rel="canonical" href="https://lazying.art/reread/zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/reread/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/reread/zh.html">
+  <meta property="og:title" content="哪本書，第二次讀就不一樣了？">
+  <meta property="og:description" content="同一本書，這次讀到哪裡，你的想法變了？寫兩句話，存成一張讀書卡。">
+  <meta property="og:url" content="https://lazying.art/reread/zh.html">
+  <meta property="og:image" content="https://lazying.art/reread/sample-zh.png">
+  <meta property="og:image:alt" content="傲慢與偏見 · 有錢的新鄰居會娶哪個女兒？ 有人問過他想不想結婚嗎？">
+  <link rel="icon" href="/logos/apps/bunko.png">
+  <link rel="stylesheet" href="card.css">
+  <script type="module" src="card.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="/try/zh.html">口袋讀書會</a><a href="./" lang="en">English</a></header>
+  <main>
+    <h1>哪本書，<wbr>第二次讀就不一樣了？</h1>
+    <div class="spread">
+      <figure id="preview" tabindex="-1">
+        <img id="picture" alt="傲慢與偏見 · 有錢的新鄰居會娶哪個女兒？ 有人問過他想不想結婚嗎？" width="1080" height="1350" src="sample-zh.png">
+        <figcaption id="caption">範例 · 讀完第一章想到的兩個問題</figcaption>
+      </figure>
+      <div class="story">
+        <fieldset id="editor" hidden>
+          <legend>換你寫兩句</legend>
+          <p>想想同一幕。第一次你站在誰那邊？現在呢？</p>
+        <label>書名<input id="title" maxlength="44" placeholder="傲慢與偏見" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>初讀<input id="then" maxlength="78" placeholder="有錢的新鄰居會娶哪個女兒？" dir="auto" autocomplete="off" spellcheck="false"></label>
+        <label>重讀<input id="now" maxlength="78" placeholder="有人問過他想不想結婚嗎？" dir="auto" autocomplete="off" spellcheck="false"></label>
+          <div class="actions">
+            <a id="save" download="reading-card.png" class="primary">存成圖片</a>
+            <button type="button" id="copy">複製文字</button>
+            <a href="#preview" class="up">看卡片 ↑</a>
+          </div>
+          <p id="message" role="status"></p>
+          <textarea hidden id="manual" rows="6" readonly aria-label="可複製的內容"></textarea>
+          <small>免費，免登入。這頁不會上傳或儲存你填的文字。離開或切換語言前，記得先存一份。手機也能試試長按圖片儲存。</small>
+        </fieldset>
+        <p id="fallback">用紙筆或筆記寫下初讀和重讀的想法。若想在這裡製作圖片，請開啟 JavaScript。</p>
+        <div class="note">
+          <h2>寫給下次翻開這本書的你</h2>
+          <p>把兩句話貼進筆記，再補上頁碼。下次翻到同一頁，添上第三句。</p>
+          <p><a href="https://aimemo.lazying.art/">開啟 AiMemo ↗</a> · 登入後可免費用網頁版打字記筆記。 <a href="/aimemo-plans/zh.html">AI 自選方案</a></p>
+          <div class="stores"><a href="https://apps.apple.com/app/id6757573920">App Store · 付費</a><a href="https://play.google.com/store/apps/details?id=art.lazying.aimemo">Google Play</a></div>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <h2>到底誰急著辦婚禮？</h2>
+      <p>翻開珍・奧斯汀的《傲慢與偏見》。第一句說，新鄰居想成家。讀到第二句，才知道是誰替他拿了主意。</p>
+      <a href="https://lachlan.lazying.art/Bunko/?book=pride-and-prejudice">在 Bunko 免費讀原文 ↗</a>
+      <small>英文原著附 AI 生成的中、日譯文。範例卡上的問題是我們的讀後感。 <a href="https://www.gutenberg.org/ebooks/1342">古騰堡計畫電子版</a></small>
+    </aside>
+  </main>
+  <footer><a href="/">LazyingArt</a> · AiMemo 和 Bunko 由我們製作。價格和供應地區以各商店為準。</footer>
+</body>
+</html>
