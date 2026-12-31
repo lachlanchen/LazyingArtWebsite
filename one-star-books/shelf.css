@@ -91,3 +91,8 @@ footer {font-size:.85rem; color:#50625a}
 }
 
 aside p a {display:inline-block}
+#walkthrough {margin-block: 1rem; border: 1px solid var(--edge); border-radius: .8rem; background: var(--paper); padding-inline: .9rem}
+#walkthrough summary {padding-block: .85rem; cursor:pointer; font-weight:650}
+#walkthrough small {display:block; color:#53635a; font-weight:400; margin-top:.3rem}
+#walkthrough[open] {padding-bottom:.9rem}
+#walkthrough video {display:block; width:100%; height:auto; max-width:18rem; background:#122e25; margin-inline:auto}

@@ -61,3 +61,16 @@ for (const [lang, path] of [['en', ''], ['zh-Hant', 'zh.html']]) {
     assert.equal(nodes.review.textContent, books[2].complaint);
   });
 }
+
+test('the walkthrough is optional and labels the clue reveal and translation source', () => {
+  for (const page of ['index.html', 'zh.html']) {
+    const contents = read('one-star-books/' + page);
+    assert.match(contents, /<details id="walkthrough">\s+<summary>.*(?:reveals one answer|會揭曉一題答案).*AI/);
+    assert.match(contents, /<video controls playsinline preload="none".*aria-describedby="guide".*src="reader.mp4"/);
+    assert.doesNotMatch(contents, /autoplay/);
+    assert.match(contents, /https:\/\/lachlan.lazying.art\/Bunko\/\?book=i-am-a-cat/);
+  }
+  const video = readFileSync(new URL('../one-star-books/reader.mp4', import.meta.url));
+  assert.ok(video.length > 0 && video.length < 1024 * 1024);
+  assert.equal(video.subarray(4, 8).toString(), 'ftyp');
+});

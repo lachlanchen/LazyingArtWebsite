@@ -137,3 +137,8 @@ get('again').addEventListener('click', () => {
   get('subject').focus();
 });
 showQuestion();
+
+const demo = get('walkthrough');
+demo.addEventListener('toggle', () => {
+  if (!demo.open) demo.querySelector('video').pause();
+});
