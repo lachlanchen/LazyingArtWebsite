@@ -251,7 +251,7 @@ const html = `<!doctype html>
 const destination = new URL('products/index.html', root);
 // Google cross-site submission requires ownership of every included site.
 // Both LazyingArt and OnlyIdeas domain properties were verified on 2026-09-21.
-const discoveryUrls = [...new Set([canonical, 'https://lazying.art/games/', 'https://platform.lazying.art/', ...catalog.items
+const discoveryUrls = [...new Set([canonical, 'https://lazying.art/aimemo-plans/', 'https://lazying.art/aimemo-plans/zh.html', 'https://lazying.art/games/', 'https://platform.lazying.art/', ...catalog.items
   .filter(item => item.id !== 'games' && (new URL(item.url).hostname === 'lazying.art' || new URL(item.url).hostname.endsWith('.lazying.art') || ['ideas.onlyideas.art', 'westory.onlyideas.art'].includes(new URL(item.url).hostname)))
   .map(item => { const url = new URL(item.url); url.hash = ''; return url.href; })])];
 const discovery = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

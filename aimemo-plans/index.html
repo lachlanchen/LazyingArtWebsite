@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which AiMemo plan fits your notes? · LazyingArt</title>
 <meta name="description" content="Estimate monthly AI replies and compare AiMemo web prices. Manual notes are free on the web. No sign-in or note contents needed for the calculator.">
+<link rel="alternate" hreflang="en" href="https://lazying.art/aimemo-plans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/aimemo-plans/zh.html">
 <link rel="canonical" href="https://lazying.art/aimemo-plans/">
-<style>
-*{box-sizing:border-box}body{margin:auto;padding:28px 18px 56px;max-width:730px;background:#fffaf1;color:#202939;font:17px/1.5 system-ui}header,label,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{justify-content:start;font-weight:700}img{border-radius:12px}a{color:#214b89;text-underline-offset:4px}h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;line-height:1.08;margin-bottom:14px}section{padding:clamp(14px,4vw,28px);border-radius:22px;background:white;border:1px solid #d9d4c9;margin:22px 0}label{margin-bottom:14px;font-weight:600}input{font:inherit;padding:8px;width:6em;border-radius:9px;border:1px solid #6a7482}output{display:block;background:#ffeb9c;border-radius:12px;padding:16px;font-weight:650}.cta{display:inline-block;padding:12px 18px;background:#183d3b;color:white;border-radius:12px;font-weight:700;text-decoration:none}small{display:block;margin-top:10px}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #dedbd2}th:first-child{text-align:left}table{width:100%;border-collapse:collapse;font-size:clamp(13px,3.5vw,16px)}tr.match{background:#ffeb9c}h2{font-size:21px}@media(max-width:380px){td,th{padding:10px 1px}body{padding:18px 10px}}
-</style>
-<header><img src="../logos/apps/aimemo.jpg" width="44" height="44" alt="">AiMemo · <a href="../products/#aimemo">LazyingArt apps</a></header>
+<link rel="stylesheet" href="plans.css">
+<header><img src="../logos/apps/aimemo.jpg" width="44" height="44" alt="">AiMemo · <a href="../products/#aimemo">LazyingArt apps</a><a lang="zh-Hant" href="zh.html">繁體中文</a></header>
 <main>
 <h1>How often do you ask AI about your notes?</h1>
 <p>Imagine a month with 20 reading days. Ask for a summary after each chapter, then a quiz. At two replies a day, that’s 40 replies. Skip the quiz and 20 summaries fit the free plan.</p>
@@ -32,20 +32,5 @@
 <a href="../products/#aimemo">Find the app for your device</a>
 <small>Store downloads may cost extra. Store prices vary by region.</small>
 </main>
-<script>
-const days=document.querySelector('#days'), replies=document.querySelector('#replies');
-const rows=Array.from(document.querySelectorAll('tbody tr'));
-function estimate(){
-  const total=days.valueAsNumber*replies.valueAsNumber;
-  const i=days.validity.valid && replies.validity.valid ? [30,300,1200,Infinity].findIndex(limit=>total<=limit) : -1;
-  rows.forEach((row,j)=>row.classList.toggle('match',j===i));
-  const result=document.querySelector('#result');
-  if(i<0){result.textContent='Enter whole numbers from 0 to 31 days and 0 to 10,000 replies.';return}
-  const [name,,monthly,annual]=Array.from(rows[i].cells,cell=>cell.textContent);
-  const saving=(12*Number(monthly.slice(1))-Number(annual.slice(1))).toFixed(2);
-  result.textContent=total.toLocaleString('en-US')+' replies this month. '+(i===0?'Free covers this estimate.':name+' covers this estimate for '+monthly+' a month. A full year at '+annual+' saves $'+saving+' compared with 12 monthly payments.');
-}
-document.addEventListener('input',estimate);
-estimate();
-</script>
+<script src="plans.js"></script>
 </html>

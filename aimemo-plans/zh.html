@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiMemo 每月 AI 回覆次數與費用試算 · LazyingArt</title>
+<meta name="description" content="用每月閱讀天數和每天提問次數，估算 AiMemo 網頁版費用。試算不用登入，也不用上傳筆記。">
+<link rel="alternate" hreflang="en" href="https://lazying.art/aimemo-plans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/aimemo-plans/zh.html">
+<link rel="canonical" href="https://lazying.art/aimemo-plans/zh.html">
+<link rel="stylesheet" href="plans.css">
+<header><img src="../logos/apps/aimemo.jpg" width="44" height="44" alt="">AiMemo · <a href="../products/#aimemo">所有應用程式</a><a lang="en" href="./">English</a></header>
+<main>
+<h1>每天讀完書問 AI 一題，免費額度夠用嗎？</h1>
+<p>假設你一個月讀 20 天，每天請 AI 出一道題，再請它看一次答案，合計 40 次回覆。如果自己翻書核對答案，就只用到 20 次，免費方案就夠了。</p>
+<section aria-label="試算費用">
+<label>這個月有幾天會用 AI？ <input type="number" min="0" max="31" value="20" id="days" required></label>
+<label>這些日子每天用幾次 AI 回覆？ <input type="number" min="0" max="10000" value="2" id="replies" required></label>
+<output id="result" for="days replies">可直接查閱下表，或開啟 JavaScript 試算。</output>
+<small>試算只在瀏覽器內進行，不用上傳筆記。</small>
+</section>
+<h2>AiMemo 網頁版費用（美元）</h2>
+<table><thead><tr><th>方案</th><th>每月<br>回覆次數</th><th>月繳</th><th>年繳</th></tr></thead>
+<tbody>
+<tr><th>免費</th><td>30</td><td>$0</td><td>$0</td></tr>
+<tr><th>Personal</th><td>300</td><td>$2.99</td><td>$28.70</td></tr>
+<tr><th>Creator</th><td>1,200</td><td>$9.99</td><td>$95.90</td></tr>
+<tr><th>Entrepreneur</th><td>無月上限</td><td>$12.99</td><td>$124.70</td></tr>
+</tbody></table>
+<p>在網頁版打字記筆記免費。AI 回覆額度按世界協調時間（UTC）每月重設。年繳方案一次付清全年費用，額度仍按月計算。</p>
+<a class="cta" href="https://aimemo.lazying.art/">開啟 AiMemo 網頁版 →</a>
+<p>登入後，前往「<strong>設定 → 您的方案</strong>」查看用量和訂閱選項。購買前請確認續訂條款及實際價格。</p>
+<a href="../products/#aimemo">選擇適合你裝置的版本</a>
+<small>從應用程式商店下載可能另需付費，價格因地區而異。</small>
+</main>
+<script src="plans.js"></script>
+</html>
