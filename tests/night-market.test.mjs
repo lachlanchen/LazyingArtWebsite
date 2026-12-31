@@ -53,3 +53,13 @@ test('Credits the public prompt and uses local export without sending or storing
   assert.ok(js.includes("ticket.toDataURL('image/png')"));
   assert.doesNotMatch(js,/localStorage|sessionStorage|indexedDB|sendBeacon|fetch\(|XMLHttpRequest|innerHTML/);
 });
+
+test('Both club editions lead to the sketchpad and keep the drawing open on outward navigation',()=>{
+  for(const page of ['index.html','zh.html']) {
+    const club=read('../try/'+page);
+    assert.ok(club.includes('href="/night-market/"'));
+    assert.ok(club.includes('id="aimemo"'));
+  }
+  assert.ok(read('../discovery-sitemap.xml').includes('<loc>https://lazying.art/night-market/</loc>'));
+  assert.ok(read('index.html').includes('href="/try/zh.html#aimemo" target="_blank" rel="noreferrer"'));
+});
