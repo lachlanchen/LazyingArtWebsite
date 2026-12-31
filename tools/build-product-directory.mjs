@@ -177,7 +177,7 @@ const card = item => {
   const group = catalog.groups.find(group => group.id === item.group);
   const projectMark = item.icon ? `<img class="app-icon" src="../logos/apps/${escape(item.icon)}" alt="" width="80" height="80" loading="lazy">` : `<span class="project-mark" aria-hidden="true">${escape(item.name.slice(0, 1))}</span>`;
   const primaryLink = item.preview || item.webApp === item.url || item.storeLinks?.some(link => link.url === item.url) ? '' : `<a href="${escape(item.url)}">${escape(item.action)} <span aria-hidden="true">↗</span></a>`;
-  const secondaryLinks = `${primaryLink}${item.id === 'aimemo' ? '<a class="source-link" href="../aimemo-plans/">Compare AI plans</a>' : ''}${item.storyUrl ? `<a class="source-link" href="${escape(item.storyUrl)}">Read the story</a>` : ''}${item.repository ? `<a class="source-link" href="${escape(item.repository)}">Source: ${escape(item.repository.split('/').at(-1))}</a>` : ''}${(item.referenceLinks || []).map(link => `<a class="source-link" href="${escape(link.url)}">${escape(link.label)}</a>`).join('')}`;
+  const secondaryLinks = `${primaryLink}${item.id === 'bunko' ? '<a class="source-link" href="../one-star-books/">Guess the book</a>' : ''}${item.id === 'aimemo' ? '<a class="source-link" href="../aimemo-plans/">Compare AI plans</a>' : ''}${item.storyUrl ? `<a class="source-link" href="${escape(item.storyUrl)}">Read the story</a>` : ''}${item.repository ? `<a class="source-link" href="${escape(item.repository)}">Source: ${escape(item.repository.split('/').at(-1))}</a>` : ''}${(item.referenceLinks || []).map(link => `<a class="source-link" href="${escape(link.url)}">${escape(link.label)}</a>`).join('')}`;
   return `<article id="${escape(item.id)}" class="product-card ${design ? `app-card tone-${design[1]}` : 'project-card'}${spotlight ? ' spotlight' : ''}${item.film ? ' has-film' : ''}" data-product data-category="${escape(item.group)}"${design ? ' data-app' : ''}>
       <div class="card-content">
         <div class="card-top">${design ? `<img class="app-icon" src="../logos/apps/${design[0]}" alt="" width="80" height="80" loading="lazy">` : projectMark}<span class="card-label">${design ? (item.id === 'lightmind-agent' ? 'Companion brand' : 'LazyingArt app') : escape(group.name)}</span><span class="card-spark" aria-hidden="true">↗</span></div>
@@ -251,7 +251,7 @@ const html = `<!doctype html>
 const destination = new URL('products/index.html', root);
 // Google cross-site submission requires ownership of every included site.
 // Both LazyingArt and OnlyIdeas domain properties were verified on 2026-09-21.
-const discoveryUrls = [...new Set([canonical, 'https://lazying.art/aimemo-plans/', 'https://lazying.art/aimemo-plans/zh.html', 'https://lazying.art/games/', 'https://platform.lazying.art/', ...catalog.items
+const discoveryUrls = [...new Set([canonical, 'https://lazying.art/one-star-books/', 'https://lazying.art/one-star-books/zh.html', 'https://lazying.art/aimemo-plans/', 'https://lazying.art/aimemo-plans/zh.html', 'https://lazying.art/games/', 'https://platform.lazying.art/', ...catalog.items
   .filter(item => item.id !== 'games' && (new URL(item.url).hostname === 'lazying.art' || new URL(item.url).hostname.endsWith('.lazying.art') || ['ideas.onlyideas.art', 'westory.onlyideas.art'].includes(new URL(item.url).hostname)))
   .map(item => { const url = new URL(item.url); url.hash = ''; return url.href; })])];
 const discovery = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

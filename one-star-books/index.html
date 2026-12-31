@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the book from a one-star review · Bunko</title>
+<meta name="description" content="Six fictional characters have a complaint. Can you name their books? Guess from an imaginary one-star review, then read the story in English, Chinese or Japanese.">
+<link rel="canonical" href="https://lazying.art/one-star-books/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/one-star-books/zh.html">
+<link rel="alternate" hreflang="en" href="https://lazying.art/one-star-books/">
+<link rel="icon" href="/logos/apps/bunko.png">
+<link rel="stylesheet" href="shelf.css">
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<header><a href="/products/#bunko"><img src="/logos/apps/bunko.png" width="34" height="34" alt="">Bunko</a><a id="switch" title="Start this round in Traditional Chinese" lang="zh-Hant" href="zh.html">繁體中文</a></header>
+<main>
+  <h1>Guess the book</h1>
+  <p class="intro">Six characters left one-star reviews. Which stories are they from?</p>
+  <noscript>To play, enable JavaScript. You can also <a href="https://lachlan.lazying.art/Bunko/">browse the books</a> without playing.</noscript>
+  <section id="desk" hidden aria-labelledby="subject">
+    <div class="receipt">
+      <div class="line"><span id="count"></span><span class="star" aria-label="One star out of five">★☆☆☆☆</span></div>
+      <h2 id="subject" tabindex="-1"></h2>
+      <p id="review"></p>
+      <button id="copy" type="button">Copy this clue</button><span id="status" role="status"></span>
+      <textarea hidden readonly aria-label="Clue and link to copy"></textarea>
+    </div>
+    <div id="choices" role="group" aria-label="Choose a book"></div>
+    <section id="answer" hidden aria-labelledby="verdict">
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="notes"></p>
+      <div class="actions"><button id="next" type="button"></button><a id="reader" target="_blank" rel="noopener noreferrer">Read online ↗</a></div>
+    </section>
+  </section>
+  <section id="finish" hidden aria-labelledby="score">
+    <h2 id="score" tabindex="-1"></h2>
+    <p>Try one more with a friend. Pick a scene you both know. What would the villain ask for a refund on?</p>
+    <ul></ul><button id="again" type="button">Play again</button>
+  </section>
+  <aside aria-labelledby="shelf">
+    <h2 id="shelf">Read the story in Bunko</h2>
+    <p>Switch between English, Chinese and Japanese. <a href="https://lachlan.lazying.art/Bunko/" target="_blank" rel="noopener noreferrer">Browse online for free ↗</a></p>
+    <p>Want to download books for your commute? The apps are paid downloads. Check the price in your region.</p>
+    <div class="stores"><a href="https://apps.apple.com/app/id6815137919" target="_blank" rel="noopener noreferrer">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+  </aside>
+</main>
+<footer>Original jokes by <a href="/">LazyingArt</a>. The reviews are imaginary and may give away plot details.</footer>
+</body>
+</html>

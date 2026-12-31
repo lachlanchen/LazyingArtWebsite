@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一星負評猜書名 · Bunko 文庫</title>
+<meta name="description" content="六位書中人物寫了一星負評，你能猜中幾本？猜完可以打開文庫，用中文、英文或日文讀故事。">
+<link rel="canonical" href="https://lazying.art/one-star-books/zh.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/one-star-books/zh.html">
+<link rel="alternate" hreflang="en" href="https://lazying.art/one-star-books/">
+<link rel="icon" href="/logos/apps/bunko.png">
+<link rel="stylesheet" href="shelf.css">
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<header><a href="/products/#bunko"><img src="/logos/apps/bunko.png" width="34" height="34" alt="">Bunko</a><a id="switch" title="從這一題開始玩英文版" lang="en" href="./">English</a></header>
+<main>
+  <h1>一星負評猜書名</h1>
+  <p class="intro">六位書中人物都只給一顆星。看他們抱怨的事，猜猜看是哪本書。</p>
+  <noscript>請開啟 JavaScript 玩猜書遊戲，也可以<a href="https://lachlan.lazying.art/Bunko/">直接逛書庫</a>。</noscript>
+  <section id="desk" hidden aria-labelledby="subject">
+    <div class="receipt">
+      <div class="line"><span id="count"></span><span class="star" aria-label="五顆星給一顆">★☆☆☆☆</span></div>
+      <h2 id="subject" tabindex="-1"></h2>
+      <p id="review"></p>
+      <button id="copy" type="button">複製這一題</button><span id="status" role="status"></span>
+      <textarea hidden readonly aria-label="可複製的題目與連結"></textarea>
+    </div>
+    <div id="choices" role="group" aria-label="選一本書"></div>
+    <section id="answer" hidden aria-labelledby="verdict">
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="notes"></p>
+      <div class="actions"><button id="next" type="button"></button><a id="reader" target="_blank" rel="noopener noreferrer">線上讀這本 ↗</a></div>
+    </section>
+  </section>
+  <section id="finish" hidden aria-labelledby="score">
+    <h2 id="score" tabindex="-1"></h2>
+    <p>換你出題。想一個你和朋友都熟悉的故事，裡面的反派會為了什麼事要求退錢？</p>
+    <ul></ul><button id="again" type="button">再玩一次</button>
+  </section>
+  <aside aria-labelledby="shelf">
+    <h2 id="shelf">用 Bunko 文庫讀故事</h2>
+    <p>這六本都能切換中文、英文和日文。<a href="https://lachlan.lazying.art/Bunko/" target="_blank" rel="noopener noreferrer">免費逛網頁版 ↗</a></p>
+    <p>想先把書下載好，通勤時離線讀？App 需付費下載，價格以當地商店為準。</p>
+    <div class="stores"><a href="https://apps.apple.com/app/id6815137919" target="_blank" rel="noopener noreferrer">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko" target="_blank" rel="noopener noreferrer">Google Play ↗</a></div>
+  </aside>
+</main>
+<footer>猜書遊戲由 <a href="/">LazyingArt</a> 創作。題目是虛構的評論，可能會透露部分情節。</footer>
+</body>
+</html>

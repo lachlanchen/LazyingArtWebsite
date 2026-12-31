@@ -80,7 +80,7 @@
       "url": "https://oracle.lazying.art/",
       "repository": "https://github.com/lachlanchen/LazyOracle",
       "kind": "Android · web app",
-      "description": "Explore tarot, the I Ching and BaZi for cultural reflection. Try the free BaZi summary on the web. Unsure of the birth hour? Select “I do not know the birth time” instead of guessing. One optional US$4.99 web report sends your birth details and optional question to Tianji Cloud. No subscription. Export your report before clearing browser data.",
+      "description": "Explore tarot, the I Ching and BaZi for cultural reflection. Try the free BaZi summary on the web. Unsure of the birth hour? Select “I do not know the birth time” instead of guessing. An optional paid web report sends your birth details and optional question to Tianji Cloud. No subscription. Export your report before clearing browser data.",
       "action": "Explore LazyOracle",
       "featured": false,
       "storeLinks": [
@@ -458,7 +458,7 @@
       "url": "https://musia.lazying.art/",
       "repository": "https://github.com/lachlanchen/Musia",
       "kind": "Mac & Android",
-      "description": "Try First Pulse. Count one, two, three, four. Strum Em on one, then Am on the next one. Slow down and loop a tricky phrase without changing pitch. Follow pinyin or furigana, try Do Re Mi listening quizzes, or set the 40–160 BPM metronome. US$2.99 per platform in the US. Local prices vary. Android 0.1.2 and Mac 0.1.2 are available. Mac requires macOS 14 or later.",
+      "description": "Try First Pulse. Count one, two, three, four. Strum Em on one, then Am on the next one. Slow down and loop a tricky phrase without changing pitch. Follow pinyin or furigana, try Do Re Mi listening quizzes, or set the 40–160 BPM metronome. Each platform is a separate paid download. Local prices vary. Android 0.1.2 and Mac 0.1.2 are available. Mac requires macOS 14 or later.",
       "action": "Explore music practice",
       "storeLinks": [
         {"store": "mac-app-store", "url": "https://apps.apple.com/us/app/musia-learn-music-guitar/id6816265930?mt=12", "device": "Mac"},
