@@ -18,12 +18,22 @@ for (const [lang,file] of [['en',''],['zh-Hant','zh.html']]) {
     assert.ok(read('discovery-sitemap.xml').includes('<loc>'+url+'</loc>'));
     assert.doesNotMatch(page,/<(script|iframe|input|form|object)\b|on(click|load|submit)=/i);
     assert.ok(page.includes('class="switch" href="'+(file?'./':'zh.html')+'"'));
-    assert.equal((page.match(/<details>/g)||[]).length,3);
-    assert.equal((page.match(/<summary>/g)||[]).length,3);
+    assert.equal((page.match(/<details\b/g)||[]).length,4);
+    assert.equal((page.match(/<summary>/g)||[]).length,4);
     const ids=[...page.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length);
     for(const [,id] of page.matchAll(/(?:href="#|aria-labelledby=")([^"]+)"/g))assert.ok(ids.includes(id));
     for(const [,src] of page.matchAll(/<img src="\/([^"]+)"/g))assert.ok(read(src).length);
+  });
+  test(lang+' Monkey King question leads to both exact passages and the existing offline app', () => {
+    const note=page.match(/<details id="wukong">([\s\S]*?)<\/details>/)?.[1] || '';
+    assert.ok(note.includes('href="https://lachlan.lazying.art/Bunko/?book=journey-to-the-west"'));
+    assert.match(note,/58 回看第 6 段|chapter 58, paragraph 6/);
+    assert.match(note,/34 回第 26 段|chapter 34, paragraph 26/);
+    assert.match(note,/者行孫|Zhe Xingsun/);
+    assert.match(note,/AI 生成|AI translations/);
+    assert.match(note,/href="#bunko-download">[^<]*(付費|paid)/);
+    assert.match(page,/id="bunko-download">\s*<h3>.*Bunko<\/h3>/);
   });
   test(lang+' answers, regional stores, prices and original discussion stay linked', () => {
     const sections=page.match(/<section [\s\S]+?<\/section>/g);

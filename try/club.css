@@ -41,7 +41,8 @@ blockquote{margin:.8rem 0 .55rem;font-size:clamp(1.2rem,4.8vw,1.48rem);line-heig
 details{border-bottom:1px dashed var(--line);margin-bottom:.96rem}
 details[open]{padding-bottom:1rem}
 summary{cursor:pointer;min-height:48px;font-weight:650;padding:.8rem 0;color:var(--accent)}
-details p:first-of-type{margin-top:0}
+details p:first-of-type{margin-top:.45rem}
+#wukong small a{display:block;min-height:44px;padding:.68rem 0 .2rem}
 small{display:block;color:#465c55;margin-top:.45rem}
 .app{padding-top:1.2rem;font-size:.95rem}
 .app p{margin:.6rem 0 .95rem}
