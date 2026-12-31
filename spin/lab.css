@@ -1,0 +1,79 @@
+:root{
+  --cream:#fff8e6;
+  --sky:#062e38;
+  --pale:#b4ccd0;
+  --first:#88edc0;
+  --later:#f9cf77;
+  --out:#ff9f8a;
+  --line:#47747d;
+  font:1.03rem/1.5 system-ui, sans-serif;
+  color:#072c33;
+  background:#f4f0e3;
+  font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:45rem;padding:0 clamp(.85rem,4vw,2.5rem) 3rem;overflow-wrap:anywhere}
+a{color:#155751;font-weight:650;text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #b24e18;outline-offset:4px}
+header,header span,.labels,.scale,.buttons,.bar,.split,.links{display:flex;align-items:center;gap:.5rem}
+header{padding:.85rem 0 .5rem;border-bottom:1px solid #bec2ae;justify-content:space-between}
+header a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem}
+header span a{font:700 1.25rem Georgia,serif;letter-spacing:-.05em;text-decoration:none}
+header span{font-size:.83rem}
+h1,h2{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif;line-height:1.11;letter-spacing:-.027em;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3rem);margin:1.14rem 0 .72rem}
+h2{font-size:1.58rem;margin:0 0 .75rem}
+:lang(zh-Hans) :is(h1,h2){line-height:1.26;letter-spacing:0}
+:lang(zh-Hans) p{line-height:1.65}
+p{margin:.65rem 0}
+.lab{background:var(--sky);color:var(--cream);padding:clamp(.9rem,4vw,1.6rem);border-radius:1.35rem;margin:1.1rem 0 1.4rem;box-shadow:0 .29rem 0 #b7c4b1}
+.lab:focus-within{box-shadow:0 .29rem 0 #708a78}
+fieldset{border:0;margin:0;min-width:0;padding:0}
+.split{justify-content:space-between}
+svg{width:clamp(107px,33vw,160px);height:auto;flex:none}
+#needle{color:var(--first)}
+.gauge{flex:1;min-width:0;text-align:right;font-size:.96rem}
+#theta{display:block;font-size:1.8rem;letter-spacing:-.06em;color:var(--first);font-weight:700}
+.gauge span{display:block;color:var(--pale);margin-top:.3rem;font-size:.88rem}
+input{margin:0;height:44px;width:100%;accent-color:var(--first);cursor:pointer}
+.scale{color:var(--pale);font-size:.82rem;justify-content:space-between;margin-top:-.4rem}
+.buttons{margin:.62rem 0 1rem;gap:.37rem}
+button{font:inherit;font-weight:630;min-width:0;flex:1 1 0;min-height:44px;background:#133e47;color:var(--cream);border:1px solid var(--line);border-radius:.6rem;cursor:pointer}
+button[aria-pressed=true]{color:#092f37;background:var(--first)}
+button:hover{border-color:white}
+:is(input,button):focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.labels{align-items:baseline;justify-content:space-between;font-weight:650;border-top:1px solid var(--line);padding:.75rem 0 .25rem}
+.labels strong{font-size:clamp(1.85rem,7vw,2.28rem);line-height:1.1;letter-spacing:-.035em}
+.bar{display:flex;gap:0;height:1.15rem;overflow:hidden;border-radius:.32rem}
+.bar i{height:100%}
+#first-bar{width:50%;background:var(--first)}
+#second-bar{width:25%;background:var(--later)}
+#neither-bar{width:25%;background:var(--out)}
+dl{margin:.84rem 0 0;font-size:.94rem}
+dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;padding:.12rem 0}
+dt::before{content:"";display:inline-block;width:.65rem;height:.65rem;margin-right:.55rem;background:currentColor;border-radius:50%}
+dt{color:var(--first)}
+dl div:nth-of-type(2) dt{color:var(--later)}
+dl div:last-child dt{color:var(--out)}
+dd{margin:0;font-weight:650}
+#explain{color:#d8e7e5;border-top:1px dashed #537b80;padding-top:.72rem;margin:.9rem 0 0}
+.details{margin:1.4rem 0}
+details{padding:0 .1rem;margin:.45rem 0;border-bottom:1px solid #b8baa9}
+summary{font-weight:700;min-height:48px;padding:.65rem 0;cursor:pointer}
+.code{font:1.19rem/1.65 Georgia,serif;text-align:center;background:#fffaf0;border-radius:12px;padding:.7rem}
+aside{border-radius:1rem;padding:clamp(1rem,4vw,1.4rem);background:#fffbf0;margin:1.6rem 0 .8rem;border:1px solid #d3d0c2}
+aside small{display:block;margin:.75rem 0}
+.links{flex-wrap:wrap;gap:.5rem}
+.links a{display:flex;flex:1 0 auto;min-height:44px;align-items:center;justify-content:center;text-align:center;border:1px solid currentColor;border-radius:12px;padding:.55rem .7rem;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links.primary a{background:var(--sky);color:var(--cream)}
+footer{font-size:.87rem;color:#3e5150}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media (max-width:369px){
+  header span{gap:.32rem;font-size:.75rem}
+  .lab{padding:.78rem}
+  .gauge{font-size:.86rem}
+  dl{font-size:.86rem}
+  button{padding:3px}
+}
+@media(forced-colors:active){.lab,.bar i{border:1px solid}}

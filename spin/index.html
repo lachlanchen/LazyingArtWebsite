@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two chances for one spin · LazyingArt</title>
+  <link rel="canonical" href="https://lazying.art/spin/">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/spin/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/spin/zh.html">
+  <meta name="description" content="Turn the first detector and see why flipping it all the way over can give everyone a second chance.">
+  <meta property="og:title" content="Two chances for one spin">
+  <meta property="og:description" content="Turn the first detector and see why flipping it all the way over can give everyone a second chance.">
+  <meta property="og:url" content="https://lazying.art/spin/">
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<header><span><a href="/">LazyingArt</a> / Physics</span><a class="switch" href="zh.html" lang="zh-Hans">简体中文</a></header>
+<main>
+  <h1>Can everyone miss the first time and still pass?</h1>
+  <p>Prepare each spin-½ particle pointing up. One <strong>+</strong> is enough to pass. Only particles that get <strong>−</strong> go to the second detector. Its arrow always points up.</p>
+  <p>Turn the first arrow. It shows which end of the detector counts as <strong>+</strong>. Try 90°, then 180°.</p>
+  <section class="lab" aria-label="Two chances for one spin">
+    <fieldset id="controls" disabled>
+      <legend class="sr">First detector direction</legend>
+      <div class="split">
+        <svg aria-hidden="true" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="73" stroke="#56818a"/>
+          <circle cx="80" cy="80" r="55" stroke="#49717a" stroke-dasharray="1 5"/>
+          <path d="M7 80H153M80 7V153" stroke="#528690" stroke-dasharray="4 4"/>
+          <path d="M80 150V14M73 22L80 13L87 22" stroke="#f9cf77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="needle" transform="rotate(90 80 80)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M80 129V29" stroke-width="5"/>
+            <path d="M70 36L80 20L90 36Z" fill="currentColor" stroke-width="2"/>
+          </g>
+          <circle cx="80" cy="80" r="6.5" fill="#092f37" stroke="#fffcf1" stroke-width="3"/>
+        </svg>
+        <div class="gauge"><label for="angle">First detector <strong id="theta">90°</strong></label>
+          <span>Fixed ↑ 0°</span></div>
+      </div>
+      <input id="angle" type="range" min="0" max="180" step="1" value="90">
+      <div class="scale" aria-hidden="true"><span>Up</span><span>Sideways</span><span>Down</span></div>
+      <div class="buttons">
+        <button type="button" data-deg="0" aria-pressed="false">0°</button><button type="button" data-deg="60" aria-pressed="false">60°</button><button type="button" data-deg="90" aria-pressed="true">90°</button><button type="button" data-deg="120" aria-pressed="false">120°</button><button type="button" data-deg="180" aria-pressed="false">180°</button>
+      </div>
+    </fieldset>
+    <noscript><p>The example below uses 90°. Enable JavaScript to turn the detector.</p></noscript>
+    <div class="labels">Total pass rate<strong id="pass">75%</strong></div>
+    <div class="bar" aria-hidden="true"><i id="first-bar"></i><i id="second-bar"></i><i id="neither-bar"></i></div>
+    <dl>
+      <div><dt>Pass on the first test</dt><dd id="first">50%</dd></div>
+      <div><dt>Pass on the second test</dt><dd id="second">25%</dd></div>
+      <div><dt>Miss both</dt><dd id="neither">25%</dd></div>
+    </dl>
+    <p id="explain">50% reach the second instrument. Half of those pass, so another 25% of the original group pass.</p>
+    <span class="sr" role="status" id="spoken"></span>
+  </section>
+  <small>Ideal spin-½ measurements with no evolution between them. Each percentage in the bar refers to the original group. Values are rounded.</small>
+  <section class="details" aria-labelledby="guess">
+    <h2 id="guess">What changes if you swap 60° and 120°?</h2>
+    <details><summary>Which angle sends more particles to the second test?</summary>
+      <p>At 60°, just 25% make it to the second test. At 120°, 75% do. But either way, 18.75% miss both. The total pass rate is 81.25%.</p>
+      <p>The more likely it is that the first test gives −, the more closely that minus state lines up with the second arrow.</p>
+    </details>
+    <details><summary>Why does nobody get stuck at 180°?</summary>
+      <p>Turning the detector upside down exchanges its + and − labels. A spin prepared up gives − with certainty and stays up. The second detector therefore gives + every time.</p>
+    </details>
+    <details><summary>Show the calculation</summary>
+      <p>Let θ be the angle from up. The chance of + on the first test is cos²(θ/2). The chance of − is q = sin²(θ/2).</p>
+      <p>For the particles that get a second test, the new state points at 180° − θ from up. Their chance of + is cos²((180° − θ)/2) = q. Multiply by the fraction that reached this test to get q².</p>
+      <p class="code">P(pass) = 1 − q + q²<br>= 1 − ¼ sin² θ</p>
+      <p>The pass rate reaches its minimum at 90°. <a rel="noreferrer" href="https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics/10%3A_Intrinsic_Angular_Momentum__Spin/10.2%3A_It%27s_Not_Rotating%21">Spin probability rule at UC Davis Physics LibreTexts ↗</a></p>
+    </details>
+  </section>
+  <aside>
+    <h2>Read the spin chapter</h2>
+    <p>Try the free community notes on Leonard Susskind’s quantum mechanics lectures. The exercise above is our own.</p>
+    <div class="links primary"><a href="https://learn.lazying.art/leonardsusskind-reader.html?book=quantum-mechanics-theoretical-minimum&amp;lang=en">Free PDF reader ↗</a><a href="https://lachlan.lazying.art/Bunko/?book=physics-quantum-mechanics">Bunko web reader ↗</a></div>
+    <small>Independently edited, AI-assisted notes and translations. No endorsement by the lecturer or university.</small>
+    <p>For offline reading, our Bunko app is a paid download. Check your local store for prices and availability.</p>
+    <div class="links"><a href="https://apps.apple.com/app/id6815137919">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗</a></div>
+  </aside>
+</main>
+<footer><a href="/try/">Pocket book club</a> · <a href="/products/">LazyingArt</a></footer>
+</body>
+</html>

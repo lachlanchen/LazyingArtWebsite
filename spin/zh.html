@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>一个自旋，两次机会 · LazyingArt</title>
+  <link rel="canonical" href="https://lazying.art/spin/zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/spin/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/spin/zh.html">
+  <meta name="description" content="第一关没人通过，总通过率还能是 100% 吗？转动第一台仪器，看看第二次测量会发生什么。">
+  <meta property="og:title" content="一个自旋，两次机会">
+  <meta property="og:description" content="第一关没人通过，总通过率还能是 100% 吗？转动第一台仪器，看看第二次测量会发生什么。">
+  <meta property="og:url" content="https://lazying.art/spin/zh.html">
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<header><span><a href="/">LazyingArt</a> / 物理小实验</span><a class="switch" href="./" lang="en">English</a></header>
+<main>
+  <h1>第一关全军覆没，最后还能全过吗？</h1>
+  <p>把自旋 ½ 粒子都制备成向上态。测到一次 <strong>+</strong> 就过关。只有测到 <strong>−</strong> 才有第二次机会，第二台仪器始终朝上。</p>
+  <p>转动第一个箭头，它指的是第一台仪器测量的正方向。试试 90°，再试 180°。</p>
+  <section class="lab" aria-label="一个自旋，两次机会">
+    <fieldset id="controls" disabled>
+      <legend class="sr">第一次测量的方向</legend>
+      <div class="split">
+        <svg aria-hidden="true" viewBox="0 0 160 160" fill="none">
+          <circle cx="80" cy="80" r="73" stroke="#56818a"/>
+          <circle cx="80" cy="80" r="55" stroke="#49717a" stroke-dasharray="1 5"/>
+          <path d="M7 80H153M80 7V153" stroke="#528690" stroke-dasharray="4 4"/>
+          <path d="M80 150V14M73 22L80 13L87 22" stroke="#f9cf77" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="needle" transform="rotate(90 80 80)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M80 129V29" stroke-width="5"/>
+            <path d="M70 36L80 20L90 36Z" fill="currentColor" stroke-width="2"/>
+          </g>
+          <circle cx="80" cy="80" r="6.5" fill="#092f37" stroke="#fffcf1" stroke-width="3"/>
+        </svg>
+        <div class="gauge"><label for="angle">第一台仪器 <strong id="theta">90°</strong></label>
+          <span>第二台仪器 ↑ 0°</span></div>
+      </div>
+      <input id="angle" type="range" min="0" max="180" step="1" value="90">
+      <div class="scale" aria-hidden="true"><span>向上</span><span>水平</span><span>向下</span></div>
+      <div class="buttons">
+        <button type="button" data-deg="0" aria-pressed="false">0°</button><button type="button" data-deg="60" aria-pressed="false">60°</button><button type="button" data-deg="90" aria-pressed="true">90°</button><button type="button" data-deg="120" aria-pressed="false">120°</button><button type="button" data-deg="180" aria-pressed="false">180°</button>
+      </div>
+    </fieldset>
+    <noscript><p>下方以 90° 为例。启用 JavaScript 后可转动仪器。</p></noscript>
+    <div class="labels">总通过率<strong id="pass">75%</strong></div>
+    <div class="bar" aria-hidden="true"><i id="first-bar"></i><i id="second-bar"></i><i id="neither-bar"></i></div>
+    <dl>
+      <div><dt>第一关通过</dt><dd id="first">50%</dd></div>
+      <div><dt>第二关通过</dt><dd id="second">25%</dd></div>
+      <div><dt>两关都没过</dt><dd id="neither">25%</dd></div>
+    </dl>
+    <p id="explain">有 50% 进入第二关，其中一半能通过，占最初总数的 25%。</p>
+    <span class="sr" role="status" id="spoken"></span>
+  </section>
+  <small>这里考虑理想的自旋 ½ 测量，两次测量之间没有额外演化。图中各项占比都以最初的粒子总数为分母，显示值经过四舍五入。</small>
+  <section class="details" aria-labelledby="guess">
+    <h2 id="guess">把 60° 换成 120°，有什么变化？</h2>
+    <details><summary>哪一个角度会让更多粒子进入第二关？</summary>
+      <p>60° 时只有 25% 进入第二关。120° 时有 75% 进入。两种情况下，两关都没过的却都是 18.75%，总通过率也都是 81.25%。</p>
+      <p>第一关越容易测到 −，测量后留下的这个负向态就越接近第二台仪器的正方向。</p>
+    </details>
+    <details><summary>为什么 180° 时反而全部过关？</summary>
+      <p>把第一台仪器翻转 180°，相当于把原先的 + 和 − 对调。向上态一定测出 −，之后仍然是向上态。再用朝上的仪器测，一定得到 +。</p>
+    </details>
+    <details><summary>展开计算过程</summary>
+      <p>设 θ 是第一个箭头与向上方向的夹角。第一次测到 + 的概率是 cos²(θ/2)，测到 − 的概率是 q = sin²(θ/2)。</p>
+      <p>进入第二关的粒子处于负向态，和向上的夹角是 180° − θ。这时测到 + 的概率是 cos²((180° − θ)/2) = q。再乘以进入第二关的比例，得到 q²。</p>
+      <p class="code">P(通过) = 1 − q + q²<br>= 1 − ¼ sin² θ</p>
+      <p>通过率在 90° 时最低。 <a rel="noreferrer" href="https://phys.libretexts.org/Courses/University_of_California_Davis/UCD%3A_Physics_9D__Modern_Physics/10%3A_Intrinsic_Angular_Momentum__Spin/10.2%3A_It%27s_Not_Rotating%21">自旋测量的概率公式（UC Davis，英文） ↗</a></p>
+    </details>
+  </section>
+  <aside>
+    <h2>继续读自旋这一章</h2>
+    <p>可以从《量子力学》中文版第 2.5 节读起，书内第 26 页，PDF 第 35 页。上面的小实验由我们另行设计。</p>
+    <div class="links primary"><a href="https://learn.lazying.art/leonardsusskind-reader.html?book=quantum-mechanics-theoretical-minimum&amp;lang=zh">免费读 PDF ↗</a><a href="https://lachlan.lazying.art/Bunko/?book=physics-quantum-mechanics">用 Bunko 在线读 ↗</a></div>
+    <small>这是根据 Leonard Susskind 公开课独立整理的免费社区笔记。笔记及翻译有 AI 辅助，未经讲者或校方背书。</small>
+    <p>如需离线阅读，可以购买我们开发的 Bunko。价格和供应情况以当地商店为准。</p>
+    <div class="links"><a href="https://apps.apple.com/app/id6815137919">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗</a></div>
+  </aside>
+</main>
+<footer><a href="/try/zh.html">口袋读书会（繁体）</a> · <a href="/products/">LazyingArt</a></footer>
+</body>
+</html>
