@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>哪一本書，你想帶進 2027 年？ · LazyingArt</title>
+  <meta name="description" content="挑一本沒讀完的書，寫下捨不得還的理由，存成自己的跨年續借單。">
+  <link rel="canonical" href="https://lazying.art/reread/slip-zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/reread/slip.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/reread/slip-zh.html">
+  <meta property="og:title" content="哪一本書，你想帶進 2027 年？">
+  <meta property="og:description" content="挑一本沒讀完的書，寫下捨不得還的理由，存成自己的跨年續借單。">
+  <meta property="og:url" content="https://lazying.art/reread/slip-zh.html">
+  <meta property="og:image" content="https://lazying.art/reread/slip-zh.png">
+  <meta property="og:image:alt" content="跨年續借單。變形記 · 都變成蟲了，還怕遲到。等我放完假再往下讀。">
+  <link rel="icon" href="/logos/apps/bunko.png">
+  <link rel="stylesheet" href="card.css">
+  <script type="module" src="slip.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="/try/zh.html">口袋讀書會</a><a href="slip.html" lang="en">English</a></header>
+  <main>
+    <h1>哪一本書，你想帶進 2027 年？</h1>
+    <div class="spread">
+      <figure id="preview" tabindex="-1">
+        <img id="picture" alt="跨年續借單。變形記 · 都變成蟲了，還怕遲到。等我放完假再往下讀。" width="1080" height="1350" src="slip-zh.png">
+        <figcaption id="caption">範例 · 寫給貓館員的理由</figcaption>
+        <a id="blank" download="blank-2027.png" hidden>下載空白卡</a>
+      </figure>
+      <div class="story">
+        <fieldset id="editor" hidden>
+          <legend>換你填一張續借單</legend>
+          <p>挑一本還沒讀完的書。你會用什麼理由說服貓館員，讓你多借一年？</p>
+          <label>書名<input id="title" maxlength="44" placeholder="變形記" dir="auto" autocomplete="off" spellcheck="false"></label>
+          <label>續借理由<textarea rows="3" id="reason" maxlength="88" placeholder="都變成蟲了，還怕遲到。等我放完假再往下讀。" dir="auto" autocomplete="off" spellcheck="false"></textarea></label>
+          <div class="actions">
+            <a id="save" download="book-2027.png" class="primary">存成圖片</a>
+            <button type="button" id="copy">複製文字</button>
+            <a href="#preview" class="up">看卡片 ↑</a>
+          </div>
+          <p id="message" role="status"></p>
+          <textarea hidden id="manual" rows="5" readonly aria-label="可複製的內容"></textarea>
+          <small>免費，免登入。文字只留在這個分頁，離開或切換語言前記得存圖。用手機也可以長按圖片儲存。</small>
+        </fieldset>
+        <p id="fallback">在紙上寫下書名，再寫一句想續借的理由。開啟 JavaScript 就可以製作圖片。</p>
+        <div class="note">
+          <h2>他錯過了幾點的火車？</h2>
+          <p>卡夫卡讓主角換了身體，卻沒換掉他的火車時刻表。翻開<a href="https://lachlan.lazying.art/Bunko/?book=metamorphosis-kafka">《變形記》</a>，前幾段就能找到答案。</p>
+          <small>在 Bunko 網頁版免費閱讀。可選英文、中文或日文。譯文有 AI 輔助，供對照參考。</small>
+          <p>想下載書籍離線讀，可以選我們的 Bunko 付費 App。</p>
+          <div class="stores"><a href="https://apps.apple.com/app/id6815137919">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><a href="/reread/zh.html">重讀時改變了想法？寫一張重讀卡</a> · <a href="/">LazyingArt</a></footer>
+</body>
+</html>

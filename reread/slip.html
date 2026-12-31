@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Which book are you taking into 2027? · LazyingArt</title>
+  <meta name="description" content="Name one unfinished book and give it another year. Save a library card with your reason.">
+  <link rel="canonical" href="https://lazying.art/reread/slip.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/reread/slip.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/reread/slip-zh.html">
+  <meta property="og:title" content="Which book are you taking into 2027?">
+  <meta property="og:description" content="Name one unfinished book and give it another year. Save a library card with your reason.">
+  <meta property="og:url" content="https://lazying.art/reread/slip.html">
+  <meta property="og:image" content="https://lazying.art/reread/slip.png">
+  <meta property="og:image:alt" content="Reading card for 2027. The Metamorphosis · He turned into a bug and still worried about work. I need a minute.">
+  <link rel="icon" href="/logos/apps/bunko.png">
+  <link rel="stylesheet" href="card.css">
+  <script type="module" src="slip.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="/try/">Pocket book club</a><a href="slip-zh.html" lang="zh-Hant">繁體中文</a></header>
+  <main>
+    <h1>Which book are you taking into 2027?</h1>
+    <div class="spread">
+      <figure id="preview" tabindex="-1">
+        <img id="picture" alt="Reading card for 2027. The Metamorphosis · He turned into a bug and still worried about work. I need a minute." width="1080" height="1350" src="slip.png">
+        <figcaption id="caption">Example · An excuse for the library cat</figcaption>
+        <a id="blank" download="blank-2027.png" hidden>Save a blank card</a>
+      </figure>
+      <div class="story">
+        <fieldset id="editor" hidden>
+          <legend>Make your own reading card</legend>
+          <p>Pick one book you haven’t finished. Give the library cat one good reason to let you keep it.</p>
+          <label>Book title<input id="title" maxlength="44" placeholder="The Metamorphosis" dir="auto" autocomplete="off" spellcheck="false"></label>
+          <label>Why keep it?<textarea rows="3" id="reason" maxlength="88" placeholder="He turned into a bug and still worried about work. I need a minute." dir="auto" autocomplete="off" spellcheck="false"></textarea></label>
+          <div class="actions">
+            <a id="save" download="book-2027.png" class="primary">Save picture</a>
+            <button type="button" id="copy">Copy text</button>
+            <a href="#preview" class="up">View card ↑</a>
+          </div>
+          <p id="message" role="status"></p>
+          <textarea hidden id="manual" rows="5" readonly aria-label="Text to copy"></textarea>
+          <small>Free, no login. Your text stays in this tab. Save before leaving or switching languages. On a phone you can also press and hold the image.</small>
+        </fieldset>
+        <p id="fallback">On paper, jot down a title and a reason to give the book one more year. Enable JavaScript for a picture.</p>
+        <div class="note">
+          <h2>Which train did he miss?</h2>
+          <p>Kafka gives Gregor a new body and the same timetable. Find the answer in the first few paragraphs of <a href="https://lachlan.lazying.art/Bunko/?book=metamorphosis-kafka">The Metamorphosis</a>.</p>
+          <small>Read free in Bunko Web. Choose English, Chinese or Japanese. Our translations are AI-assisted.</small>
+          <p>For offline reading, download our paid Bunko app.</p>
+          <div class="stores"><a href="https://apps.apple.com/app/id6815137919">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer><a href="/reread/">Make a card for a book you’ve read twice</a> · <a href="/">LazyingArt</a></footer>
+</body>
+</html>

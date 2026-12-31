@@ -62,3 +62,52 @@ for(const [slug,lang,im] of [['','en','sample.png'],['zh.html','zh-Hant','sample
     }
   });
 }
+
+for(const [lang,file,suffix] of [['en','index.html',''],['zh-Hant','zh.html','-zh']]){
+  const slug='slip'+suffix;
+  const html=read('reread/'+slug+'.html');
+  const url='https://lazying.art/reread/'+slug+'.html';
+  test(lang+' reading slip has a downloadable example, blank and a free reader',()=>{
+    assert.ok(html.includes('<html lang="'+lang+'">'));
+    assert.ok(html.includes('rel="canonical" href="'+url+'"'));
+    assert.ok(read('try/'+file).includes('href="/reread/'+slug+'.html"'));
+    assert.ok(read('discovery-sitemap.xml').includes('<loc>'+url+'</loc>'));
+    for(const id of ['title','reason','save','blank','copy','manual','fallback','message']){
+      assert.equal(html.split('id="'+id+'"').length,2);
+    }
+    assert.match(html,/download="blank-2027.png" hidden/);
+    assert.match(html,/download="book-2027.png"/);
+    assert.match(html,/book=metamorphosis-kafka/);
+    assert.match(html,/id6815137919/);
+    assert.match(html,/id=art.lazying.bunko/);
+    assert.match(html,/paid Bunko app|Bunko 付費/);
+    assert.match(html,/AI-assisted|AI 輔助/);
+    const png=read('reread/'+slug+'.png',null);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),1080);
+    assert.equal(png.readUInt32BE(20),1350);
+    assert.ok(html.includes('src="'+slug+'.png"'));
+  });
+  test(lang+' reading slip has no form submission or offsite scripts',()=>{
+    assert.match(html,/default-src 'none'/);
+    assert.match(html,/form-action 'none'/);
+    assert.doesNotMatch(html,/<form|<iframe|<script[^>]*https?:/);
+    for(const f of ['slip.mjs','bind.mjs']){
+      assert.doesNotMatch(read('reread/'+f),/\b(fetch|innerHTML|localStorage|sessionStorage|sendBeacon|XMLHttpRequest|WebSocket|eval)\b/);
+    }
+  });
+}
+
+test('the 2027 book slip fits a full title and reason in both languages',()=>{
+  for(const [width,height,limit] of [[769,192,44],[769,229,88]]){
+    for(const char of ['漢','W']){
+      for(let n=1;n<=limit;n++){
+        const value=char.repeat(n);
+        const {lines,size}=fit(value,width,height,65,34,(s,k)=>s.length*k);
+        assert.ok(lines.length*1.24*size<=height);
+        assert.ok(lines.every(line=>line.length*size<=width));
+        assert.equal(lines.join(''),value);
+      }
+    }
+  }
+});
