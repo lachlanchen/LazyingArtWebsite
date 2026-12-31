@@ -53,6 +53,15 @@ console.log("Book Specimen Sprint offer contract tests passed");
 
 // Visitors must be able to inspect the samples without repository access.
 assert.doesNotMatch(offer, /github(?:usercontent)?\.com\/lachlanchen\/LazyPromotion\//);
+assert.doesNotMatch(fitCheck, /github(?:usercontent)?\.com\/lachlanchen\/LazyPromotion\//);
+const exampleIntro = offer.split('id="example">')[1].split('class="sample-delivery"')[0];
+for (const file of ['book-specimen-en-main-color.pdf','book-specimen.epub']) {
+  const relative = 'sample/a501e7c8ece2/' + file;
+  assert.ok(exampleIntro.includes('href="'+relative+'"'));
+  assert.ok(fitCheck.includes('href="../'+relative+'"'));
+}
+assert.ok(exampleIntro.includes('href="fit-check/"'));
+assert.ok(fitCheck.includes('property="og:image" content="https://lazying.art/book-specimen/sample/a501e7c8ece2/cover.png"'));
 const samples = new Set([...offer.matchAll(/(?:content|src|href|poster)="([^"]*sample\/[^"]+)"/g)]
   .map((match) => new URL(match[1], 'https://lazying.art/book-specimen/').pathname));
 assert.ok(samples.size >= 6);
