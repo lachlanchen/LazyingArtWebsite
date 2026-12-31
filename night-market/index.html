@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#104d45">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>夜市速記 · 竹籤寫，大蒜擦</title>
+  <meta name="description" content="用竹籤畫一張便條，大蒜擦掉錯字，灑點九層塔。按「外帶」把手寫單存成圖。免費，免登入。">
+  <link rel="canonical" href="https://lazying.art/night-market/">
+  <meta property="og:title" content="夜市速記 · 竹籤寫，大蒜擦">
+  <meta property="og:description" content="寫完蓋一片九層塔，按「外帶」存圖。">
+  <meta property="og:url" content="https://lazying.art/night-market/">
+  <meta property="og:image" content="https://lazying.art/night-market/counter.png">
+  <meta property="og:image:alt" content="夜市速記的手寫單、蒜頭橡皮擦和一把九層塔。">
+  <link rel="icon" href="/favicon-32x32.png">
+  <link rel="stylesheet" href="stand.css">
+  <script type="module" src="service.mjs"></script>
+</head>
+<body>
+  <div class="awning" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div class="sign"><h1>夜市速記</h1><b>營業中</b></div>
+      <p>竹籤寫，大蒜擦。想加九層塔就自己蓋！</p>
+    </header>
+    <p id="fallback">這張手寫單需要 JavaScript 和支援繪圖的瀏覽器。也可以用紙畫畫看。</p>
+    <div class="tray" role="group" aria-label="選工具" hidden>
+      <button type="button" data-tool="stick" aria-pressed="true" title="竹籤，深色筆">
+        <canvas width="180" height="180" aria-hidden="true"></canvas>竹籤</button>
+      <button type="button" data-tool="garlic" aria-pressed="false" title="大蒜，橡皮擦">
+        <canvas width="180" height="180" aria-hidden="true"></canvas>大蒜</button>
+      <button type="button" data-tool="chilli" aria-pressed="false" title="辣椒，紅筆">
+        <canvas width="180" height="180" aria-hidden="true"></canvas>加辣</button>
+      <button type="button" data-tool="basil" aria-pressed="false" title="九層塔，按一下蓋章">
+        <canvas width="180" height="180" aria-hidden="true"></canvas>九層塔</button>
+      <button type="button" id="type" aria-haspopup="dialog">
+        <span aria-hidden="true">字</span>打字</button>
+    </div>
+    <section class="slip" aria-label="手寫單" hidden>
+      <canvas id="ticket" aria-label="畫紙，在橫線上寫字或按打字輸入一行" width="1080" height="1350">可用打字按鈕加入文字。</canvas>
+      <div id="hit">
+        <span id="hint">在這裡寫一筆</span>
+        <canvas id="tip" width="240" height="240" aria-hidden="true" hidden></canvas>
+      </div>
+    </section>
+    <div class="controls" hidden>
+      <button type="button" id="undo" disabled aria-label="復原上一步">↶ 復原</button>
+      <button type="button" id="redo" disabled aria-label="重做下一步">↷ 重做</button>
+      <button type="button" id="clear" disabled>清空</button>
+      <button type="button" id="pack" class="red" aria-haspopup="dialog" disabled>外帶 ↓</button>
+    </div>
+    <div class="note">
+      <p id="message" role="status" aria-live="polite"></p>
+      <p>免費，免登入。筆跡只留在這個分頁。<br>離開前記得按「外帶」存圖。</p>
+    </div>
+  </main>
+  <footer>
+    <p>竹籤和蒜頭的點子，來自<a href="https://www.threads.com/@latticelan/post/DhkCaxQk9NY" target="_blank" rel="noreferrer">這則脆文</a>。</p>
+    <p><a href="/" target="_blank" rel="noreferrer">LazyingArt</a>　·　想用鍵盤整理長筆記？<a href="/aimemo-plans/zh.html" target="_blank" rel="noreferrer">看看 AiMemo</a></p>
+  </footer>
+  <dialog id="add" aria-labelledby="add-name">
+    <form id="type-form" autocomplete="off">
+      <h2 id="add-name">老闆，幫我寫一行</h2>
+      <label>第 <select id="row" aria-label="行數"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select> 行</label>
+      <input id="words" type="text" aria-label="寫在單子上的文字" autocomplete="off" maxlength="40" placeholder="甜不辣，要辣" dir="auto" required spellcheck="false">
+      <p>會寫在原有的筆跡上。按「復原」可撤回。</p>
+      <div class="actions"><button type="button" data-close>取消</button><button type="submit" class="red">寫上去</button></div>
+    </form>
+  </dialog>
+  <dialog id="take" aria-labelledby="take-name">
+    <h2 id="take-name">你的外帶好了！</h2>
+    <img id="pic" alt="剛才寫好的夜市手寫單" width="1080" height="1350">
+    <p>手機也可以長按圖片儲存。</p>
+    <div class="actions"><button type="button" data-close>繼續寫</button><a id="save" class="red" download="night-market.png">下載圖片 ↓</a></div>
+  </dialog>
+</body>
+</html>
