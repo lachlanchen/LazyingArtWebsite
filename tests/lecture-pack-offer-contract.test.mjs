@@ -46,7 +46,7 @@ assert.match(offer, /written clarification during the seven-day correction windo
 assert.doesNotMatch(offer, /LalaMedias\/videos\/aginti-autonomous-lab-ai-glasses/);
 assert.match(
   offer,
-  /LazyPromotion\/tree\/ab36ac63c57f7acbd9d82238fdbf0c80c0349c6c\/examples\/bilingual-lecture-pack/,
+  /sample\/ab36ac63c57f\/aligned-source\.json/,
 );
 assert.match(fitCheck, /Free fit check · no upload or payment/);
 assert.match(fitCheck, /do not paste a transcript or send the recording yet/i);
@@ -89,3 +89,19 @@ assert.equal(socialImage.readUInt32BE(16), 1200);
 assert.equal(socialImage.readUInt32BE(20), 630);
 
 console.log("Bilingual Lecture Pack offer contract tests passed");
+
+// Visitors must be able to inspect the samples without repository access.
+assert.doesNotMatch(offer, /github(?:usercontent)?\.com\/lachlanchen\/LazyPromotion\//);
+const samples = new Set([...offer.matchAll(/(?:content|src|href|poster)="([^"]*sample\/[^"]+)"/g)]
+  .map((match) => new URL(match[1], 'https://lazying.art/lecture-pack/').pathname));
+assert.ok(samples.size >= 6);
+for (const path of samples) {
+  assert.ok(path.startsWith('/lecture-pack/sample/'));
+  const bytes = fs.readFileSync(fileURLToPath(new URL('..' + path, import.meta.url)));
+  assert.ok(bytes.length > 0);
+  if (path.endsWith('.zip')) {
+    const digest = (await import('node:crypto')).createHash('sha256').update(bytes).digest('hex');
+    assert.equal(digest, '73aa8de495cb5dd2b9b0301c7a89e880411a5d53ca91c0bc4f57c1a0ed62eedb');
+    assert.equal(read('..' + path + '.sha256').trim(), digest + '  ' + path.split('/').pop());
+  }
+}

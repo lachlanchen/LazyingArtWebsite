@@ -50,3 +50,19 @@ assert.match(offer, /<script src="attribution-bridge\.js" defer><\/script>/);
 assert.match(attributionBridge, /\^\\\/book-specimen\\\/fit-check/);
 
 console.log("Book Specimen Sprint offer contract tests passed");
+
+// Visitors must be able to inspect the samples without repository access.
+assert.doesNotMatch(offer, /github(?:usercontent)?\.com\/lachlanchen\/LazyPromotion\//);
+const samples = new Set([...offer.matchAll(/(?:content|src|href|poster)="([^"]*sample\/[^"]+)"/g)]
+  .map((match) => new URL(match[1], 'https://lazying.art/book-specimen/').pathname));
+assert.ok(samples.size >= 6);
+for (const path of samples) {
+  assert.ok(path.startsWith('/book-specimen/sample/'));
+  const bytes = fs.readFileSync(fileURLToPath(new URL('..' + path, import.meta.url)));
+  assert.ok(bytes.length > 0);
+  if (path.endsWith('.zip')) {
+    const digest = (await import('node:crypto')).createHash('sha256').update(bytes).digest('hex');
+    assert.equal(digest, 'a501e7c8ece29b57fa0449c9acf9ee48f1d69bb7d950a707dc5488d58b5a5a5d');
+    assert.equal(read('..' + path + '.sha256').trim(), digest + '  ' + path.split('/').pop());
+  }
+}
