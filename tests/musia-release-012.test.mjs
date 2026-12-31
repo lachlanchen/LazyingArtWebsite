@@ -13,7 +13,8 @@ test('Musia exposes released Mac and Android practice, not iOS or the agent-mode
   assert.match(item.description, /Do Re Mi listening quizzes/);
   assert.match(item.description, /40–160 BPM/);
   assert.match(item.description, /Android 0\.1\.2 and Mac 0\.1\.2 are available/);
-  assert.match(item.description, /iPhone edition is still in review/);
+  assert.match(item.description, /First Pulse.*Em.*Am.*US\$2\.99 per platform/);
+assert.doesNotMatch(item.description, /iPhone|iOS|in review/i);
   assert.doesNotMatch(item.description, /0\.2\.0|agent.mode|subscription|microphone pitch|singing grade/i);
   assert.deepEqual(item.storeLinks.map(link => link.store), ['mac-app-store', 'google-play']);
   assert.equal(item.storeLinks[0].url, 'https://apps.apple.com/us/app/musia-learn-music-guitar/id6816265930?mt=12');
