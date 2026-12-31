@@ -1,0 +1,49 @@
+body{max-width:55rem}
+h1{font-size:clamp(2rem,6vw,3.4rem)}
+h1 span{display:inline-block;max-width:100%}
+.lead{max-width:38rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;margin:.85rem 0 .35rem}
+.actions a{display:inline-flex;align-items:center;min-height:44px}
+.actions .primary{width:auto}
+.hint{color:#45554e;font-size:.95rem}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.1rem;margin:1.4rem 0;padding:0;list-style:none}
+li{padding:1.25rem clamp(1.1rem,4vw,1.45rem);background:var(--paper);border-radius:0 .7rem .7rem 0;border-left:.42rem solid #237163;box-shadow:0 3px 0 #2433241f}
+li:nth-child(3n+2){border-color:#ae512d}
+li:nth-child(3n){border-color:#416389}
+.part{font-weight:640;font-size:.95rem;display:flex;align-items:center;gap:.6rem}
+.part span{color:#7c3718;letter-spacing:.06em;font:.92rem/1.9 ui-monospace,monospace;background:#fae1c9;text-align:center;min-width:2rem;border-radius:.35rem}
+li h2{font-size:1.55rem;line-height:1.24;margin:.6rem 0 .7rem;display:grid;align-items:center;grid-template-columns:1.4rem 1fr;gap:.15rem .25rem}
+li h2 a{display:flex;align-items:center;min-height:44px;text-decoration-thickness:.065em;text-underline-offset:.14em}
+li h2 a:first-child{grid-column:1/-1}
+li h2 span{color:#8a3a24;font-size:1.45rem}
+.ask{margin:1rem 0 0;padding-top:.9rem;border-top:1px dashed var(--line);color:#774022;font-weight:600}
+.print{display:none}
+#offline{scroll-margin-top:1rem}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  :root{background:#fff;font:11pt/1.32 "Liberation Sans","Noto Sans CJK TC",sans-serif;print-color-adjust:exact}
+  body{padding:0;max-width:none}
+  header{padding:.2em 0 .6em;border-color:#134940}
+  header .brand{font:700 11pt "Liberation Sans","Noto Sans CJK TC",sans-serif;text-transform:uppercase;letter-spacing:.1em;min-height:0}
+  a{text-decoration:none}
+  header .switch,.actions,#offline{display:none}
+  h1,li h2{font-family:"Liberation Serif","Noto Serif CJK TC",serif}
+  h1{font-size:25pt;margin:11pt 0 5pt;letter-spacing:-.02em}
+  p.lead,.hint{max-width:none;line-height:1.3;margin:.3em 0}
+  .hint{font-size:9.75pt}
+  ol{display:block;margin:15pt 0 0}
+  li{padding:9pt 0 8pt;border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line);break-inside:avoid;position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;background:white}
+  li:nth-child(n){border-color:var(--line)}
+  .part{grid-column:1;grid-row:1;font-size:9pt;gap:.4em}
+  .part span{font:700 8.5pt/1.55 "Liberation Sans",sans-serif;border-radius:0;min-width:17pt}
+  li h2{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 22pt 1fr;gap:0;margin:.18em 0 .12em;font-size:13.1pt}
+  li h2 a,li h2 a:first-child{grid-column:auto;min-height:0;color:var(--ink);display:flex;align-items:center;gap:6pt}
+  li h2 span{color:#853a24;font-size:13pt}
+  li h2 a::before{content:'';height:10pt;flex:0 0 10pt;border:1px solid #557873}
+  li small{grid-column:2;grid-row:1;font-size:8.8pt;margin:0}
+  li .clue{grid-column:1/-1;margin:0;line-height:1.24;font-size:10.5pt}
+  li .ask{grid-column:1/-1;font-size:10.5pt;line-height:1.28;margin:2pt 0 0;padding:0;border:none;color:#743a21}
+  .print{display:flex;align-items:baseline;gap:.85em;margin:1em 0}
+  .print span{flex:1;border-bottom:1px solid #7d9088}
+  footer{border-top:1px solid;padding-top:.6em;font-size:9pt}
+}
