@@ -8,15 +8,17 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/aimemo-plans/zh.html">
 <link rel="canonical" href="https://lazying.art/aimemo-plans/zh.html">
 <link rel="stylesheet" href="plans.css">
-<header><img src="../logos/apps/aimemo.jpg" width="44" height="44" alt="">AiMemo · <a href="../products/#aimemo">所有應用程式</a><a lang="en" href="./">English</a></header>
+<header><img src="../logos/apps/aimemo.jpg" width="44" height="44" alt=""><strong>AiMemo</strong> <a href="https://aimemo.lazying.art/">開啟網頁版 ↗</a><a lang="en" href="./">English</a></header>
 <main>
 <h1>每天讀完書問 AI 一題，免費額度夠用嗎？</h1>
 <p>假設你一個月讀 20 天，每天請 AI 出一道題，再請它看一次答案，合計 40 次回覆。如果自己翻書核對答案，就只用到 20 次，免費方案就夠了。</p>
 <section aria-label="試算費用">
 <label>這個月有幾天會用 AI？ <input type="number" min="0" max="31" value="20" id="days" required></label>
-<label>這些日子每天用幾次 AI 回覆？ <input type="number" min="0" max="10000" value="2" id="replies" required></label>
-<output id="result" for="days replies">可直接查閱下表，或開啟 JavaScript 試算。</output>
-<small>試算只在瀏覽器內進行，不用上傳筆記。</small>
+<label>使用當天用幾次 AI 回覆？ <input type="number" min="0" max="10000" value="2" id="replies" required></label>
+<label>一年付費幾個月？ <input type="number" min="1" max="12" value="12" id="months" required></label>
+<output id="result" for="days replies months">可直接查閱下表，或開啟 JavaScript 試算。</output>
+<small>費用以美元計算。試算只在瀏覽器內進行，不用上傳筆記。</small>
+<small>假設每個月用量相同，月繳按輸入的期數計算。未使用的月份若仍續訂，請一併算入。試算不會變更訂閱。</small>
 </section>
 <h2>AiMemo 網頁版費用（美元）</h2>
 <table><thead><tr><th>方案</th><th>每月<br>回覆次數</th><th>月繳</th><th>年繳</th></tr></thead>
