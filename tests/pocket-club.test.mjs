@@ -56,4 +56,20 @@ for (const [lang,file] of [['en',''],['zh-Hant','zh.html']]) {
     assert.match(page,/No endorsement|未獲講者/);
     assert.ok(page.includes('https://www.threads.com/@lazying.art/post/Dhmb7MmI5yX'));
   });
+  test(lang+' store buttons carry the correct dated price for each platform', () => {
+    const apple=file?'NT$30 · HK$8':'US$0.99';
+    const play=file?['NT$33 · HK$8','NT$34 · HK$8','免費下載']:['US$0.99','US$0.99','Free download'];
+    const sections=[...page.matchAll(/<section\b[\s\S]*?<\/section>/g)].map(m=>m[0]);
+    assert.equal(sections.length,3);
+    sections.forEach((section,i)=>{
+      const labels=[...section.matchAll(/<a href="https:\/\/(apps\.apple|play\.google)\.com\/[^"]+">.*?<small>([^<]+)<\/small><\/a>/g)].map(m=>m.slice(1));
+      assert.deepEqual(labels,[['apps.apple',apple],['play.google',play[i]]]);
+      assert.match(section,/<time datetime="2026-12-31">/);
+      assert.match(section,/以商店為準|Check your store/);
+    });
+    assert.match(sections[1],/連讀詞對|Hear the pair/);
+    assert.match(sections[1],/第 2 組|pair 2/);
+    assert.match(sections[1],/粵語語音支援|Cantonese voice support/);
+    assert.match(sections[2],/訂閱可自行選擇|AI plans are optional/);
+  });
 }
