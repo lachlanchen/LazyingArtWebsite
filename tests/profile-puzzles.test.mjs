@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
@@ -18,4 +19,79 @@ test('both profile exercises work before JS, before the app shelf and in each me
     }
   }
   assert.doesNotMatch(block, /onclick|utm_|fbclid/);
+});
+
+
+function profile({cached = null, denied = false} = {}) {
+  let resolveHint, hints = 0;
+  const lang = {addEventListener(name, fn) {this[name] = fn;}};
+  const lifecycle = {};
+  const store = new Map();
+  if (cached) store.set('lang', cached);
+  const shown = [];
+  const startup = home.slice(home.indexOf('function readPreference('), home.indexOf('function applyTheme('));
+  assert.match(home, /document\.addEventListener\('DOMContentLoaded', initLanguage/);
+  vm.runInNewContext(startup + '\ninitLanguage()', {
+    supportedLangs: ['en', 'ja', 'zh-Hant', 'zh-Hans'],
+    document: {getElementById: () => lang},
+    window: {addEventListener(name, fn) {lifecycle[name] = fn;}},
+    localStorage: {
+      getItem(key) {
+        if (denied) throw new Error('No storage');
+        return store.get(key) ?? null;
+      },
+      setItem(key, value) {
+        if (denied) throw new Error('No storage');
+        store.set(key, value);
+      }
+    },
+    chooseLangFromNavigator: () => 'en',
+    supportsEmojiFlags: () => true,
+    applyTranslations(code) {shown.push(code);},
+    startTyping() {}, updateFooterCopy() {}, setLangFlagIcon() {},
+    detectLangByIP() {
+      hints++;
+      return new Promise(resolve => {resolveHint = resolve;});
+    }
+  });
+  return {
+    shown, store, hintCount: () => hints,
+    choose(code) {lang.value = code;lang.change();},
+    load: () => lifecycle.load?.(), hint: code => resolveHint(code)
+  };
+}
+
+test('a choice while images load works immediately and skips the hint', async () => {
+  const p = profile();
+  p.choose('zh-Hant');
+  await p.load();
+  assert.deepEqual(p.shown, ['en', 'zh-Hant']);
+  assert.equal(p.hintCount(), 0);
+  assert.equal(p.store.get('lang'), 'zh-Hant');
+});
+
+test('a choice survives a slow hint and inaccessible storage skips the lookup', async () => {
+  for (const denied of [false, true]) {
+    const p = profile({denied});
+    const waiting = p.load();
+    p.choose('zh-Hans');
+    if (!denied) p.hint('ja');
+    await waiting;
+    assert.deepEqual(p.shown, ['en', 'zh-Hans']);
+    assert.equal(p.hintCount(), denied ? 0 : 1);
+    assert.equal(p.store.get('lang'), denied ? undefined : 'zh-Hans');
+  }
+});
+
+test('saved languages outrank suggestions and an untouched default still accepts a hint', async () => {
+  const p = profile({cached: 'zh-Hant'});
+  await p.load();
+  assert.equal(p.hintCount(), 0);
+  assert.deepEqual(p.shown, ['zh-Hant']);
+  const q = profile();
+  const waiting = q.load();
+  q.hint('ja');
+  await waiting;
+  assert.deepEqual(q.shown, ['en', 'ja']);
+  assert.equal(q.store.has('lang'), false);
 });

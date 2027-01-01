@@ -5833,39 +5833,53 @@
             }
         }
 
-        async function initLanguage() {
+        // Embedded browsers can disable storage. Choices still apply to this page.
+        function readPreference(key) {
+            try { return localStorage.getItem(key); } catch { return undefined; }
+        }
+
+        function savePreference(key, value) {
+            try { localStorage.setItem(key, value); } catch { /* session only */ }
+        }
+
+        function initLanguage() {
             const select = document.getElementById('langSelect');
-            const saved = localStorage.getItem('lang');
-            let lang = saved || chooseLangFromNavigator();
-            if (!supportedLangs.includes(lang)) lang = 'en';
-            // If nothing saved and navigator suggests English, try IP geolocation as a hint
-            if (!saved && (lang === 'en')) {
-                try {
-                    const guessed = await detectLangByIP();
-                    if (supportedLangs.includes(guessed)) lang = guessed;
-                } catch (_) { /* ignore */ }
-            }
-            select.value = lang;
-            document.documentElement.lang = lang.startsWith('zh') ? 'zh' : lang;
-            applyTranslations(lang);
-            updateFooterCopy(lang);
+            const saved = readPreference('lang');
+            const initial = saved || chooseLangFromNavigator();
+            const lang = supportedLangs.includes(initial) ? initial : 'en';
             const emojiOk = supportsEmojiFlags();
             if (!emojiOk) {
                 stripFlagEmojisFromOptions();
                 loadFlagIcons();
-                setLangFlagIcon(lang, true);
-            } else {
-                setLangFlagIcon(lang, false);
             }
+            const show = language => {
+                select.value = language;
+                applyTranslations(language);
+                updateFooterCopy(language);
+                setLangFlagIcon(language, !emojiOk);
+            };
+            let chosen = false;
             select.addEventListener('change', () => {
-                const l = select.value;
-                localStorage.setItem('lang', l);
-                document.documentElement.lang = l.startsWith('zh') ? 'zh' : l;
-                applyTranslations(l);
-                updateFooterCopy(l);
-                setLangFlagIcon(l, !emojiOk);
+                const choice = select.value;
+                if (!supportedLangs.includes(choice)) return;
+                chosen = true;
+                savePreference('lang', choice);
+                show(choice);
                 startTyping();
             });
+            show(lang);
+
+            // A late region hint may refine English defaults, never a reader's choice.
+            if (saved === null && lang === 'en') {
+                window.addEventListener('load', async () => {
+                    if (chosen) return;
+                    const guess = await detectLangByIP();
+                    if (!chosen && supportedLangs.includes(guess) && guess !== lang) {
+                        show(guess);
+                        startTyping();
+                    }
+                }, { once: true });
+            }
         }
 
         function applyTheme(theme) {
@@ -5877,12 +5891,12 @@
             toggle.querySelector('.theme-label').textContent = isDark ? 'Dark' : 'Light';
         }
 
-        const savedTheme = localStorage.getItem('theme');
+        const savedTheme = readPreference('theme');
         const initialTheme = savedTheme || 'light';
         applyTheme(initialTheme);
         document.getElementById('themeToggle').addEventListener('click', () => {
             const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('theme', nextTheme);
+            savePreference('theme', nextTheme);
             applyTheme(nextTheme);
         });
 
@@ -6075,10 +6089,8 @@
                 }
             })();
         }
-        window.addEventListener('load', () => {
-            initLanguage();
-            setTimeout(startTyping, 500);
-        });
+        document.addEventListener('DOMContentLoaded', initLanguage, { once: true });
+        window.addEventListener('load', () => setTimeout(startTyping, 500), { once: true });
         
         // Easter egg: Konami code
         let konamiCode = [];
