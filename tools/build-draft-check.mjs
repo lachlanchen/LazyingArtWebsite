@@ -36,6 +36,11 @@ function card(d,[theme,note,draft,diff,reason,edit],i) {
       </article>`;
 }
 function render(d) {
+  const timing = {
+    en:['ten.html','Writing product listings with AI? Time the fact check too.'],
+    'zh-Hans':['ten-hans.html','用 AI 写商品介绍，核对完还省时间吗？'],
+    'zh-Hant':['ten-zh.html','用 AI 寫商品介紹，核對完還省時間嗎？']
+  }[d.lang];
   const fiction = {
     en:['clock.html', 'Fiction exercise · What colour was Dad’s scarf?'],
     'zh-Hans':['clock-hans.html', '小说编辑练习 · 爸爸的围巾是什么颜色？'],
@@ -135,6 +140,7 @@ function render(d) {
         </details>
         <small>${d.privacy}</small>
       </section>
+      <p><a href="${timing[0]}">${timing[1]} →</a></p>
       <p><a href="${fiction[0]}">${fiction[1]} →</a></p>
       <section class="memo">
         <div class="kicker">AiMemo</div>

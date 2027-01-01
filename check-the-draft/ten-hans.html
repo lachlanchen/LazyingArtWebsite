@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>用 AI 写商品介绍，核对完还省时间吗？ · LazyingArt</title>
+<meta name="description" content="从看原始资料到最后核对，用十组商品比较自己写和 AI 起稿所需的时间。免费工作表，可打印，不用登录或上传。">
+<meta property="og:title" content="用 AI 写商品介绍，核对完还省时间吗？">
+<meta property="og:type" content="website">
+<meta property="og:description" content="从看原始资料到最后核对，用十组商品比较自己写和 AI 起稿所需的时间。免费工作表，可打印，不用登录或上传。">
+<meta property="og:url" content="https://lazying.art/check-the-draft/ten-hans.html">
+<link rel="canonical" href="https://lazying.art/check-the-draft/ten-hans.html">
+<link rel="alternate" hreflang="en" href="https://lazying.art/check-the-draft/ten.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/check-the-draft/ten-zh.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/check-the-draft/ten-hans.html">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#182e36;--teal:#096152;--line:#d0d6ce;--grey:#485f61;--amber:#ffd467;--chalk:#fffefa;background:#f4f2e9;color:var(--ink);font:100%/1.54 system-ui,sans-serif}
+*{box-sizing:border-box}
+body,main,h1,h2,h3,p,dl,dd,blockquote{margin:0}
+[hidden],.live,.later{display:none!important}
+.js .live:not([hidden]){display:inline-flex!important}
+body{width:min(100% - 32px,1056px);margin:auto}
+header,nav,.start,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{min-height:4rem;border-bottom:1px solid var(--line)}
+a{font-weight:680;color:var(--teal);text-underline-offset:.2em}
+.wordmark{color:var(--ink);font-weight:830;text-decoration:none;letter-spacing:-.04em;font-size:1.19rem}
+nav{font-size:.87rem}
+nav>*{padding:12px 0}
+.intro{padding:34px 0 20px;max-width:826px}
+h1{font:700 clamp(2rem,5vw,3.35rem)/1.06 Georgia,"Songti TC",serif;letter-spacing:-.028em;text-wrap:balance;margin:.25em 0}
+:lang(zh) h1{line-height:1.24}
+.intro p:not(.folio){font-size:1.07rem;max-width:39em}
+.folio{font-size:.77rem;font-weight:780;letter-spacing:.09em;text-transform:uppercase;color:var(--teal)}
+.stamp{float:right;width:16%;transform:rotate(6deg);margin:4px 0 0 14px}
+h2{font-size:1.25rem;line-height:1.22;text-wrap:balance}
+.guide{border-block:1px solid var(--line);color:var(--grey);margin-bottom:22px}
+summary{color:var(--teal);font-weight:700;cursor:pointer;padding:12px 0}
+ol{padding-left:1.3rem;margin:4px 0 18px;max-width:70ch}
+li+li{margin-top:5px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:15px 0 20px}
+dt{font-weight:700}
+button,.solid{font:inherit;color:var(--teal);cursor:pointer;background:var(--chalk);border:1px solid var(--teal);font-size:.92rem;font-weight:670;border-radius:8px;text-decoration:none;line-height:1.25;padding:10px 15px;min-height:44px;align-items:center;justify-content:center}
+.solid{background:var(--teal);color:white}
+button:hover:not([disabled]),a.solid:hover,#sample[aria-pressed=true]{background:var(--amber);color:var(--ink);border-color:var(--ink)}
+button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #cc531d;outline-offset:3px}
+.work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr);gap:32px;align-items:start}
+small{font-size:.86rem;color:var(--grey);display:block;line-height:1.46;margin-top:10px}
+.warning{max-width:62ch}
+.example #sheet-name{padding:7px;background:#ffedb6;border-radius:6px;font-size:1rem}
+.start{flex-wrap:nowrap}
+.paper{background:var(--chalk);border:1px solid var(--line);border-radius:14px;margin-top:15px}
+[data-pair]{padding:15px 18px 21px;scroll-margin:12px}
+[data-pair]+[data-pair]{border-top:1px dashed #929d98}
+[data-pair] h3{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.94rem}
+.flag{font-size:.83rem;color:var(--grey);font-weight:550;text-align:right}
+.flag.ready{color:var(--teal)}
+.flag.waiting,#partial,.invalid{color:#9e340a}
+.fields{display:grid;grid-template-columns:5.35rem auto 1fr;gap:10px;align-items:center;margin-top:13px;font-size:.93rem}
+.fields:nth-of-type(2)>b{color:var(--teal)}
+.clock{display:flex;gap:6px}
+label{background:#fafaf6;display:flex;gap:1px;align-items:center;padding:0 7px 0 0;border:1px solid #9caeae;border-radius:7px}
+label span{font-size:.78rem;color:var(--grey)}
+input,select{min-width:0;font:inherit;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1rem;background:none}
+input{border:0;width:3.1rem;padding:8px 2px;text-align:center;height:43px;border-radius:5px}
+select{background:var(--chalk);height:45px;width:100%;border-radius:7px;padding:0 7px;border:1px solid #849797}
+:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+input[aria-invalid=true],.missing{background:#ffebd5}
+.invalid{grid-column:1/-1;margin-top:0;font-size:.84rem}
+.tools{gap:9px;margin-top:16px;justify-content:flex-start}
+.tools a:not(.solid){padding:9px 2px;font-size:.92rem}
+aside{position:sticky;top:14px;scroll-margin:.8rem}
+.ticket{background:#fffdf7;border:1px solid #c8d1c5;border-top:6px solid var(--teal);border-radius:4px 4px 14px 14px;box-shadow:0 6px 16px #4945320a;padding:17px 20px 20px}
+.ticket h2{font:700 1.43rem/1.18 Georgia,"Songti TC",serif;font-variant-numeric:tabular-nums;margin:7px 0 16px}
+.ticket p,caption{color:var(--grey);font-size:.88rem;text-align:left}
+.bar{display:grid;grid-template-columns:5.15rem 1fr 4.4rem;align-items:center;gap:6px;margin-top:8px;font-size:.93rem}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.bar i{background:#eeeae1;height:12px;border-radius:3px}
+.bar s{display:block;background:#cf571e;height:100%;width:0;border-radius:3px}
+.bar+.bar s{background:var(--teal)}
+table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{padding-top:17px;border-top:1px dashed #a0aca2;margin-top:17px}
+th,td{padding:5px 2px;font-size:.91rem;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{font-size:.82rem}
+#partial:empty,#copied:empty{display:none}
+.next{max-width:50rem;border-top:1px solid var(--line);margin-top:34px;padding:24px 0 8px}
+.next h2{margin:5px 0 10px}
+blockquote{white-space:pre-line;background:#fffcf0;padding:14px 18px;border-left:4px solid #d87a1f;margin:15px 0;overflow-wrap:anywhere}
+.next p:not(.folio){margin-top:12px}
+footer{padding:25px 0 50px}
+.print-only{display:none}
+.jump,.return{padding-top:14px}
+.return{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.92rem}
+.return button{background:var(--amber);color:var(--ink)}
+#sample,#sheet{scroll-margin:12px}
+@media(max-width:908px){.work{gap:17px}.fields{grid-template-columns:1fr auto}.fields select{grid-column:1/-1}.ticket{padding:15px}.stamp{max-width:103px}}
+@media(max-width:720px){.work{grid-template-columns:1fr;gap:24px}.intro{padding-top:22px}.guide{margin-bottom:14px}.stamp{width:68px;margin-left:9px}aside{position:static}.fields{grid-template-columns:5rem auto 1fr}.fields select{grid-column:auto}}
+@media(max-width:560px){.fields{grid-template-columns:1fr auto;gap:7px}.fields select{grid-column:1/-1}.fields+.fields{border-top:1px dotted var(--line);padding-top:13px}[data-pair]{padding:13px}.start h2{font-size:1.07rem}.start button{font-size:.86rem;padding:8px 10px;max-width:55%}.folio{font-size:.7rem}.intro p:not(.folio){font-size:1rem}.stamp{width:59px}dl{grid-template-columns:1fr;gap:1px}dt{margin-top:6px}.bar{font-size:.88rem}label span{font-size:.71rem}input{width:2.48rem}}
+@media(max-width:360px){body{width:calc(100% - 20px)}.stamp{width:46px}nav{gap:8px;font-size:.78rem}.fields{gap:5px}h1{font-size:1.83rem}th,td,thead th{font-size:.75rem}.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:300px){.fields{grid-template-columns:1fr}.clock{flex-wrap:wrap}}
+@media print{
+ @page{margin:9mm}
+ :root{font-size:9pt;background:white;color:#111}
+ body{width:100%}
+ nav,.js .live:not([hidden]),.guide,footer,.jump,.return,small.warning,.next,.stamp,.tools,.intro .folio,.flag,.bar i{display:none!important}
+ .later{display:block!important}
+ .intro{padding:3px 0}.intro h1{font-size:1.4rem}header{min-height:0}.work{display:block}
+ .start{margin-top:6px}.paper{display:grid;grid-template-columns:1fr 1fr;gap:1px 10px;margin-top:5px}
+ [data-pair],[data-pair]+[data-pair]{padding:4px;border-top:1px solid;break-inside:avoid}
+ .fields,.fields+.fields{display:grid;grid-template-columns:4.5rem auto 1fr;gap:4px;margin-top:3px;border:0;padding:0}
+ .fields select{grid-column:auto;appearance:none;min-width:0}
+ input,select{height:23px;font-size:.98rem;border:0;padding:0}input{width:2rem}
+ label,select{border:0;border-bottom:1px solid var(--ink);border-radius:0}
+ input::placeholder,select:has(option[value=""]:checked){color:transparent;-webkit-text-fill-color:transparent}
+ .print-only{display:block;break-inside:avoid;padding:4px 0;font-size:.93rem}
+ .print-only p{margin:3px 0}
+ .ticket,aside{position:static;box-shadow:none;border:0;padding:0;margin-top:5px;break-inside:avoid}
+ .ticket h2{display:inline;font-size:1rem;padding-left:10px}.bar{display:inline-block;padding-right:18px}.bar b{margin-left:8px}
+ caption{margin:2px 0;padding:3px 0}th,td{padding:1px}small{margin:4px 0}
+}
+</style>
+</head>
+<body>
+<header><a class="wordmark" href="https://lazying.art/" target="_blank" rel="noopener noreferrer">LazyingArt</a>
+<nav><a href="https://lazying.art/check-the-draft/ten.html" lang="en" target="_blank" rel="noopener noreferrer">English</a><a href="https://lazying.art/check-the-draft/ten-zh.html" lang="zh-Hant" target="_blank" rel="noopener noreferrer">繁體</a><span aria-current="page" lang="zh-Hans">简体</span></nav></header>
+<main>
+ <div class="intro">
+ <svg class="stamp" viewBox="0 0 135 108" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true">
+<path d="m9 36 37-24 69 9 13 63-40 20-66-11z" fill="#fff6df"/><path d="m9 36 63 9 43-24M72 45l16 59M32 22l61 11 6 25 15-7-6-25-62-10" fill="#f2b63e"/>
+<path d="M26 72l31 4 2 9-30-4z" fill="currentColor"/><path d="m93 83 6 4 11-16" stroke="#0d6959" stroke-width="5" stroke-linecap="round"/>
+<path d="M9 52L1 49m18-25-6-8m71-6 5-9" stroke="#c14621" stroke-linecap="round"/></svg><p class="folio">上架前最后一关 · 店主工作表</p><h1>用 AI 起稿，真的快了吗？</h1><p>文案写一盒六个杯子，打开却只有两个。等你敢把商品页给顾客看，再停表。</p>
+ </div>
+ <details class="guide"><summary>怎么比才公平？</summary><ol><li>挑两件不同、难度相近的商品做一组。抛硬币决定哪件由 AI 起稿，另一件自己写。下一组换另一种方法先做。</li><li>从读资料开始计时，把起稿、核对和修改都算进去。等供应商回复或做其他事时暂停。</li><li>每篇只记影响最大的一类。同一处数量写错三次，也只算一篇。</li><li>还在等证明，先填已用的时间，选「待核实」。有答案后，更新总时间和最终分类。</li></ol>
+ <h2>符合多项时，选排在最后的一项</h2><dl><dt>无修改</dt><dd>可以直接上架。</dd><dt>只改字句</dt><dd>只改了措辞。</dd><dt>删去无据说法</dt><dd>删掉没有根据的说法，例如「可放入洗碗机」。</dd><dt>更正事实</dt><dd>资料写两个杯子，把六个改回两个。</dd><dt>待核实</dt><dd>还有资料要查，暂时不能上架。</dd></dl>
+ </details>
+ <noscript><p>可以打印空白工作表，手动汇总可比较的组。自动计算和 CSV 需要启用 JavaScript。</p></noscript>
+ <div class="work"><div class="sheet" id="sheet">
+  <div class="start"><h2 id="sheet-name">我的记录</h2><button id="sample" class="live">看看四组虚构例子</button></div>
+  <small class="warning">只填时间和分类。数据暂存在这个标签页里，关闭、刷新或切换语言前请先下载 CSV。</small>
+  <div class="paper"><section tabindex="-1" data-pair="1"><h3>第 1 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="第 1 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="第 1 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 1 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-1-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="第 1 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="第 1 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 1 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-1-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="2"><h3>第 2 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-2-0" aria-label="第 2 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-2-0" aria-label="第 2 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 2 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-2-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-2-1" aria-label="第 2 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-2-1" aria-label="第 2 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 2 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-2-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="3"><h3>第 3 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-3-0" aria-label="第 3 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-3-0" aria-label="第 3 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 3 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-3-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-3-1" aria-label="第 3 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-3-1" aria-label="第 3 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 3 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-3-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="4"><h3>第 4 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-4-0" aria-label="第 4 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-4-0" aria-label="第 4 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 4 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-4-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-4-1" aria-label="第 4 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-4-1" aria-label="第 4 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 4 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-4-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="5"><h3>第 5 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-5-0" aria-label="第 5 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-5-0" aria-label="第 5 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 5 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-5-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-5-1" aria-label="第 5 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-5-1" aria-label="第 5 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 5 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-5-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="6"><h3>第 6 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-6-0" aria-label="第 6 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-6-0" aria-label="第 6 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 6 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-6-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-6-1" aria-label="第 6 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-6-1" aria-label="第 6 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 6 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-6-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="7"><h3>第 7 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-7-0" aria-label="第 7 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-7-0" aria-label="第 7 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 7 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-7-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-7-1" aria-label="第 7 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-7-1" aria-label="第 7 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 7 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-7-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="8"><h3>第 8 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-8-0" aria-label="第 8 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-8-0" aria-label="第 8 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 8 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-8-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-8-1" aria-label="第 8 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-8-1" aria-label="第 8 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 8 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-8-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="9"><h3>第 9 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-9-0" aria-label="第 9 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-9-0" aria-label="第 9 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 9 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-9-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-9-1" aria-label="第 9 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-9-1" aria-label="第 9 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 9 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-9-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section>
+  <section tabindex="-1" data-pair="10"><h3>第 10 组 <span class="flag"></span></h3><div class="fields"><b>自己写</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-10-0" aria-label="第 10 组 自己写 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-10-0" aria-label="第 10 组 自己写 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 10 组 自己写 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-10-0" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-10-1" aria-label="第 10 组 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-10-1" aria-label="第 10 组 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
+      <select autocomplete="off" aria-label="第 10 组 AI 起稿 结果"><option value="">选择结果</option><option value="clean">无修改</option><option value="wording">只改字句</option><option value="removed">删去无据说法</option><option value="corrected">更正事实</option><option value="open">待核实</option></select>
+      <p class="invalid" id="err-10-1" hidden>请填 0 至 599 分及 0 至 59 秒，合计至少一秒。</p></div></section></div>
+  <div class="tools live">
+   <button class="solid" id="add">下一组 +</button><button id="more">展开全部十组</button><a href="#summary">看合计 ↓</a>
+  </div>
+ </div>
+ <aside id="summary" tabindex="-1">
+ <div class="ticket">
+  <span class="folio" id="matches">可比较的组数</span><h2 id="head" aria-live="polite">填完一组就能比较。</h2>
+  <p>双方都可上架的组别 · 总用时 · 分／秒</p><div class="bar"><span>自己写</span><i><s id="bar0"></s></i><b id="time0">—</b></div><div class="bar"><span>AI 起稿</span><i><s id="bar1"></s></i><b id="time1">—</b></div>
+  <table><caption>所有已记录的商品</caption><thead><tr><td></td><th>已记录</th><th>删除</th><th>更正</th><th>待核实</th></tr></thead><tbody><tr><th scope="row">自己写</th><td id="logged0">—</td><td id="removed0">—</td><td id="facts0">—</td><td id="open0">—</td></tr><tr><th scope="row">AI 起稿</th><td id="logged1">—</td><td id="removed1">—</td><td id="facts1">—</td><td id="open1">—</td></tr></tbody></table>
+  <small id="partial" role="status"></small>
+  <small>时间只算两篇都能上架的组。下表包括全部已记录的商品。「删除」指删去无根据的说法，「更正」指按资料修正事实。每篇只选一类。</small>
+  <div class="return" hidden><a href="#sheet">查看四组例子 ↑</a><button id="return">回到我的记录</button></div>
+  <div class="tools live"><button class="solid" id="export">下载 CSV</button><button id="print">打印十组工作表</button></div>
+  <p class="jump"><a href="#memo">把统计写进笔记 ↓</a></p>
+ </div>
+ <small>这里只统计这一批。商品不同、有的组还没做完，都会影响比较。销量和退货要单独看。</small>
+ </aside></div>
+ <div class="print-only"><h3>符合多项时，选排在最后的一项</h3><p>无修改　/　只改字句　/　删去无据说法　/　更正事实　/　待核实</p><p>挑两件不同、难度相近的商品做一组。抛硬币决定哪件由 AI 起稿，另一件自己写。下一组换另一种方法先做。 从读资料开始计时，把起稿、核对和修改都算进去。等供应商回复或做其他事时暂停。</p><b>https://lazying.art/check-the-draft/ten-hans.html</b></div>
+ <section class="next" id="memo">
+  <p class="folio">AiMemo</p>
+  <h2>下次上架，先查哪几项？</h2><p>把这个问题存到笔记里。可以自己列清单，也可以把统计结果和问题交给助手整理。</p>
+  <blockquote id="message">下一批有十篇商品介绍，上架前要查什么？请为数量、随附配件和发货承诺列一张简短的核对清单。没确定的地方保留为问题，等我提供证据再确认。</blockquote>
+  <div class="tools"><button class="live" id="copy">复制统计和问题</button><a target="_blank" rel="noopener noreferrer" class="solid" href="https://aimemo.lazying.art/">打开 AiMemo 网页版 ↗</a></div>
+  <p role="status" id="copied"></p><p>AiMemo 是我们的笔记工具。注册后可以免费在网页版写笔记，每月有 30 次免费 AI 回复。每个工作日问一次再追问一次，20 天会用到 40 次。Personal 每月 US$2.99，含 300 次。AI 功能需要联网，可以自行决定是否使用。 <a target="_blank" rel="noopener noreferrer" href="https://lazying.art/aimemo-plans/zh.html">比较用量和价格（繁体） ↗</a></p>
+  <small>用 AI 前请先删掉客户和供应商资料，再对照原文核实回答。</small>
+ </section>
+ <footer><a target="_blank" rel="noopener noreferrer" href="https://lazying.art/check-the-draft/hans.html">试改五封短邮件 →</a></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const words={"sample":"看看四组虚构例子","preview":"虚构例子","back":"回到我的记录","sampleNote":"虚构数据","current":"我的记录","names":["自己写","AI 起稿"],"count":"可比较的组数","sums":"双方都可上架的组别 · 总用时","totals":"所有已记录的商品","scope":"时间只算两篇都能上架的组。下表包括全部已记录的商品。「删除」指删去无根据的说法，「更正」指按资料修正事实。每篇只选一类。","checked":"已记录","removed":"删除","corrections":"更正","pending":"待核实","faster":"用 AI 省下","slower":"用 AI 多花","parity":"总用时相同","start":"填完一组就能比较。","partial":"填完两行就能比较。","wait":"待核实","counted":"已计时","left":"没填完的行数","prompt":"下一批有十篇商品介绍，上架前要查什么？请为数量、随附配件和发货承诺列一张简短的核对清单。没确定的地方保留为问题，等我提供证据再确认。","wall":"分／秒","copied":"已复制，可以自行粘贴到笔记中。","fallback":"选中下方文字即可复制。"};
+// Pairs are [manual, AI-assisted]. The outcome is the highest applicable
+// severity. Rows retain times for waiting listings even though they're not ready.
+const classes = ['clean', 'wording', 'removed', 'corrected', 'open'];
+
+const example = [
+  [['9','50','wording'],['5','32','corrected']],
+  [['11','02','clean'],['10','31','removed']],
+  [['8','50','clean'],['9','02','wording']],
+  [['8','15','corrected'],['3','54','open']]
+];
+
+function entry([minutes, seconds, outcome]) {
+  const blank = minutes === '' && seconds === '';
+  if (blank && !outcome) return {state:'blank'};
+  const time = 60 * Number(minutes) + Number(seconds);
+  if (!/^\d{0,3}$/.test(minutes) || !/^\d{0,2}$/.test(seconds)
+      || Number(minutes)>599 || Number(seconds)>59 || (!blank && !time)) {
+    return {state:'invalid'};
+  }
+  if (blank || !classes.includes(outcome)) return {state:'partial'};
+  return {state:'logged',time,outcome};
+}
+
+function measure(pairs) {
+  const columns = [0,1].map(()=>({time:0, logged:0, removed:0, facts:0, open:0}));
+  let matched = 0, incomplete = 0;
+  const ledger = pairs.map(pair=>{
+    const entries = pair.map(entry);
+    const usable = entries.every(e=>e.state==='logged' && e.outcome!=='open');
+    if (usable) matched++;
+    entries.forEach((e,i)=>{
+      if (e.state!=='logged') {
+        if (e.state!=='blank') incomplete++;
+        return;
+      }
+      columns[i].logged++;
+      if (e.outcome==='open') columns[i].open++;
+      if (e.outcome==='removed') columns[i].removed++;
+      if (e.outcome==='corrected') columns[i].facts++;
+      if (usable) columns[i].time+=e.time;
+    });
+    return {entries,usable};
+  });
+  return {columns,ledger,matched,incomplete,difference:columns[0].time-columns[1].time};
+}
+
+function clock(total) {
+  return Math.floor(total/60)+':'+String(total%60).padStart(2,'0');
+}
+
+// No copied text or unparsed input is exported. One line per logged listing.
+function csv(result, demo) {
+  const rows = [['sheet','pair','method','seconds','outcome','timed_comparison']];
+  result.ledger.forEach(({entries,usable},n)=>entries.forEach((e,i)=>{
+    if(e.state==='logged')rows.push([demo?'example':'personal',n+1,i?'AI draft':'by hand',e.time,e.outcome,usable?1:0]);
+  }));
+  return rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
+}
+const $ = s => document.querySelector(s);
+const all = s => Array.from(document.querySelectorAll(s));
+const panels = all('[data-pair]');
+const fields = panels.map(panel=>Array.from(panel.querySelectorAll('.fields'),row=>Array.from(row.querySelectorAll('input,select'))));
+let limit = 1, preview=false, backup=[];
+function values(){
+  return fields.map(pair=>pair.map(row=>row.map(el=>el.value)));
+}
+function render() {
+  const active = preview?example.length:limit;
+  const result = measure(values());
+  const {matched,incomplete,difference,ledger,columns} = result;
+  const logged = columns[0].logged+columns[1].logged;
+  $('#sheet').classList.toggle('example',preview);
+  $('#sample').textContent = preview?words.back:words.sample;
+  $('#sample').setAttribute('aria-pressed',String(preview));
+  $('#sheet-name').textContent = preview?words.sampleNote:words.current;
+  $('#head').textContent = matched
+    ? (difference ? (difference>0?words.faster:words.slower)+'  '+clock(Math.abs(difference)) : words.parity)
+    : words.start;
+  $('#matches').textContent = (preview?words.preview+' · ':'')+words.count+' · '+matched;
+  $('.return').hidden=!preview;
+  const max = Math.max(1,...columns.map(c=>c.time));
+  for (const [i,col] of columns.entries()) {
+    $('#time'+i).textContent = matched?clock(col.time):'—';
+    $('#bar'+i).style.width = col.time/max*100+'%';
+    for (const counter of ['logged','removed','facts','open']) $('#'+counter+i).textContent = col[counter];
+  }
+  $('#partial').textContent = incomplete?words.left+' · '+incomplete:'';
+  $('#export').disabled = !logged || incomplete>0;
+  $('#add').hidden = $('#more').hidden = preview || active===panels.length;
+  for (const [i,panel] of panels.entries()) {
+    panel.classList.toggle('later',i>=active);
+    const {entries,usable} = ledger[i];
+    const waiting=entries.some(e=>e.outcome==='open');
+    const flag=panel.querySelector('.flag');
+    flag.textContent = usable?words.counted:waiting?words.wait:entries.some(e=>e.state!=='blank')?words.partial:'';
+    flag.classList.toggle('ready',usable);
+    flag.classList.toggle('waiting',waiting);
+    fields[i].forEach((row,j)=>{
+      const invalid=entries[j].state==='invalid';
+      const partial=entries[j].state==='partial';
+      row.forEach((el,k)=>{
+        el.disabled=preview;
+        if(k<2)el.setAttribute('aria-invalid',String(invalid));
+        el.classList.toggle('missing',partial && (k===2?!el.value:!row[0].value&&!row[1].value));
+      });
+      panel.querySelectorAll('.invalid')[j].hidden=!invalid;
+    });
+  }
+  const summary=[preview?words.sampleNote:words.current];
+  if (logged) {
+    summary.push(words.count+' '+matched);
+    if (matched) summary.push(words.sums+' ('+words.wall+')');
+    if (matched) columns.forEach((col,i)=>summary.push(words.names[i]+' '+clock(col.time)));
+    summary.push(words.totals);
+    columns.forEach((c,i)=>summary.push([words.names[i],words.checked+' '+c.logged,words.removed+' '+c.removed,words.corrections+' '+c.facts,words.pending+' '+c.open].join(' · ')));
+    summary.push(words.scope);
+    if(incomplete)summary.push($('#partial').textContent);
+  }
+  summary.push('',words.prompt);
+  $('#message').textContent=summary.join('\n');
+  $('#copied').textContent='';
+  return result;
+}
+function jump(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}
+$('#add').onclick=()=>{
+  if(preview||limit===10)return;
+  renderMore(limit+1);
+};
+function renderMore(n) {
+  const first=panels[limit];
+  limit=n;
+  render();
+  jump(first);
+}
+$('#more').onclick=()=>{if(!preview&&limit<10)renderMore(10);};
+$('#sample').onclick=()=>{
+  if (!preview) backup=values();
+  preview=!preview;
+  const state=preview?example:backup;
+  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+  render();
+  if(preview && window.matchMedia('(max-width:720px)').matches)jump($('#summary'));
+  if(!preview)jump($('#sample'));
+};
+$('#return').onclick=()=>{ if(preview)$('#sample').click(); };
+$('#sheet').addEventListener('input',render);
+$('#sheet').addEventListener('change',render);
+$('#export').onclick=()=>{
+  const result=render();
+  if ($('#export').disabled)return;
+  const a=document.createElement('a');
+  a.download=(preview?'example-':'')+'listing-times.csv';
+  a.href=URL.createObjectURL(new Blob([csv(result,preview)],{type:'text/csv;charset=utf-8'}));
+  document.body.appendChild(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('#print').onclick=()=>window.print();
+$('#copy').onclick=async()=>{
+  const message=$('#message');
+  try {
+    await navigator.clipboard.writeText(message.textContent);
+    $('#copied').textContent=words.copied;
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(message);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('#copied').textContent=words.fallback;
+  }
+};
+render();
+document.documentElement.classList.add('js');
+})();
+</script>
+</body>
+</html>
