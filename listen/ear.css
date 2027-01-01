@@ -96,6 +96,7 @@ footer { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .4re
 
 /* A direct look at the paid practice screens. Keep all three visible without JS. */
 #game .peek-cta { margin-top:.35rem; text-decoration-thickness:1px }
+#recap .peek-price { display:block; margin:0 0 .5rem; color:#d2d2ea; font-size:.85rem; text-wrap:balance }
 .peek { background:#f5f5fc; border-radius:1rem; padding:.6rem }
 .peek-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem }
 .peek-tabs button { background:#e5e5f5; padding:.32rem; font-size:.94rem; line-height:1.2 }

@@ -52,7 +52,8 @@ function showRound() {
   const link = find('round-link');
   link.hash = current+'-'+(order+1);
   link.textContent = link.href;
-  find('stretch').textContent = score === 3 ? copy.five : copy.three;
+  const suggestion = score === 3 ? copy.five : copy.three;
+  find('stretch').textContent = current === 'yue' && copy.record ? copy.record : suggestion;
   recap.hidden = false;
 }
 function step() {

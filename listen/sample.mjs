@@ -13,7 +13,19 @@ if (preview) {
   if (switches.length && switches.length === cards.length &&
       switches.every((button, i) => button.getAttribute('aria-controls') === cards[i].id)) {
     for (const button of switches) button.addEventListener('click', () => select(button));
-    select(switches[0]);
+    // Match the word on the practice screen. Following #get or replaying a
+    // round in the same language should keep the reader’s own tab choice.
+    let lastPair;
+    const syncPair = () => {
+      const pair = document.querySelector('#pairs [aria-pressed="true"]')?.dataset.pair;
+      if (lastPair && pair === lastPair) return;
+      lastPair = pair;
+      const voice = switches.find(button => button.getAttribute('aria-controls') === 'peek-voice');
+      select(pair === 'yue' && voice ? voice : switches[0]);
+    };
+    syncPair();
+    document.querySelector('#pairs')?.addEventListener('click', syncPair);
+    window.addEventListener('hashchange', syncPair);
     choices.hidden = false;
   }
 

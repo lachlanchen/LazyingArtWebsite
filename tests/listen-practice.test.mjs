@@ -248,6 +248,28 @@ function exercise(v,pair,order,picks) {
   assert.ok(v.recap.hidden && v['round-link'].hidden);
   assert.equal(v.track.textContent,'1 / 3');
 }
+test('the suggested next exercise follows the listening pair, not the page language',()=>{
+  for(const [lang,slug] of frames){
+    const html=read('listen/'+(slug||'index.html'));
+    const record=html.match(/data-record="([^"]+)"/)?.[1];
+    assert.match(record,/你/);
+    assert.match(html,/<small class="peek-price">[^<]+<\/small>/);
+    for(const pair of ['en','zh','yue']){
+      for(const right of [false,true]){
+        const v=game(.47,true,'#'+pair+'-2',true);
+        v.playground.dataset.record=record;
+        for(const [i,pick] of [...orders[1]].entries()){
+          v.hear.click();
+          v.sound.onended();
+          v.answers.nodes[right?Number(pick):1-Number(pick)].click();
+          if(i<2)v.next.click();
+        }
+        assert.equal(v.stretch.textContent,pair==='yue'?record:right?'five':'three',lang+'/'+pair);
+        assert.ok(v.result.textContent.endsWith((right?'3':'0')+'/3'));
+      }
+    }
+  }
+});
 test('all six orders play both sounds without disclosing any earlier choices',()=>{
   for(const [n,order] of orders.entries()) {
     for(let answer=0;answer<8;answer++) {
