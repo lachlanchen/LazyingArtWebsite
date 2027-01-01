@@ -88,3 +88,8 @@ summary{color:var(--deep);padding:.66rem 0;text-underline-offset:.21em;text-deco
   .kana{font-size:3rem}
   .hint{font-size:1.12rem;gap:.3rem}
 }
+#course .screen{margin:0}
+#course figure{margin:0 auto 1rem;text-align:center}
+#course figure img{width:100%;max-width:16rem;height:auto;border-radius:.56rem;border:1px solid #899885;margin:.25rem 0}
+#course figcaption{font-size:.84rem;color:#324949}
+#course a.reading{display:flex;align-items:center;min-height:44px;margin-top:.75rem}

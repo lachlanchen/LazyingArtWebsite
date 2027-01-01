@@ -82,11 +82,22 @@ ${refs}
       <img src="/logos/apps/clearpair-japanese.webp" width="62" height="62" alt="">
       <h2 id="more">${c.offer}</h2>
       <p>${c.copy}</p>
+      <details class="screen">
+        <summary>${c.preview}</summary>
+        <p>${c.trick}</p>
+        <figure>
+          <img src="loops-jp.png" alt="${c.screen}" loading="lazy" width="333" height="592">
+          <figcaption>ClearPair Japanese · Google Play<br>
+            <a href="https://github.com/KanjiVG/kanjivg">KanjiVG</a> · Ulrich Apel &amp; contributors · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+          </figcaption>
+        </figure>
+      </details>
       <div class="stores">
         <a href="https://apps.apple.com/app/id6819458905">App Store ↗<span>${c.apple}</span><b>${c.prices[0]}</b></a>
         <a href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese">Google Play ↗<span>${c.play}</span><b>${c.prices[1]}</b></a>
       </div>
       <small>${c.priceNote} <time datetime="2027-01-01">2027-01-01</time>. ${c.terms}</small>
+      <a class="reading" href="/try/${c.file.replace('kana','train')}">${c.train} →</a>
       <a href="${c.home}">${c.other} →</a>
     </section>
   </main>
