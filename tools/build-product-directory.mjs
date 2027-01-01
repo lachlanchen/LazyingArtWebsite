@@ -261,6 +261,7 @@ const exercises = [
   'try/', 'listen/', 'listen/zh.html', 'listen/hans.html',
   'try/pairs.html', 'try/pairs-zh.html',
   'try/marks.html', 'try/marks-zh.html', 'try/marks-hans.html',
+  'listen/kana.html', 'listen/kana-zh.html', 'listen/kana-hans.html',
   'night-market/', 'yum-cha/', 'yum-cha/en.html', 'yum-cha/ja.html',
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',

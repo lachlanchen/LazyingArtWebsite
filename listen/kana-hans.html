@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>一件 T 恤，四个片假名 · 试玩片假名 · LazyingArt</title>
+  <meta name="description" content="“去罗森买一件 T 恤。” 这句日语里，刚好藏着四个很像的片假名。你能填对几个？">
+  <link rel="canonical" href="https://lazying.art/listen/kana-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/kana.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/kana-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/kana-hans.html">
+  <meta property="og:title" content="一件 T 恤，四个片假名">
+  <meta property="og:description" content="“去罗森买一件 T 恤。” 这句日语里，刚好藏着四个很像的片假名。你能填对几个？">
+  <meta property="og:url" content="https://lazying.art/listen/kana-hans.html">
+  <link rel="stylesheet" href="kana.css">
+  <link rel="icon" href="/logos/apps/clearpair-japanese.webp">
+  <script type="module" src="kana-ui.mjs"></script>
+</head>
+<body>
+  <header><a href="/">LazyingArt</a><nav aria-label="页面语言"><a href="kana.html" lang="en">English</a><a href="kana-zh.html" lang="zh-Hant">繁體</a></nav></header>
+  <main>
+    <section class="lesson">
+      <h1>一件 T 恤，四个片假名</h1>
+      <p class="intro">“去罗森买一件 T 恤。” 这句日语里，刚好藏着四个很像的片假名。你能填对几个？</p>
+      <div id="plain"><p lang="ja">ロー□□でT□ャ□を買う。</p>四个空格依次填入 so、n、shi、tsu。</div>
+      <div id="till" hidden
+        data-question="哪个字读“{}”？"
+        data-try="先看短笔画是直的还是斜躺的。"
+        data-replay="再玩一次"
+        data-next="下一个"
+        data-full="看整句"
+        data-total="一次答对"
+        data-yes="答对了！"
+        data-show="答案是"
+        data-up="从左下往右上挑。"
+        data-down="从右上往左下撇。"
+        data-recap="Rōson de tīshatsu o kau.">
+        <div class="tape"><b>日语</b><span id="count"></span></div>
+        <div id="marked" aria-hidden="true">
+          <div class="line"><small>店名</small><span lang="ja">ロー<span class="slot"></span><span class="slot"></span>で</span></div>
+          <div class="line"><small>衣服</small><span lang="ja">T<span class="slot"></span>ャ<span class="slot"></span>を買う。</span></div>
+        </div>
+        <p class="answer" id="model" lang="ja" hidden></p>
+        <p id="guide" aria-live="polite"></p>
+        <div id="choice" role="group" aria-labelledby="guide"><button type="button"><span class="kana" lang="ja"></span><span class="sound"></span></button><button type="button"><span class="kana" lang="ja"></span><span class="sound"></span></button></div>
+        <div class="result">
+          <div id="explanation" hidden><span id="demo"></span></div>
+          <p id="status" role="status" aria-atomic="true"></p>
+        </div>
+        <div class="steps">
+          <button id="again" type="button" hidden>重看笔画 ↻</button>
+          <button id="advance" type="button" hidden></button>
+        </div>
+      </div>
+      <details>
+        <summary>看四个字的最后一笔</summary>
+        <p lang="ja" class="answer">ローソンでTシャツを買う。</p>
+        <div class="hint"><span><b lang="ja">ソ</b> ↙<small>so</small></span><span><b lang="ja">ン</b> ↗<small>n</small></span><span><b lang="ja">シ</b> ↗<small>shi</small></span><span><b lang="ja">ツ</b> ↙<small>tsu</small></span></div>
+        <h2>用手指在空中写一次</h2>
+        <p>店名“ローソン”最后两个字，长笔画先往下、再往上。“Tシャツ”里的两个大字刚好反过来。小小的“ャ”和“シ”合起来读 sha。</p>
+      </details>
+    </section>
+    <section id="course" aria-labelledby="more">
+      <img src="/logos/apps/clearpair-japanese.webp" width="62" height="62" alt="">
+      <h2 id="more">在 ClearPair 里多认几个字</h2>
+      <p>我们做的 ClearPair 日语课有这两组片假名，还有“ぬ”和“め”。这页是免费延伸练习，免登录，不用麦克风。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6819458905">App Store ↗<span>全部 8 门课</span><b>中国 ¥8 · 新加坡 S$0.98</b></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese">Google Play ↗<span>日语单科</span><b>新加坡 S$1.48</b></a>
+      </div>
+      <small>付费下载 · 价格核对于 <time datetime="2027-01-01">2027-01-01</time>. 实际售价与供应地区以当地商店为准。</small>
+      <a href="hans.html">试听 L 和 N →</a>
+    </section>
+  </main>
+  <footer><a href="/">LazyingArt</a><a href="hans.html#other">ClearPair ↗</a></footer>
+    <template id="sweep-0"><svg aria-hidden="true" viewBox="0 0 100 100" width="72" height="72">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+        <path d="M21 19 Q27 25 32 39"/>
+        <path d="M78 16 Q70 57 30 81" stroke-opacity=".18"/>
+        <path d="M78 16 Q70 57 30 81" pathLength="1" class="trace"/>
+      </g>
+      <circle cx="78" cy="16" r="5" fill="#af321d"/>
+    </svg></template>
+    <template id="sweep-1"><svg aria-hidden="true" viewBox="0 0 100 100" width="72" height="72">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+        <path d="M16 24 Q26 26 37 34"/>
+        <path d="M19 79 Q61 72 84 28" stroke-opacity=".18"/>
+        <path d="M19 79 Q61 72 84 28" pathLength="1" class="trace"/>
+      </g>
+      <circle cx="19" cy="79" r="5" fill="#af321d"/>
+    </svg></template>
+    <template id="sweep-2"><svg aria-hidden="true" viewBox="0 0 100 100" width="72" height="72">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+        <path d="M23 16 Q33 18 43 24"/><path d="M12 41 Q22 43 32 50"/>
+        <path d="M24 82 Q61 73 85 32" stroke-opacity=".18"/>
+        <path d="M24 82 Q61 73 85 32" pathLength="1" class="trace"/>
+      </g>
+      <circle cx="24" cy="82" r="5" fill="#af321d"/>
+    </svg></template>
+    <template id="sweep-3"><svg aria-hidden="true" viewBox="0 0 100 100" width="72" height="72">
+      <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+        <path d="M13 25 Q20 34 24 45"/><path d="M39 16 Q44 25 48 36"/>
+        <path d="M83 21 Q75 62 35 83" stroke-opacity=".18"/>
+        <path d="M83 21 Q75 62 35 83" pathLength="1" class="trace"/>
+      </g>
+      <circle cx="83" cy="21" r="5" fill="#af321d"/>
+    </svg></template>
+</body>
+</html>
