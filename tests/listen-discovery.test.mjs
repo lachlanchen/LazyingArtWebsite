@@ -35,9 +35,9 @@ test('both speech apps have a preview or comparison alongside their existing sto
 
 test('each exercise in the discovery sitemap resolves to a unique local page', () => {
   const urls = [...read('discovery-sitemap.xml').matchAll(/<loc>https:\/\/lazying\.art\/(.*?)<\/loc>/g)].map(m => m[1]);
-  const exercises = urls.filter(p => /^(try|night-market|yum-cha|reread|spin|listen)\//.test(p));
+  const exercises = urls.filter(p => /^(try|night-market|yum-cha|reread|rewind|spin|listen)\//.test(p));
   assert.equal(exercises.length, new Set(exercises).size);
-  for (const prefix of ['try/','listen/','night-market/','yum-cha/','reread/','spin/']) {
+  for (const prefix of ['try/','listen/','night-market/','yum-cha/','reread/','rewind/','spin/']) {
     assert.ok(exercises.includes(prefix), prefix);
   }
   for (const suffix of ['zh.html','hans.html']) {

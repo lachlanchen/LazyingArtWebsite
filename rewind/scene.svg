@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0e2938"/><stop offset="1" stop-color="#155057"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe19a"/><stop offset=".12" stop-color="#ffc056"/><stop offset=".97" stop-color="#f78635"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse" x="20" y="1">
+      <path d="M34 0H0V34" stroke="#9bdcca" stroke-opacity=".18" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="ruler" width="20.4" height="15" patternUnits="userSpaceOnUse" x="3" y="170">
+      <path d="M0 0V12" stroke="#92c6c0" stroke-width="4"/>
+    </pattern>
+    <g id="rim">
+      <circle r="17" fill="#091e2a" stroke="#13313a" stroke-width="2"/>
+      <circle r="12" fill="#b4d9cd"/>
+      <path d="M0 -11V11M-9.53 -5.5L9.53 5.5M-9.53 5.5L9.53 -5.5" stroke="#528c87" stroke-width="3"/>
+      <circle r="5" fill="#163844"/>
+      <circle cx="0" cy="-11" r="3.3" fill="#fffdf5"/>
+    </g>
+  </defs>
+  <rect width="720" height="244" fill="url(#sky)"/>
+  <rect width="720" height="168" fill="url(#grid)"/>
+  <path d="M360 0V196" stroke="#e9fff8" stroke-width="2.5" stroke-dasharray="5 6" opacity=".75"/>
+  <path d="M350 43H370L360 58Z" fill="#a3f3d4"/>
+  <g stroke-linejoin="round">
+    <path d="M30 89V166H13" stroke="#9ebbb2" stroke-width="12"/>
+    <circle cx="30" cy="120" r="9" fill="#f4d5a1" stroke="#0c303c" stroke-width="3"/>
+    <path id="spring" stroke="#c9efe2" stroke-linecap="round" stroke-width="4" d="M34 120H296"/>
+    <path d="M0 166H720" stroke="#081c2b" stroke-width="10"/>
+    <path d="M0 164H720" stroke-width="4" stroke="#d7fff2"/>
+    <path d="M0 169H720" stroke="#6ba7a5" stroke-width="3"/>
+    <g id="cart">
+      <rect x="296" y="87" width="128" height="58" rx="12" fill="#0a2430" stroke="#0a2430" stroke-width="7"/>
+      <rect x="296" y="84" width="128" height="54" rx="12" fill="url(#gold)"/>
+      <rect x="304" y="92" width="112" height="38" rx="6" stroke="#7b4626" stroke-width="1.5"/>
+      <path d="M289 138H431" stroke="#d17533" stroke-width="8" stroke-linecap="round"/>
+      <g id="wheels">
+        <g transform="translate(321 146)"><use href="#rim"/></g>
+        <g transform="translate(399 146)"><use href="#rim"/></g>
+      </g>
+      <text x="360" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="#2b2d29">1 kg</text>
+      <path d="M352 144H368L360 156Z" fill="#fff5c8"/>
+    </g>
+  </g>
+  <rect x="51" y="171" width="618" height="15" fill="url(#ruler)"/>
+  <path d="M156 171V194M258 171V187M360 171V197M462 171V187M564 171V194" stroke="#e1fff4" stroke-width="4"/>
+  <g font-family="system-ui,sans-serif" fill="#d5f7ee" font-size="26" font-weight="600" text-anchor="middle">
+    <text x="156" y="222">−1 m</text>
+    <text x="360" y="222" fill="#fff">0</text>
+    <text x="564" y="222">+1 m</text>
+  </g>
+</svg>
