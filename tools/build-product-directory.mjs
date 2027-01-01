@@ -183,6 +183,7 @@ const card = item => {
     clearpair: ['listen/#other', 'Compare the eight courses'],
     bunko: ['one-star-books/', 'Guess the book'],
     aimemo: ['aimemo-plans/', 'Compare AI plans'],
+    lazyoracle: ['years/', 'Solve the calendar puzzle'],
   }[item.id];
   const practiceLink = exercise ? `<a class="source-link" href="../${exercise[0]}">${exercise[1]}</a>` : '';
   const secondaryLinks = `${primaryLink}${practiceLink}${item.storyUrl ? `<a class="source-link" href="${escape(item.storyUrl)}">Read the story</a>` : ''}${item.repository ? `<a class="source-link" href="${escape(item.repository)}">Source: ${escape(item.repository.split('/').at(-1))}</a>` : ''}${(item.referenceLinks || []).map(link => `<a class="source-link" href="${escape(link.url)}">${escape(link.label)}</a>`).join('')}`;
@@ -277,6 +278,7 @@ const exercises = [
   'night-market/', 'yum-cha/', 'yum-cha/en.html', 'yum-cha/ja.html',
   'yum-cha/order.html', 'yum-cha/order-hans.html', 'yum-cha/order-en.html', 'yum-cha/order-ja.html',
   'yum-cha/eight.html', 'yum-cha/eight-zh.html', 'yum-cha/eight-hans.html',
+  'years/', 'years/zh.html', 'years/hans.html',
   'yum-cha/thanks.html', 'yum-cha/thanks-hans.html', 'yum-cha/thanks-en.html', 'yum-cha/thanks-ja.html',
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',
