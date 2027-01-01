@@ -2,6 +2,7 @@
 import {readFileSync as read,writeFileSync as write} from 'node:fs';
 import assert from 'node:assert/strict';
 const pages = JSON.parse(read(new URL('./order-data.json',import.meta.url)));
+const replies = JSON.parse(read(new URL('./thanks-data.json', import.meta.url)));
 const base = 'https://lazying.art/yum-cha/';
 const path = d => base + d.file;
 const h = x => x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
@@ -18,6 +19,7 @@ function pair(d,[q,a,b],i) {
     </fieldset>`;
 }
 function output(d) {
+  const reply = replies.find(page => page.lang === d.lang);
   const url = path(d);
   const card = d.file.replace('.html','.png');
   const tea = `<img src="counter.svg" alt="${h(d.pic)}" width="236" height="154">`;
@@ -114,6 +116,7 @@ ${d.q.map((q,i)=>pair(d,q,i)).join('\n')}
   </main>
   <footer>
     <a href="${d.clock}">← ${h(d.back)}</a>
+    <a href="thanks${reply.slug}.html">${h(reply.nextStory)} →</a>
     <p>${h(d.refs)} · ${d.credit}</p>
     ${terms.map(t=>`<a lang="yue-Hant" href="https://words.hk/zidin/${encodeURIComponent(t)}">${t} ↗</a>`).join(' ')}
   </footer>
