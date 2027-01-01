@@ -71,3 +71,30 @@ test('sharing shows a real first question in the page language', () => {
     }
   }
 });
+
+test('three spoken meeting times work without scripts, one word changes per turn', () => {
+  for (const [,file] of editions) {
+    const html = load('yum-cha/' + (file || 'index.html'));
+    assert.equal(html.match(/href="#say"/g)?.length, 1);
+    const part = html.split('<section id="say" aria-labelledby="say-title">')[1].split('</section>')[0];
+    assert.match(part, /gei2 dim2 gin3/);
+    const cards = part.split('<details name="practice">').slice(1);
+    assert.equal(cards.length, 3);
+    const numerals = {3:['三','saam1'],4:['四','sei3'],9:['九','gau2']};
+    const prompts = [[3,20],[3,45],[9,45]];
+    let last;
+    for (const [index, card] of cards.entries()) {
+      const [h, m] = prompts[index];
+      const [hour, hourSound] = numerals[h];
+      const [hand, handSound] = numerals[m/5];
+      const answer = hour+'點'+hand+'見';
+      const [front,back] = card.split('</summary>');
+      assert.ok(front.includes('<summary><b>'+h+':'+m+'</b>'));
+      assert.ok(!front.includes(answer));
+      assert.ok(back.includes('lang="yue-Hant">'+answer+'！</strong>'));
+      assert.ok(back.includes('lang="yue-Latn">'+hourSound+' dim2 '+handSound+' gin3</span>'));
+      if (last) assert.equal([...last].filter((c,i) => answer[i] !== c).length,1);
+      last = answer;
+    }
+  }
+});

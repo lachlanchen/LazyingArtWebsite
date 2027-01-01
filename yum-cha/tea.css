@@ -79,3 +79,15 @@ footer a {min-height:44px;display:flex;align-items:center}
 @media(max-width:350px){header{padding:.3rem .72rem}header a{font-size:.8rem}nav a{padding:.1em .3em}.home{font-size:1rem}.sign{padding-left:.45rem;padding-right:.45rem}.line{font-size:.86rem}.line b{font-size:.83rem}}
 @media(forced-colors:active){.right{outline:3px double}.answers button[aria-pressed=true]{text-decoration:underline}button, .sounds, .shop a{border:2px solid}.sign:after{display:none}}
 @media print{.ticket[hidden]{display:block!important}header,.shop,button,.sounds,.end{display:none!important}section,article {border:0;box-shadow:none}.ticket{break-inside:avoid}}
+
+.speak {display:inline-flex;align-items:center;min-height:44px;margin-right:.65rem;font-weight:740}
+#say {scroll-margin-top:.75rem;margin-bottom:1.3rem}
+#say .question {display:flex;flex-wrap:wrap;gap:.2rem .55rem;align-items:baseline;margin-top:.25rem}
+#say [lang="yue-Latn"] {font:650 clamp(.96rem,4vw,1.11rem)/1.55 ui-monospace,monospace;color:#78422a}
+#say details {width:100%;margin:0}
+#say details:first-of-type {margin-top:.9rem}
+#say summary {padding:.64rem .15rem}
+#say summary b {display:inline-block;margin:0 .8rem 0 .2rem;color:var(--ink);font:800 1.6rem ui-monospace,monospace;vertical-align:middle}
+#say details p {margin:0 0 .85rem;padding:.74rem .85rem;background:#ffe9b5;border-radius:.72rem}
+#say strong {display:block;font-size:1.6rem;letter-spacing:.05em}
+#say .tip {border-top:2px dashed var(--line);margin:0;padding-top:.9rem;font-size:.95rem}
