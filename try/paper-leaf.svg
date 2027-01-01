@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 262" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id="dye" gradientUnits="userSpaceOnUse" x1="0" x2="560" y1="0" y2="0">
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--left,#72a45d)"/>
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--right,#72a45d)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#153d32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 230 Q64 207 112 192" stroke-width="8"/>
+    <path d="M32 229 Q62 207 112 191" fill="none" stroke="#b4c577" stroke-width="3.7"/>
+    <path d="M85 200 Q96 178 100 149 L111 153 Q121 133 124 116 L135 123 Q145 99 157 87 L164 95 Q179 74 198 61 L204 73 Q225 49 250 42 L250 53 Q278 33 301 31 L299 40 Q335 26 354 26 L352 35 Q386 26 405 27 L401 34 Q429 29 450 34 L445 40 Q481 42 521 27 Q500 44 475 80 L482 81 Q463 100 447 109 L456 110 Q438 134 413 143 L424 145 Q408 164 375 173 L383 179 Q354 196 328 195 L335 204 Q305 217 276 212 L281 222 Q243 228 220 221 L222 229 Q195 232 165 217 L166 225 Q145 218 129 210 L129 216 Q103 208 85 200 Z"
+      fill="url(#dye)" stroke-width="1.9"/>
+    <g fill="none">
+      <path d="M85 200 C188 153 341 142 515 31" stroke-width="2.5"/>
+      <path d="M86 202 C188 155 341 144 507 38" stroke="#f4efa8" opacity=".8" stroke-width="1.4"/>
+      <g stroke-width="1.55" opacity=".81">
+        <path d="M125 183 Q138 142 161 110 M157 174 Q186 118 216 81 M209 159 Q238 99 276 57 M265 142 Q304 70 341 46 M318 122 Q370 56 397 43 M375 100 Q407 66 450 45"/>
+        <path d="M134 180 Q157 199 200 215 M179 168 Q211 197 263 207 M234 152 Q278 180 317 189 M292 132 Q333 154 365 165 M345 112 Q388 124 414 123 M394 89 Q415 96 447 88"/>
+      </g>
+      <g stroke-width="1" opacity=".55">
+        <path d="M126 167 L117 156 M151 167 L173 147 M185 130 L188 101 M217 145 L248 123 M255 81 L277 70 M290 101 L295 66 M304 85 L352 63 M351 83 L371 77 M411 69 L434 62 M145 188 L171 192 M165 188 L168 181 M202 185 L214 210 M224 195 L252 198 M275 175 L312 178 M315 144 L349 149 M379 119 L392 135"/>
+      </g>
+    </g>
+  </g>
+</svg>

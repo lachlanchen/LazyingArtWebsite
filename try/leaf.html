@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can you spot the join? · Two greens · LazyingArt</title>
+  <meta name="description" content="Two greens look identical by the window. Slide from daylight to lamplight to find the join in this paper leaf.">
+  <link rel="canonical" href="https://lazying.art/try/leaf.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/try/leaf.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/try/leaf-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/try/leaf-hans.html">
+  <meta property="og:title" content="Two paints. One leaf. Where do they meet?">
+  <meta property="og:description" content="Two greens look identical by the window. Slide from daylight to lamplight to find the join in this paper leaf.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lazying.art/try/leaf.html">
+  <meta property="og:image" content="https://lazying.art/try/leaf.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A single serrated leaf in the same green from end to end. Two paints meet somewhere on it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/logos/apps/bunko.png">
+  <link rel="stylesheet" href="leaf.css">
+  <script type="module" src="leaf.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LazyingArt</a>
+    <nav aria-label="Languages"><a href="leaf.html" lang="en" aria-current="page">EN</a><a href="leaf-zh.html" lang="zh-Hant">繁體</a><a href="leaf-hans.html" lang="zh-Hans">简体</a></nav>
+  </header>
+  <main>
+    <section class="puzzle">
+      <p class="sup">A painter’s puzzle</p>
+      <h1>Can you spot the join?</h1>
+      <p class="first">One paper leaf, two green paints. Can you find the line where they meet?</p>
+      <div class="plate">
+        <div id="sheet" role="img" aria-label="A single serrated leaf in the same green from end to end. Two paints meet somewhere on it." data-day="A single serrated leaf in the same green from end to end. Two paints meet somewhere on it." data-night="A warm lamp reveals a vertical join. The smaller right piece looks tan." data-mix="Simulated paper leaf under two lights">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 262" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id="dye" gradientUnits="userSpaceOnUse" x1="0" x2="560" y1="0" y2="0">
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--left,#72a45d)"/>
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--right,#72a45d)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#153d32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 230 Q64 207 112 192" stroke-width="8"/>
+    <path d="M32 229 Q62 207 112 191" fill="none" stroke="#b4c577" stroke-width="3.7"/>
+    <path d="M85 200 Q96 178 100 149 L111 153 Q121 133 124 116 L135 123 Q145 99 157 87 L164 95 Q179 74 198 61 L204 73 Q225 49 250 42 L250 53 Q278 33 301 31 L299 40 Q335 26 354 26 L352 35 Q386 26 405 27 L401 34 Q429 29 450 34 L445 40 Q481 42 521 27 Q500 44 475 80 L482 81 Q463 100 447 109 L456 110 Q438 134 413 143 L424 145 Q408 164 375 173 L383 179 Q354 196 328 195 L335 204 Q305 217 276 212 L281 222 Q243 228 220 221 L222 229 Q195 232 165 217 L166 225 Q145 218 129 210 L129 216 Q103 208 85 200 Z"
+      fill="url(#dye)" stroke-width="1.9"/>
+    <g fill="none">
+      <path d="M85 200 C188 153 341 142 515 31" stroke-width="2.5"/>
+      <path d="M86 202 C188 155 341 144 507 38" stroke="#f4efa8" opacity=".8" stroke-width="1.4"/>
+      <g stroke-width="1.55" opacity=".81">
+        <path d="M125 183 Q138 142 161 110 M157 174 Q186 118 216 81 M209 159 Q238 99 276 57 M265 142 Q304 70 341 46 M318 122 Q370 56 397 43 M375 100 Q407 66 450 45"/>
+        <path d="M134 180 Q157 199 200 215 M179 168 Q211 197 263 207 M234 152 Q278 180 317 189 M292 132 Q333 154 365 165 M345 112 Q388 124 414 123 M394 89 Q415 96 447 88"/>
+      </g>
+      <g stroke-width="1" opacity=".55">
+        <path d="M126 167 L117 156 M151 167 L173 147 M185 130 L188 101 M217 145 L248 123 M255 81 L277 70 M290 101 L295 66 M304 85 L352 63 M351 83 L371 77 M411 69 L434 62 M145 188 L171 192 M165 188 L168 181 M202 185 L214 210 M224 195 L252 198 M275 175 L312 178 M315 144 L349 149 M379 119 L392 135"/>
+      </g>
+    </g>
+  </g>
+</svg>
+        </div>
+        <div id="panel" hidden>
+          <div class="limits">
+            <span>Daylight</span><output for="blend" id="mix" aria-live="off" aria-label="Share of lamplight">0%</output><span>Lamp</span>
+          </div>
+          <input aria-label="Share of lamplight" id="blend" type="range" min="0" max="100" value="0" step="1">
+          <button id="toggle" data-go="Switch on the lamp" data-again="Back to daylight" type="button">Switch on the lamp</button>
+          <p id="message" role="status" data-base="Under daylight both paints give the same green." data-diff="The edge is a vertical cut just to the right of centre." data-mix="Watch the edge as you mix the lights." data-same="Same sRGB on screen.">Under daylight both paints give the same green.</p>
+          <div class="values">
+            <span>Left <code id="left">#72a45d</code></span>
+            <span>Right <code id="right">#72a45d</code></span>
+          </div>
+        </div>
+        <p id="hint">Slide the light with JavaScript, or open the two views here.</p>
+        <details id="paper">
+          <summary>See the two views side by side</summary>
+          <div class="pair"><figure style="--left:#72a45d;--right:#72a45d"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 262" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id="copy0" gradientUnits="userSpaceOnUse" x1="0" x2="560" y1="0" y2="0">
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--left,#72a45d)"/>
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--right,#72a45d)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#153d32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 230 Q64 207 112 192" stroke-width="8"/>
+    <path d="M32 229 Q62 207 112 191" fill="none" stroke="#b4c577" stroke-width="3.7"/>
+    <path d="M85 200 Q96 178 100 149 L111 153 Q121 133 124 116 L135 123 Q145 99 157 87 L164 95 Q179 74 198 61 L204 73 Q225 49 250 42 L250 53 Q278 33 301 31 L299 40 Q335 26 354 26 L352 35 Q386 26 405 27 L401 34 Q429 29 450 34 L445 40 Q481 42 521 27 Q500 44 475 80 L482 81 Q463 100 447 109 L456 110 Q438 134 413 143 L424 145 Q408 164 375 173 L383 179 Q354 196 328 195 L335 204 Q305 217 276 212 L281 222 Q243 228 220 221 L222 229 Q195 232 165 217 L166 225 Q145 218 129 210 L129 216 Q103 208 85 200 Z"
+      fill="url(#copy0)" stroke-width="1.9"/>
+    <g fill="none">
+      <path d="M85 200 C188 153 341 142 515 31" stroke-width="2.5"/>
+      <path d="M86 202 C188 155 341 144 507 38" stroke="#f4efa8" opacity=".8" stroke-width="1.4"/>
+      <g stroke-width="1.55" opacity=".81">
+        <path d="M125 183 Q138 142 161 110 M157 174 Q186 118 216 81 M209 159 Q238 99 276 57 M265 142 Q304 70 341 46 M318 122 Q370 56 397 43 M375 100 Q407 66 450 45"/>
+        <path d="M134 180 Q157 199 200 215 M179 168 Q211 197 263 207 M234 152 Q278 180 317 189 M292 132 Q333 154 365 165 M345 112 Q388 124 414 123 M394 89 Q415 96 447 88"/>
+      </g>
+      <g stroke-width="1" opacity=".55">
+        <path d="M126 167 L117 156 M151 167 L173 147 M185 130 L188 101 M217 145 L248 123 M255 81 L277 70 M290 101 L295 66 M304 85 L352 63 M351 83 L371 77 M411 69 L434 62 M145 188 L171 192 M165 188 L168 181 M202 185 L214 210 M224 195 L252 198 M275 175 L312 178 M315 144 L349 149 M379 119 L392 135"/>
+      </g>
+    </g>
+  </g>
+</svg><figcaption>Daylight<br><code>#72a45d · #72a45d</code></figcaption></figure><figure style="--left:#26ac4a;--right:#9f8f72"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 262" focusable="false" aria-hidden="true">
+  <defs>
+    <linearGradient id="copy100" gradientUnits="userSpaceOnUse" x1="0" x2="560" y1="0" y2="0">
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--left,#72a45d)"/>
+      <stop offset="60%" stop-color="#72a45d" style="stop-color:var(--right,#72a45d)"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#153d32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 230 Q64 207 112 192" stroke-width="8"/>
+    <path d="M32 229 Q62 207 112 191" fill="none" stroke="#b4c577" stroke-width="3.7"/>
+    <path d="M85 200 Q96 178 100 149 L111 153 Q121 133 124 116 L135 123 Q145 99 157 87 L164 95 Q179 74 198 61 L204 73 Q225 49 250 42 L250 53 Q278 33 301 31 L299 40 Q335 26 354 26 L352 35 Q386 26 405 27 L401 34 Q429 29 450 34 L445 40 Q481 42 521 27 Q500 44 475 80 L482 81 Q463 100 447 109 L456 110 Q438 134 413 143 L424 145 Q408 164 375 173 L383 179 Q354 196 328 195 L335 204 Q305 217 276 212 L281 222 Q243 228 220 221 L222 229 Q195 232 165 217 L166 225 Q145 218 129 210 L129 216 Q103 208 85 200 Z"
+      fill="url(#copy100)" stroke-width="1.9"/>
+    <g fill="none">
+      <path d="M85 200 C188 153 341 142 515 31" stroke-width="2.5"/>
+      <path d="M86 202 C188 155 341 144 507 38" stroke="#f4efa8" opacity=".8" stroke-width="1.4"/>
+      <g stroke-width="1.55" opacity=".81">
+        <path d="M125 183 Q138 142 161 110 M157 174 Q186 118 216 81 M209 159 Q238 99 276 57 M265 142 Q304 70 341 46 M318 122 Q370 56 397 43 M375 100 Q407 66 450 45"/>
+        <path d="M134 180 Q157 199 200 215 M179 168 Q211 197 263 207 M234 152 Q278 180 317 189 M292 132 Q333 154 365 165 M345 112 Q388 124 414 123 M394 89 Q415 96 447 88"/>
+      </g>
+      <g stroke-width="1" opacity=".55">
+        <path d="M126 167 L117 156 M151 167 L173 147 M185 130 L188 101 M217 145 L248 123 M255 81 L277 70 M290 101 L295 66 M304 85 L352 63 M351 83 L371 77 M411 69 L434 62 M145 188 L171 192 M165 188 L168 181 M202 185 L214 210 M224 195 L252 198 M275 175 L312 178 M315 144 L349 149 M379 119 L392 135"/>
+      </g>
+    </g>
+  </g>
+</svg><figcaption>Lamp<br><code>#26ac4a · #9f8f72</code></figcaption></figure></div>
+          <p>A warm lamp reveals a vertical join. The smaller right piece looks tan.</p>
+        </details>
+      </div>
+      <div class="end">
+        <span>A model with two synthetic paints</span>
+        <button type="button" id="copy" hidden data-done="Puzzle link copied">Copy puzzle link</button>
+        <input id="fallback" readonly hidden aria-label="Copy puzzle link">
+      </div>
+    </section>
+
+    <section class="note">
+      <h2>How can two greens hide a line?</h2>
+      <p>The paint on the left reflects more light at some wavelengths, the paint on the right at others. In daylight the differences balance out for all three colour signals. Under a lamp the mix of wavelengths changes. A match between different spectra is called metamerism.</p>
+      <details>
+        <summary>See the reflectance curves</summary>
+        <p>These two reflectance curves were designed for the puzzle. The screen shows a calculation. We haven’t measured a real leaf or a paint sample here.</p>
+        <figure>
+          <figcaption>Light reflected at each wavelength <span class="key left">Left</span> <span class="key right">Right</span></figcaption>
+          <svg viewBox="0 0 550 210" class="plot" role="img" aria-label="The left paint reflects more at 560 nm, the right reflects more at 510 and 650 nm.">
+    <g stroke="currentColor" stroke-opacity=".2">
+      <path d="M55 20H525 M55 92H525 M55 164H525"/>
+      <path d="M95 20v150"/><path d="M195 20v150"/><path d="M295 20v150"/><path d="M395 20v150"/><path d="M495 20v150"/>
+    </g>
+    <g text-anchor="middle" font-size="17" fill="currentColor">
+      <text y="191" x="95">400</text><text y="191" x="195">500</text><text y="191" x="295">600</text><text y="191" x="395">700</text><text y="191" x="495">800</text>
+      <text x="27" y="28">100%</text><text x="27" y="98">50%</text><text x="27" y="165">0%</text><text x="529" y="191">nm</text>
+    </g>
+    <polyline stroke="#146c57" stroke-width="3.6" fill="none" points="55,161 57,161 59,160 61,159 63,157 65,155 67,153 69,150 71,147 73,144 75,140 77,136 79,132 81,128 83,123 85,119 87,114 89,110 91,106 93,102 95,98 97,95 99,93 101,91 103,89 105,89 107,89 109,91 111,92 113,95 115,98 117,101 119,105 121,109 123,113 125,118 127,122 129,126 131,130 133,133 135,136 137,139 139,142 141,145 143,147 145,149 147,151 149,153 151,154 153,156 155,157 157,158 159,158 161,159 163,160 165,160 167,160 169,161 171,161 173,161 175,161 177,161 179,161 181,161 183,161 185,161 187,161 189,161 191,160 193,160 195,159 197,158 199,157 201,156 203,155 205,153 207,151 209,148 211,145 213,143 215,139 217,136 219,132 221,129 223,125 225,121 227,117 229,112 231,108 233,104 235,100 237,95 239,91 241,88 243,84 245,82 247,79 249,77 251,76 253,75 255,75 257,76 259,78 261,80 263,83 265,86 267,90 269,94 271,98 273,102 275,107 277,111 279,116 281,120 283,124 285,128 287,132 289,135 291,138 293,141 295,144 297,147 299,149 301,151 303,153 305,155 307,156 309,157 311,158 313,159 315,160 317,160 319,160 321,161 323,161 325,161 327,161 329,161 331,161 333,161 335,161 337,161 339,161 341,161 343,161 345,161 347,161 349,161 351,161 353,161 355,161 357,161 359,161 361,161 363,161 365,161 367,161 369,161 371,161 373,161 375,161 377,161 379,161 381,161 383,161 385,161 387,161 389,161 391,161 393,161 395,161 397,161 399,161 401,161 403,161 405,161 407,161 409,161 411,161 413,161 415,161 417,161 419,161 421,161 423,161 425,161 427,161 429,161 431,161 433,161 435,161 437,161 439,161 441,161 443,161 445,161 447,161 449,161 451,161 453,161 455,161 457,161 459,161 461,161 463,161 465,161 467,161 469,161 471,161 473,161 475,161 477,161 479,161 481,161 483,161 485,161 487,161 489,161 491,161 493,161 495,161 497,161 499,161 501,161 503,161 505,161 507,161 509,161 511,161 513,161 515,161 517,161 519,161 521,161 523,161 525,161"/>
+    <polyline stroke="#993f18" stroke-width="3.6" fill="none" stroke-dasharray="9 6" points="55,161 57,161 59,161 61,161 63,161 65,161 67,161 69,161 71,161 73,161 75,161 77,161 79,161 81,161 83,161 85,161 87,161 89,161 91,161 93,161 95,161 97,161 99,161 101,161 103,161 105,161 107,161 109,161 111,161 113,161 115,161 117,161 119,161 121,161 123,161 125,161 127,161 129,161 131,161 133,161 135,161 137,161 139,161 141,160 143,160 145,159 147,158 149,157 151,155 153,154 155,152 157,149 159,146 161,143 163,140 165,136 167,132 169,128 171,124 173,120 175,115 177,110 179,105 181,100 183,95 185,90 187,85 189,80 191,76 193,72 195,68 197,65 199,62 201,60 203,59 205,59 207,59 209,60 211,62 213,65 215,68 217,72 219,76 221,80 223,85 225,90 227,95 229,100 231,105 233,110 235,115 237,119 239,124 241,128 243,132 245,136 247,140 249,143 251,146 253,149 255,152 257,154 259,155 261,157 263,158 265,159 267,159 269,159 271,159 273,159 275,159 277,158 279,157 281,156 283,155 285,154 287,152 289,150 291,148 293,146 295,144 297,141 299,138 301,135 303,132 305,128 307,124 309,120 311,115 313,111 315,106 317,102 319,97 321,92 323,87 325,82 327,78 329,73 331,69 333,65 335,61 337,57 339,54 341,51 343,48 345,45 347,42 349,40 351,38 353,36 355,34 357,33 359,32 361,31 363,30 365,29 367,29 369,28 371,28 373,28 375,28 377,28 379,28 381,28 383,28 385,28 387,28 389,28 391,28 393,28 395,28 397,28 399,28 401,28 403,28 405,28 407,28 409,28 411,28 413,28 415,28 417,28 419,28 421,28 423,28 425,28 427,28 429,28 431,28 433,28 435,28 437,28 439,28 441,28 443,28 445,28 447,28 449,28 451,28 453,28 455,28 457,28 459,28 461,28 463,28 465,28 467,28 469,28 471,28 473,28 475,28 477,28 479,28 481,28 483,28 485,28 487,28 489,28 491,28 493,28 495,28 497,28 499,28 501,28 503,28 505,28 507,28 509,28 511,28 513,28 515,28 517,28 519,28 521,28 523,28 525,28"/>
+  </svg>
+        </figure>
+        <table>
+          <thead><tr><th scope="col">Wavelength</th><th scope="col">Left</th><th scope="col">Right</th></tr></thead>
+          <tbody><tr><th scope="row">510 nm</th><td>7.8%</td><td>73.1%</td></tr><tr><th scope="row">560 nm</th><td>61.7%</td><td>8.7%</td></tr><tr><th scope="row">650 nm</th><td>2.1%</td><td>82.7%</td></tr></tbody>
+        </table>
+        <a href="#sources">Reproduce the colours ↓</a>
+      </details>
+    </section>
+
+    <section class="reader">
+      <p class="sup">1914　·　James Ward</p>
+      <h2>A book for the paint shop</h2>
+      <p>In 1914 James Ward had a problem for decorators. If a client wants a blue room for evenings under gaslight, what colour should the painter mix by day?</p>
+      <a class="book" href="https://lachlan.lazying.art/Bunko/?book=colour-decoration-of-architecture-pg58840"><span lang="en">Colour Decoration of Architecture</span><strong>Open the book free ↗</strong></a>
+      <p>In Bunko, open entry 16, Chapter V. Look for “Coloured surfaces under artificial light”. Ward describes the lamps of his day. Our slider uses a standard incandescent lamp model.</p>
+      <p class="fine">English with AI-assisted Chinese and Japanese translations. <a href="https://www.gutenberg.org/files/58840/58840-h/58840-h.htm#ill_13">See Ward’s original Plate XIII ↗</a></p>
+      <div class="offer">
+        <h3><img src="/logos/apps/bunko.png" width="42" height="42" alt="">Take the book offline</h3>
+        <p>We make Bunko. In the app you can download this book (about 3.1 MB), close it and come back to the same passage offline.</p>
+        <div class="stores">
+          <a href="https://apps.apple.com/app/id6815137919">App Store ↗<strong>US$0.99</strong></a>
+          <a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗<strong>US$0.99</strong></a>
+        </div>
+        <p class="fine">Paid downloads. US prices checked 1 January 2027. Local prices vary. No account needed to read a downloaded book.</p>
+      </div>
+    </section>
+    <section class="note">
+      <h2>Try the sock test</h2>
+      <p>Pick two dark socks that look like a pair by the window. Check again under a warm lamp. Still a pair?</p>
+      <h3>For curious makers</h3>
+      <p>Want to measure more than three colour channels? Our open-source OpenHI project explores how to make a spectral image with an event camera. This puzzle uses no camera data.</p>
+      <a href="https://github.com/lachlanchen/OpenHI">OpenHI · GitHub ↗</a>
+    </section>
+    <details id="sources">
+      <summary>Data and credits</summary>
+      <p>We set both lights to give white paper the same luminance. Then we mix them in steps of 1%. For each paint we multiply light × reflectance × observer response and sum from 360 to 830 nm at 1 nm intervals. We adapt each white to the sRGB display white using the Bradford transform. All 202 samples fit the display gamut.</p>
+      <p>Under D65 the largest difference between the paints’ X, Y and Z totals is below 0.00000001 with white Y set to 1. The edge is visible in the lamplight model even after white adaptation. Your screen and vision can change what you see.</p>
+      <p><a href="leaf-reflectance.csv" download>Download the two reflectances · CSV</a><br><a href="https://github.com/lachlanchen/LazyingArtWebsite/blob/main/tools/leaf-colour.mjs">Calculation · JS ↗</a></p>
+      <p>International Commission on Illumination (CIE), Vienna. We calculated the simulated colour pairs from the three datasets below. The pairs and our reflectance table are available under the same licence.</p>
+      <ul>
+        <li lang="en"><a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">CIE 1931 colour-matching functions, 2° observer (2019)</a></li>
+        <li lang="en"><a href="https://doi.org/10.25039/CIE.DS.hjfjmt59">CIE standard illuminant D65 (2019)</a></li>
+        <li lang="en"><a href="https://doi.org/10.25039/CIE.DS.8jsxjrsn">CIE standard illuminant A, 1 nm (2018)</a></li>
+      </ul>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://cie.co.at/eilvterm/17-23-008">CIE terminology</a> · <a href="https://www.w3.org/TR/css-color-4/#color-conversion-code">CSS Color 4</a>
+    </details>
+  </main>
+  <footer><a href="./">← Pocket book club</a><a href="/spin/light.html">Try the polarizers →</a></footer>
+</body>
+</html>
