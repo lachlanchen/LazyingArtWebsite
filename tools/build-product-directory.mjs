@@ -179,6 +179,7 @@ const card = item => {
   const primaryLink = item.preview || item.webApp === item.url || item.storeLinks?.some(link => link.url === item.url) ? '' : `<a href="${escape(item.url)}">${escape(item.action)} <span aria-hidden="true">↗</span></a>`;
   const exercise = {
     landn: ['listen/', 'Play three words'],
+    'musia-app': ['first-pulse/', 'Try the Em to Am change'],
     clearpair: ['listen/#other', 'Compare the eight courses'],
     bunko: ['one-star-books/', 'Guess the book'],
     aimemo: ['aimemo-plans/', 'Compare AI plans'],
@@ -268,6 +269,7 @@ const exercises = [
   'night-market/', 'yum-cha/', 'yum-cha/en.html', 'yum-cha/ja.html',
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',
+  'first-pulse/', 'first-pulse/zh.html', 'first-pulse/hans.html',
   'spin/', 'spin/zh.html', 'try/zh.html', 'try/hans.html',
 ].map(path => new URL(path, 'https://lazying.art/').href);
 // Google cross-site submission requires ownership of every included site.

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吉他從 Em 換到 Am · First Pulse · Musia</title>
+  <meta name="description" content="中指和無名指留在第 2 格，一起往細弦的方向移一條弦。食指再按住 B 弦第 1 格。">
+  <link rel="canonical" href="https://lazying.art/first-pulse/zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/">
+  <meta property="og:title" content="吉他從 Em 換到 Am · Musia">
+  <meta property="og:description" content="中指和無名指留在第 2 格，一起往細弦的方向移一條弦。食指再按住 B 弦第 1 格。">
+  <meta property="og:url" content="https://lazying.art/first-pulse/zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="pulse.css">
+  <script type="module" src="beat.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="38" height="38" alt="">Musia</a>
+  <nav aria-label="語言"><a hreflang="en" lang="en" href="./" target="_blank" rel="noopener noreferrer">EN</a><a hreflang="zh-Hant" lang="zh-Hant" href="zh.html" aria-current="page" target="_blank" rel="noopener noreferrer">繁體</a><a hreflang="zh-Hans" lang="zh-Hans" href="hans.html" target="_blank" rel="noopener noreferrer">简体</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <div class="label">吉他練習 · Em → Am</div>
+    <h1>兩根手指一起走。</h1>
+    <p>中指和無名指留在第 2 格，一起往細弦的方向移一條弦。食指再按住 B 弦第 1 格。</p>
+  </section>
+  <section id="board" data-chord="Em" data-phase="idle" aria-label="標準調弦下，Em 和 Am 的一種按法">
+    <div class="current">
+      <span><span id="label" data-now="現在" data-prepare="預備">現在</span> <strong id="current">Em</strong></span>
+      <span class="road" aria-hidden="true"><b>Em</b> ⇄ <b>Am</b></span>
+    </div>
+    <svg id="neck" viewBox="0 0 356 219" aria-hidden="true" focusable="false">
+  <rect x="31" y="53" width="294" height="157" fill="#ffe9bd" rx="5"/>
+  <path d="M31 106h294M31 158h294M31 210h294" stroke-width="1.5" stroke="#b29266"/>
+  <path d="M31 53h294" stroke-width="7" stroke-linecap="round"/>
+  <g class="frets"><text x="14" y="86">1</text><text x="14" y="138">2</text><text x="14" y="190">3</text></g>
+  <text x="48" y="20">E</text><path d="M48 53v157" stroke-width="3.5"/><text x="100" y="20">A</text><path d="M100 53v157" stroke-width="3.13"/><text x="152" y="20">D</text><path d="M152 53v157" stroke-width="2.76"/><text x="204" y="20">G</text><path d="M204 53v157" stroke-width="2.39"/><text x="256" y="20">B</text><path d="M256 53v157" stroke-width="2.02"/><text x="308" y="20">e</text><path d="M308 53v157" stroke-width="1.65"/>
+  <g fill="none" stroke-width="2.4"><g class="em"><circle cx="48" cy="37" r="4.5"/><circle cx="204" cy="37" r="4.5"/><circle cx="256" cy="37" r="4.5"/><circle cx="308" cy="37" r="4.5"/></g><g class="am"><path d="M43 32l10 10m-10 0 10-10"/><circle cx="100" cy="37" r="4.5"/><circle cx="308" cy="37" r="4.5"/></g></g>
+  <g class="index"><circle cx="256" cy="80" r="19"/><text x="256" y="87">1</text></g>
+  <g class="pair">
+    <rect x="77" y="109" width="98" height="46" rx="23"/>
+    <circle cx="100" cy="132" r="18"/><text x="100" y="139">2</text>
+    <circle cx="152" cy="132" r="18"/><text x="152" y="139">3</text>
+  </g>
+</svg>
+    <div class="names"><span><b>1</b>食指</span><span><b>2</b>中指</span><span><b>3</b>無名指</span></div>
+    <p class="key">左邊是最粗的 E 弦 · ○ 空弦 · × 不彈</p>
+    <div class="action" aria-live="polite" aria-atomic="true">
+      <p class="em">Em · 中指按 A，無名指按 D。刷六條弦。</p><p class="am">Am · 中指按 D，無名指按 G，食指按 B。從 A 弦開始刷。</p>
+    </div>
+    <div class="controls" hidden>
+      <div class="buttons">
+        <button id="change" type="button" data-am="換到 Am →" data-em="← 換回 Em">換到 Am →</button>
+        <button id="start" type="button" data-start="開始 20 秒練習" data-stop="停止" data-again="再試一次">開始 20 秒練習</button>
+      </div>
+      <div class="pulse" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <p id="cue" aria-live="polite" data-idle="無聲練習 · 每分鐘 60 拍" data-count="預備四拍 · 先按好 Em" data-move="換到" data-bar="第 {n} 小節，共 4 小節" data-done="完成！換好時剛好數到一嗎？">無聲練習 · 每分鐘 60 拍</p>
+    </div>
+    <details>
+      <summary>從粗弦到細弦</summary>
+      <div class="shapes"><span>弦名</span><code>E A D G B e</code>
+      <b>Em</b><code>0 2 2 0 0 0</code><b>Am</b><code>× 0 2 2 1 0</code></div>
+      <p class="key">格數 0 = ○</p>
+    </details>
+    <noscript><p>一秒一拍，練四個小節。可以照下方的弦名和格數練習。</p><p>Am · 中指按 D，無名指按 G，食指按 B。從 A 弦開始刷。</p></noscript>
+  </section>
+  <section class="timing">
+    <div class="bars" aria-label="Em Am Em Am"><span>Em</span><span>Am</span><span>Em</span><span>Am</span></div>
+    <p>先數四拍。第一拍刷一下。第四拍圖上就會出現下一個和弦，趁這一拍換好位置，再數到一就刷。</p>
+    <h2>在 Musia 聽聽看</h2>
+    <p>打開 First Pulse，選 Tap 旁邊的 Play，再按 ▶。往下看 Current chord，就能先看到下一個和弦。</p>
+    <a class="demo" href="https://musia.lazying.art/?song=first-pulse" target="_blank" rel="noopener noreferrer"><strong>免費網頁練習 ↗</strong><small>22 秒有聲示範</small></a>
+  </section>
+</main>
+<section class="buy" aria-labelledby="apps">
+  <div><h2 id="apps">下載 Musia</h2><p>用內建練習換和弦，或放慢、重複播放一小段。節拍回饋只看點按的時間，不評分吉他演奏。</p></div>
+  <div class="shops">
+    <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer"><b>Mac App Store ↗</b><span>HK$22 · NT$90</span></a>
+    <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer"><b>Google Play ↗</b><span>HK$23 · NT$100</span></a>
+    <small>香港及台灣價格查於 2027 年 1 月 1 日。各平台分開買斷，以當地商店為準。串流歌曲需要網路。</small>
+  </div>
+</section>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">更多 LazyingArt 作品 ↗</a></footer>
+</body>
+</html>
