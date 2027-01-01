@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聽一個音，可以揀幾張圖？ · One sound, how many pictures? · L &amp; N</title>
+  <meta name="description" content="廣東話、普通話都玩得。三張圖卡，三張字卡，一頁印好。 Play a free listening game in Cantonese and Mandarin with six printable cards.">
+  <meta property="og:title" content="聽一個音，可以揀幾張圖？">
+  <meta property="og:description" content="廣東話、普通話都玩得。三張圖卡，三張字卡，一頁印好。">
+  <meta property="og:image" content="https://lazying.art/listen/sky-cards.png">
+  <meta property="og:url" content="https://lazying.art/listen/sky.html">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://lazying.art/listen/sky.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/sky.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/sky-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/listen/sky.html">
+  <link rel="stylesheet" href="sky.css">
+  <link rel="icon" href="ln.png">
+  <script src="sky.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="zh.html"><img src="ln.png" width="30" height="30" alt="">L &amp; N</a>
+    <a href="sky-hans.html" lang="zh-Hans">简体 ↗</a>
+  </header>
+  <h1>聽一個音，可以揀幾張圖？</h1>
+  <p class="sub" lang="en">One sound, how many pictures?</p>
+  <div id="play" hidden>
+    <div class="toggles" role="group" aria-label="語言 · Language">
+      <button data-lang="yue" type="button" aria-pressed="true">廣東話<small lang="en">Cantonese</small></button>
+      <button data-lang="zh" type="button" aria-pressed="false">普通話<small lang="en">Mandarin</small></button>
+    </div>
+    <audio preload="none" id="word"></audio>
+    <div class="row">
+      <button type="button" id="hear"><span aria-hidden="true">▶</span> 聽一聽 · Play</button>
+      <button type="button" id="next" disabled data-check="揭曉 · Check" data-next="換一個音 · Next">揭曉 · Check</button>
+    </div>
+    <div class="cards">
+      <button type="button" class="choice" data-cue="l" aria-pressed="false" aria-label="藍天 · blue sky" disabled>
+        <svg viewBox="0 0 120 95" aria-hidden="true">
+    <rect x="6" y="7" width="108" height="81" rx="19" fill="#4fb8fa"/>
+    <circle cx="85" cy="31" r="13" fill="#ffe47b"/>
+    <path fill="#fffdf3" d="M24 51a11 11 0 0 1 3-21 17 17 0 0 1 32-1 11 11 0 1 1 5 22Z"/>
+    <path d="M46 66h38m-5 8h16" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+  </svg><span class="dot" aria-hidden="true"></span>
+        <small lang="en">blue sky</small>
+        <span class="name" hidden>藍天<small data-yue="laam4 tin1" data-zh="lán tiān">laam4 tin1</small></span>
+      </button>
+      <button type="button" class="choice" data-cue="n" aria-pressed="false" aria-label="南瓜 · pumpkin" disabled>
+        <svg viewBox="0 0 120 95" aria-hidden="true">
+    <ellipse cx="60" cy="85" rx="37" ry="5" fill="#efd6ac"/>
+    <path fill="#428265" d="M51 33C63 24 56 18 55 10l10-3c4 12-2 16 2 25"/>
+    <path d="M64 22c10-10 16 0 21-7 1-6-7-6-6-1" fill="none" stroke="#428265" stroke-width="3"/>
+    <g stroke="#8f401b" stroke-width="2.5" fill="#ff9437">
+      <ellipse cx="38" cy="54" rx="25" ry="28"/><ellipse cx="82" cy="54" rx="25" ry="28"/>
+      <ellipse cx="60" cy="54" rx="32" ry="30" fill="#ffab36"/>
+      <ellipse cx="60" cy="54" rx="14" ry="30" fill="#ffca60"/>
+    </g>
+  </svg><span class="dot" aria-hidden="true"></span>
+        <small lang="en">pumpkin</small>
+        <span class="name" hidden>南瓜<small data-yue="naam4 gwaa1" data-zh="nán guā">naam4 gwaa1</small></span>
+      </button>
+      <button type="button" class="choice" data-cue="l" aria-pressed="false" aria-label="籃球 · basketball" disabled>
+        <svg viewBox="0 0 120 95" aria-hidden="true">
+    <g transform="rotate(-26 60 47)" stroke="#382d30" stroke-width="3.3">
+      <circle cx="60" cy="47" r="39" fill="#e16b35"/>
+      <path d="M21 47h78M60 8v78M36 17q36 30 0 60M84 17q-36 30 0 60" fill="none"/>
+    </g>
+  </svg><span class="dot" aria-hidden="true"></span>
+        <small lang="en">basketball</small>
+        <span class="name" hidden>籃球<small data-yue="laam4 kau4" data-zh="lán qiú">laam4 kau4</small></span>
+      </button>
+    </div>
+    <p class="msg" role="status" aria-live="polite" aria-atomic="true">
+      <span id="line">聽完，揀晒所有啱嘅圖。</span>
+      <small id="hint" lang="en">Tap every picture that starts with that sound.</small>
+    </p>
+    <template id="single"><span>南瓜！試吓講成個詞。</span><small>Pumpkin! Can you say both syllables?</small></template>
+    <template id="double"><span>有兩張！ 藍天 · 籃球</span><small>Two matches! Blue sky and basketball.</small></template>
+    <template id="fail"><span>播唔到？打開下面嘅單字錄音。</span><small>Try the audio links in the key below.</small></template>
+    <template id="more"><span>啱咗一張，仲有一張！</span><small>One down. Can you find the other?</small></template>
+    <template id="nope"><span>再聽一次，留意開頭。</span><small>Listen again for the first sound.</small></template>
+    <p class="fine">合成語音 · 唔使開咪<small lang="en">Synthetic voices · No mic or login</small></p>
+  </div>
+  <a id="sheet" href="sky.pdf">下載一頁圖卡<small lang="en">Six cut-out cards · Free PDF</small></a>
+  <section class="teach">
+    <h2>家長玩法 <small lang="en">For families</small></h2>
+    <p>輪流做老師。大人只講第一個音，小朋友揀晒啱嘅圖。調轉角色，大人故意揀漏一張，等小朋友教返你！</p>
+    <p lang="en">Start with the sky and pumpkin. Say the first syllable of either word and let your child pick a picture. Add the basketball. Swap roles and deliberately miss one card. Let your child explain.</p>
+    <p>配好圖卡同字卡，讀出成個詞語，再揀一個字抄落空格。</p>
+    <p>用手指遮住「藍」同「籃」嘅字頭，仲分唔分到？放手睇吓，邊個係竹字頭？</p>
+    <p lang="en">Match the words to the pictures, read them aloud and copy one character. Cover the tops of the two L characters with a finger. Which one has bamboo on top?</p>
+    <details id="key">
+      <summary>答案同讀音 · Answer key</summary>
+      <p>「藍」同「籃」用粵語讀 laam4，用普通話讀 lán。想知要揀邊張，可以問「跟住嗰個字係咩？」</p>
+      <p lang="en">Blue and basket sound alike. Ask for the next syllable.</p>
+      <ul><li><b>繁體</b><b>English</b><b>廣東話</b><b>普通話</b></li>
+       <li><strong>藍天</strong><span lang="en">blue sky</span><span>laam4 tin1</span><span>lán tiān</span></li>
+       <li><strong>南瓜</strong><span lang="en">pumpkin</span><span>naam4 gwaa1</span><span>nán guā</span></li>
+       <li><strong>籃球</strong><span lang="en">basketball</span><span>laam4 kau4</span><span>lán qiú</span></li></ul>
+      <p>有啲人講廣東話會將 n 同 l 讀成同一個音。呢度用分開讀嘅例子，無需畀屋企人打分。</p>
+      <p lang="en">Some Cantonese speakers merge n and l. Listen for the distinction in these clips. Family pronunciations can vary.</p>
+      <p>L &amp; N 合成示範用「男」讀 naam4，同「南」同音。</p>
+      <p lang="en">The Cantonese sample for 南 uses 男, also pronounced naam4. All four synthetic clips are from L &amp; N.</p>
+      <div class="audio-row">
+       <a href="words/yue-laam.mp3">▷ laam4</a><a href="words/yue-naam.mp3">▷ naam4</a>
+       <a href="words/zh-lan.mp3">▷ lán</a><a href="words/zh-nan.mp3">▷ nán</a>
+      </div>
+      <p class="refs"><a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/pho-rel.php?s1=l&amp;s2=aam&amp;s3=4">藍、籃 ↗</a> · <a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/pho-rel.php?s1=n&amp;s2=aam&amp;s3=4">南、男 ↗</a> · 中大《粵語審音配詞字庫》</p>
+    </details>
+  </section>
+  <aside>
+    <h2>L &amp; N <small lang="en">For adults</small></h2>
+    <p>圖卡同網上遊戲免費。我哋整嘅 L &amp; N app 有更多詞對，仲可以錄低自己把聲，再播返嚟聽。</p>
+    <p lang="en">The cards and game are free. We make L &amp; N for practising more word pairs and listening back to your voice. Paid downloads below show US prices.</p>
+    <div class="buy">
+      <a href="https://apps.apple.com/app/id6808872450">L &amp; N <small>App Store · US$0.99</small></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro <small>Google Play · US$0.99</small></a>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 免費版，另可在 app 內解鎖<small lang="en">Free Android edition · Optional in-app unlock ↗</small></a>
+  </aside>
+  <footer><a href="/">LazyingArt</a><a href="zh.html">L &amp; N</a></footer>
+</main>
+<article class="paper">
+  <header>
+    <div><strong>L &amp; N　·　親子圖卡</strong>
+    <h1>聽一個音，可以揀幾張圖？</h1>
+    <p lang="en">One sound, how many pictures?</p></div>
+    <img src="sky-qr.svg" width="96" height="96" alt="Play online">
+  </header>
+  <p class="url">lazying.art/listen/sky.html</p>
+  <p>輪流做老師。大人只講第一個音，小朋友揀晒啱嘅圖。調轉角色，大人故意揀漏一張，等小朋友教返你！</p>
+  <p lang="en">Cut out the six cards. Start with the sky and pumpkin. Say only the first syllable. Add the basketball and switch roles. What can you ask when two pictures fit?</p>
+  <div class="cut"><div role="img" aria-label="藍天"><svg viewBox="0 0 120 95" aria-hidden="true">
+    <rect x="6" y="7" width="108" height="81" rx="19" fill="#4fb8fa"/>
+    <circle cx="85" cy="31" r="13" fill="#ffe47b"/>
+    <path fill="#fffdf3" d="M24 51a11 11 0 0 1 3-21 17 17 0 0 1 32-1 11 11 0 1 1 5 22Z"/>
+    <path d="M46 66h38m-5 8h16" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+  </svg></div><div role="img" aria-label="南瓜"><svg viewBox="0 0 120 95" aria-hidden="true">
+    <ellipse cx="60" cy="85" rx="37" ry="5" fill="#efd6ac"/>
+    <path fill="#428265" d="M51 33C63 24 56 18 55 10l10-3c4 12-2 16 2 25"/>
+    <path d="M64 22c10-10 16 0 21-7 1-6-7-6-6-1" fill="none" stroke="#428265" stroke-width="3"/>
+    <g stroke="#8f401b" stroke-width="2.5" fill="#ff9437">
+      <ellipse cx="38" cy="54" rx="25" ry="28"/><ellipse cx="82" cy="54" rx="25" ry="28"/>
+      <ellipse cx="60" cy="54" rx="32" ry="30" fill="#ffab36"/>
+      <ellipse cx="60" cy="54" rx="14" ry="30" fill="#ffca60"/>
+    </g>
+  </svg></div><div role="img" aria-label="籃球"><svg viewBox="0 0 120 95" aria-hidden="true">
+    <g transform="rotate(-26 60 47)" stroke="#382d30" stroke-width="3.3">
+      <circle cx="60" cy="47" r="39" fill="#e16b35"/>
+      <path d="M21 47h78M60 8v78M36 17q36 30 0 60M84 17q-36 30 0 60" fill="none"/>
+    </g>
+  </svg></div><div>南瓜</div><div>籃球</div><div>藍天</div></div>
+  <h2>寫一寫 <small lang="en">Try one character</small></h2>
+  <p>配好圖卡同字卡，讀出成個詞語，再揀一個字抄落空格。</p>
+  <div class="grids"><div><b>藍</b><b></b></div><div><b>南</b><b></b></div><div><b>籃</b><b></b></div></div>
+  <ul><li><b>繁體</b><b>English</b><b>廣東話</b><b>普通話</b></li>
+       <li><strong>藍天</strong><span lang="en">blue sky</span><span>laam4 tin1</span><span>lán tiān</span></li>
+       <li><strong>南瓜</strong><span lang="en">pumpkin</span><span>naam4 gwaa1</span><span>nán guā</span></li>
+       <li><strong>籃球</strong><span lang="en">basketball</span><span>laam4 kau4</span><span>lán qiú</span></li></ul>
+  <p>「藍」同「籃」用粵語讀 laam4，用普通話讀 lán。想知要揀邊張，可以問「跟住嗰個字係咩？」</p>
+  <p lang="en">The first syllable of “blue sky” and “basketball” sounds the same. Ask for the next one!</p>
+  <div class="tip">
+    <p>用手指遮住「藍」同「籃」嘅字頭，仲分唔分到？放手睇吓，邊個係竹字頭？</p>
+    <p lang="en">Cover the tops of 藍 and 籃. Now lift your finger. Which one has bamboo ⺮ on top?</p>
+  </div>
+</article>
+</body>
+</html>
