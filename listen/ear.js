@@ -11,6 +11,11 @@ const hear = find('hear'), result = find('result'), next = find('next');
 const copy = find('playground').dataset;
 const player = find('sound');
 const compareCue = find('compare-cue');
+const recap = find('recap');
+// Each side occurs at least once. A shared link picks one of these six
+// orders, so their indexes stay stable across translations and updates.
+const runs = ['001', '010', '011', '100', '101', '110'];
+let order, guesses;
 let current, clip, serial = 0, index = 0, score = 0, key, phase;
 function comparison(message = copy.compare) {
   if (!compareCue) return;
@@ -26,10 +31,34 @@ function cancel() {
 function controls(locked) {
   for (const choice of choices) choice.disabled = locked;
 }
+function begin(fixed) {
+  const ids = runs.map((_,i) => i).filter(i => i !== order);
+  order = fixed ?? ids[Math.floor(Math.random() * ids.length)];
+  guesses = [];
+  index = score = 0;
+  for (const a of document.querySelectorAll('nav a[hreflang]')) a.hash = current+'-'+(order+1);
+  if (recap) {
+    recap.hidden = true;
+    find('round-link').hidden = true;
+    find('copy-result').textContent = '';
+  }
+  step();
+}
+function showRound() {
+  const list = values => values.map(i => pairs[current][i][0]).join(' · ');
+  find('played').textContent = list([...runs[order]]);
+  find('picked').textContent = list(guesses);
+  find('played').lang = find('picked').lang = current;
+  const link = find('round-link');
+  link.hash = current+'-'+(order+1);
+  link.textContent = link.href;
+  find('stretch').textContent = score === 3 ? copy.five : copy.three;
+  recap.hidden = false;
+}
 function step() {
   cancel();
   phase = 'fresh';
-  key = Math.random() < 0.5 ? 0 : 1;
+  key = Number(runs[order][index]);
   clip = 'words/' + pairs[current][key][2] + '.mp3';
   find('track').textContent = (index + 1) + ' / 3';
   result.textContent = copy.prompt;
@@ -48,15 +77,14 @@ function step() {
     b.querySelector('small').textContent = cue;
   });
 }
-function select(pair) {
-  if (current === pair) return;
+function select(pair, fixed) {
+  if (current === pair && (fixed === undefined || fixed === order)) return;
+  if (current !== pair) order = undefined;
   current = pair;
-  index = score = 0;
   for (const btn of chooser) btn.setAttribute('aria-pressed', String(btn.dataset.pair === current));
   find('intro').textContent = chooser.find(btn => btn.dataset.pair === current).dataset.title;
-  for (const a of document.querySelectorAll('nav a[hreflang]')) a.hash = current;
   for (const row of document.querySelectorAll('[data-hint]')) row.hidden = row.dataset.hint !== current;
-  step();
+  begin(fixed);
 }
 function play(which = null) {
   const seq = ++serial;
@@ -100,6 +128,7 @@ function answer(which) {
   if (phase === 'scored' && compareCue) return play(which);
   if (phase !== 'choose') return;
   phase = 'scored';
+  guesses.push(which);
   if (which === key) score++;
   const [word,cue] = pairs[current][key];
   if (compareCue) {
@@ -116,13 +145,15 @@ function answer(which) {
   choices[key].classList.add('key');
   const what = (which === key ? copy.yes : copy.was) + ' ' + word + ' · ' + cue;
   result.textContent = what + (index === 2 ? '　' + copy.score + ' ' + score + '/3' : '');
+  if (index === 2 && recap) showRound();
   next.textContent = index === 2 ? copy.again : copy.next;
   next.hidden = false;
   next.focus({preventScroll:true});
+  next.scrollIntoView?.({block:'nearest'});
 }
 function fromURL() {
-  const pair = location.hash.slice(1);
-  if (Object.hasOwn(pairs, pair)) select(pair);
+  const target = /^#(en|zh|yue)(?:-([1-6]))?$/.exec(location.hash);
+  if (target) select(target[1], target[2] ? Number(target[2])-1 : undefined);
   else if (!current) select(copy.start);
 }
 for (const button of chooser) {
@@ -134,8 +165,10 @@ for (const button of chooser) {
 }
 next.addEventListener('click', () => {
   if (phase !== 'scored') return;
-  if (++index === 3) index = score = 0;
-  step();
+  if (++index === 3) {
+    begin();
+    history.replaceState(null,'','#'+current+'-'+(order+1));
+  } else step();
   hear.focus({preventScroll:true});
 });
 hear.addEventListener('click', () => play());

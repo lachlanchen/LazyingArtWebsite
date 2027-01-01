@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>你听到蓝，还是南？ · L &amp; N · LazyingArt</title>
   <meta name="description" content="免费试听三题。分辨英语、普通话和粤语的 L 和 N，再看看哪款发音练习适合你。">
-  <meta property="og:title" content="你听到蓝，还是南？ · L &amp; N · LazyingArt">
-  <meta property="og:description" content="免费试听三题。分辨英语、普通话和粤语的 L 和 N，再看看哪款发音练习适合你。">
-  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:title" content="L 还是 N？和朋友听同样的三题 · L &amp; N">
+  <meta property="og:description" content="英语、普通话、粤语任选一组。每轮两个词都会出现。答完可以复制链接，和朋友比比耳力。无需麦克风。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/three.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="L 和 N 之间是声波图案。下方有 light／night、藍／南和理／你三组词。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/listen/hans.html">
   <link rel="canonical" href="https://lazying.art/listen/hans.html">
   <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
@@ -16,6 +22,7 @@
   <link rel="icon" href="ln.png">
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
+  <script type="module" src="ear-share.mjs"></script>
 </head>
 <body>
   <header>
@@ -27,6 +34,8 @@
       <h1 id="intro">你听到蓝，还是南？</h1>
       <p class="setup">听一个字，选你听到的那个。试三次。</p>
       <div id="playground" hidden
+        data-five="想试试连听五个吗？在 L &amp; N 里选「听辨」→ 5，听完再按顺序点出答案。"
+        data-three="在 L &amp; N 里选「听辨」→ 3，连听三个音，再按顺序点出答案。"
          data-start="zh"
          data-compare="点两个词对比着听，再跟读一遍。"
          data-hear-word="听"
@@ -59,6 +68,14 @@
         </div>
         <p id="result" role="status" aria-atomic="true"></p>
         <p id="compare-cue" hidden></p>
+        <div id="recap" hidden>
+          <div class="sequence"><span>播放</span><b id="played"></b>
+            <span>你的选择</span><b id="picked"></b></div>
+          <button type="button" id="copy-round" data-done="已复制。朋友会听到相同的三题，看不到你的答案。" data-manual="请长按或右键点击下方链接复制。" hidden>复制这三题</button>
+          <small id="copy-result" role="status"></small>
+          <a id="round-link" href="hans.html" hidden></a>
+          <p id="stretch"></p>
+        </div>
         <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>展开下面的词对，逐个听。</p></noscript>

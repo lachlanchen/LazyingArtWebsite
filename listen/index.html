@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Light or night? · L &amp; N · LazyingArt</title>
   <meta name="description" content="Try three listening rounds in English, Mandarin or Cantonese. Compare the L and N sounds and find the right app for your phone.">
-  <meta property="og:title" content="Light or night? · L &amp; N · LazyingArt">
-  <meta property="og:description" content="Try three listening rounds in English, Mandarin or Cantonese. Compare the L and N sounds and find the right app for your phone.">
-  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:title" content="L or N? Three words for a friend · L &amp; N">
+  <meta property="og:description" content="Hear both words in a pair, check all three picks, then send a friend the same order. No microphone needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/three.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="L and N with a sound wave between them. Three pairs below are light/night, 藍/南 and 理/你.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/listen/">
   <link rel="canonical" href="https://lazying.art/listen/">
   <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
@@ -16,6 +22,7 @@
   <link rel="icon" href="ln.png">
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
+  <script type="module" src="ear-share.mjs"></script>
 </head>
 <body>
   <header>
@@ -27,6 +34,8 @@
       <h1 id="intro">Light or night?</h1>
       <p class="setup">Play a word and tap what you hear. Three turns.</p>
       <div id="playground" hidden
+        data-five="Ready for five? Open Listen in L &amp; N, pick 5 and tap the words in order after the sequence ends."
+        data-three="In L &amp; N, choose Listen → 3. Hear all three words in a row, then tap them back in order."
          data-start="en"
          data-compare="Tap either word to hear it. Can you say both?"
          data-hear-word="Play"
@@ -59,6 +68,14 @@
         </div>
         <p id="result" role="status" aria-atomic="true"></p>
         <p id="compare-cue" hidden></p>
+        <div id="recap" hidden>
+          <div class="sequence"><span>Played</span><b id="played"></b>
+            <span>You chose</span><b id="picked"></b></div>
+          <button type="button" id="copy-round" data-done="Copied. Friends get the same three words. Your score stays here." data-manual="Press and hold or right-click the link to copy it." hidden>Copy this round</button>
+          <small id="copy-result" role="status"></small>
+          <a id="round-link" href="./" hidden></a>
+          <p id="stretch"></p>
+        </div>
         <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>Open the word pairs below for individual audio clips.</p></noscript>

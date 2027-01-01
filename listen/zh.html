@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>「理」定「你」？ · L &amp; N · LazyingArt</title>
   <meta name="description" content="免費試聽三題。分辨英語、普通話和粵語的 L 和 N，也可以查看 L &amp; N 和 ClearPair 的商店售價。">
-  <meta property="og:title" content="「理」定「你」？ · L &amp; N · LazyingArt">
-  <meta property="og:description" content="免費試聽三題。分辨英語、普通話和粵語的 L 和 N，也可以查看 L &amp; N 和 ClearPair 的商店售價。">
-  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:title" content="L 定 N？同朋友鬥耳仔 · L &amp; N">
+  <meta property="og:description" content="英語、普通話、粵語揀一組。聽三題，唔使開咪。玩完可以複製連結，畀朋友聽返一樣嘅次序。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/three.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="L 和 N 中間是聲波圖案。下面有 light／night、藍／南和理／你三組詞。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/listen/zh.html">
   <link rel="canonical" href="https://lazying.art/listen/zh.html">
   <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
@@ -16,6 +22,7 @@
   <link rel="icon" href="ln.png">
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
+  <script type="module" src="ear-share.mjs"></script>
 </head>
 <body>
   <header>
@@ -27,6 +34,8 @@
       <h1 id="intro">「理」定「你」？</h1>
       <p class="setup">撳一下，聽到邊個字就揀邊個。試三次。</p>
       <div id="playground" hidden
+        data-five="試吓一口氣聽五個？喺 L &amp; N 揀「聽辨」→ 5，聽完先順住撳返出嚟。"
+        data-three="喺 L &amp; N 揀「聽辨」→ 3，聽晒三個音，先順住撳返出嚟。"
          data-start="yue"
          data-compare="撳兩邊聽吓，再跟住讀一次。"
          data-hear-word="聽"
@@ -59,6 +68,14 @@
         </div>
         <p id="result" role="status" aria-atomic="true"></p>
         <p id="compare-cue" hidden></p>
+        <div id="recap" hidden>
+          <div class="sequence"><span>播出</span><b id="played"></b>
+            <span>你揀</span><b id="picked"></b></div>
+          <button type="button" id="copy-round" data-done="已複製。朋友會聽到一樣嘅三題，睇唔到你嘅答案。" data-manual="長按或右鍵撳條連結複製。" hidden>複製呢三題</button>
+          <small id="copy-result" role="status"></small>
+          <a id="round-link" href="zh.html" hidden></a>
+          <p id="stretch"></p>
+        </div>
         <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>展開下面的詞對，逐個聽。</p></noscript>

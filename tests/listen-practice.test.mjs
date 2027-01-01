@@ -57,7 +57,7 @@ test('word samples preserve the published L & N audio exactly and need no record
  assert.doesNotMatch(js,/navigator|localStorage|sessionStorage|cookie|fetch\(|new XMLHttpRequest|https?:|getUserMedia|innerHTML/);
 });
 
-function game(key, withCompare=true){
+function game(key, withCompare=true, hash="", recap=false){
  const events={};
  const el = () => ({
    dataset:{}, hidden:false, classList:new Set(),
@@ -72,8 +72,13 @@ function game(key, withCompare=true){
  ids.pairs.nodes=['en','zh','yue'].map(pair=>Object.assign(el(),{dataset:{pair}}));
  ids.sound.pause=()=>{};
  ids.sound.play=()=>Promise.resolve();
- const location={hash:''};
- runInNewContext(js,{Math:{random:()=>key},document:{getElementById:id=>ids[id],documentElement:{lang:'en'},querySelectorAll:()=>[]},window:{addEventListener:(k,v)=>events[k]=v},history:{replaceState:()=>{}},location});
+ if(recap) {
+   for(const n of ['recap','played','picked','stretch','round-link','copy-result']) ids[n]=el();
+   ids.playground.dataset.five='five';
+   ids.playground.dataset.three='three';
+ }
+ const location={hash};
+ runInNewContext(js,{Math:{floor: Math.floor,random:()=>key},document:{getElementById:id=>ids[id],documentElement:{lang:'en'},querySelectorAll:()=>[]},window:{addEventListener:(k,v)=>events[k]=v},history:{replaceState:()=>{}},location});
  return {...ids,events,location};
 }
 for (const [side,noise] of [[0,.28],[1,.83]]) {
@@ -82,16 +87,17 @@ for (const [side,noise] of [[0,.28],[1,.83]]) {
    for(let n=1;n<=3;n++){
      assert.equal(v.track.textContent,n+' / 3');
      v.hear.click();
-     assert.equal(v.sound.src,'words/en-'+(side?'night':'light')+'.mp3');
-     v.answers.nodes[side].click();
+     const expected=n===2?1-side:side;
+     assert.equal(v.sound.src,'words/en-'+(expected?'night':'light')+'.mp3');
+     v.answers.nodes[expected].click();
      assert.equal(v.next.hidden,true);
      v.sound.onended();
-     v.answers.nodes[n===1?1-side:side].click();
+     v.answers.nodes[n===1?1-expected:expected].click();
      const msg=v.result.textContent;
-     v.answers.nodes[side].click();
+     v.answers.nodes[expected].click();
      v.hear.click();v.sound.onended();
      assert.equal(v.result.textContent,msg);
-     assert.ok(v.answers.nodes[side].classList.has('key'));
+     assert.ok(v.answers.nodes[expected].classList.has('key'));
      if(n===3)assert.match(msg,/score 2\/3$/);
      v.next.click();
      assert.ok(v.answers.nodes.every(b=>b.disabled));
@@ -179,7 +185,7 @@ for(const [i,pair] of [['en-light','en-night'],['zh-lan','zh-nan'],['yue-lei','y
     assert.equal(left['data-playing'],undefined);
     assert.equal(left['data-audio'],undefined);
     for(let j=0;j<2;j++){
-      f.hear.click(); f.sound.onended(); right.click();
+      f.hear.click(); f.sound.onended(); (j===0?left:right).click();
       left.click(); right.click(); f.sound.onended();
       if(!j)f.next.click();
     }
@@ -197,9 +203,101 @@ for(const [i,pair] of [['en-light','en-night'],['zh-lan','zh-nan'],['yue-lei','y
 test('cached markup with no comparison field still runs the three original questions',()=>{
  const f=game(.10,false);
  for(let j=1;j<=3;j++){
-  f.hear.click();f.sound.onended();f.answers.nodes[0].click();
+  f.hear.click();f.sound.onended();f.answers.nodes[j===3?1:0].click();
   assert.ok(f.answers.nodes.every(b=>b.disabled));
   if(j===3)assert.match(f.result.textContent,/score 3\/3$/);
   f.next.click();
  }
+});
+
+const contrasts = {
+  en:[['en-light','light'],['en-night','night']],
+  zh:[['zh-lan','藍'],['zh-nan','南']],
+  yue:[['yue-lei','理'],['yue-nei','你']]
+};
+const orders = ['001','010','011','100','101','110'];
+function exercise(v,pair,order,picks) {
+  const labels = seq => [...seq].map(n=>contrasts[pair][n][1]).join(' · ');
+  let score=0;
+  assert.equal(new Set(order).size,2);
+  for(let i=0;i<3;i++) {
+    assert.ok(v.recap.hidden);
+    v.hear.click();
+    const path = 'words/'+contrasts[pair][order[i]][0]+'.mp3';
+    assert.equal(v.sound.src,path);
+    if(!i){
+      v.events.pagehide();
+      v.hear.click();
+      assert.equal(v.sound.src,path);
+    }
+    v.sound.onended();
+    v.answers.nodes[picks[i]].click();
+    if(picks[i]===order[i])score++;
+    v.answers.nodes[1-Number(picks[i])].click();
+    v.sound.onended();
+    if(i<2)v.next.click();
+  }
+  assert.ok(!v.recap.hidden);
+  assert.ok(v.result.textContent.endsWith('score '+score+'/3'));
+  assert.equal(v.stretch.textContent,score===3?'five':'three');
+  assert.equal(v.played.textContent,labels(order));
+  assert.equal(v.picked.textContent,labels(picks));
+  assert.equal(v.played.lang,pair);
+  assert.equal(v['round-link'].hash,pair+'-'+(orders.indexOf(order)+1));
+  v.next.click();
+  assert.ok(v.recap.hidden && v['round-link'].hidden);
+  assert.equal(v.track.textContent,'1 / 3');
+}
+test('all six orders play both sounds without disclosing any earlier choices',()=>{
+  for(const [n,order] of orders.entries()) {
+    for(let answer=0;answer<8;answer++) {
+      const picks = answer.toString(2).padStart(3,'0');
+      for(const pair of Object.keys(contrasts)) {
+        exercise(game(.47,true,'#'+pair+'-'+(n+1),true),pair,order,picks);
+      }
+    }
+    const v=game((n+.5)/6,true,'#en',true);
+    exercise(v,'en',order,order);
+    const alternatives=orders.filter(x=>x!==order);
+    const other=alternatives[Math.floor((n+.5)/6*alternatives.length)];
+    exercise(v,'en',other,other);
+  }
+});
+test('unexpected URL fragments cannot supply answers or select an unregistered round',()=>{
+  for(const bad of ['#get','#other','#zz-1','#1','#en-12','#yue-0','#zh-6&score=3','#en-4-5','#zh-x','#constructor']){
+    const v=game(0,true,bad,true);
+    exercise(v,'en','001','001');
+  }
+  const v=game(.4,true,'#zh-4',true);
+  v.hear.click();
+  const finish=v.sound.onended;
+  v.location.hash='#zh-6';v.events.hashchange();finish();
+  assert.ok(v.answers.nodes.every(btn=>btn.disabled));
+  exercise(v,'zh','110','111');
+});
+test('a share contains just one official address, a language and an order',()=>{
+  const share=read('listen/ear-share.mjs');
+  assert.match(share,/button.addEventListener\('click'[\s\S]+writeText\(target\)/);
+  assert.match(share,/const target = canonical \+ link.hash/);
+  assert.doesNotMatch(share,/fetch\(|getUserMedia|location|score\s*=|cookie|readText|localStorage/);
+  for(const [,path] of frames) {
+    const html=read('listen/'+(path||'index.html'));
+    assert.ok(html.includes('id="round-link" href="'+(path||'./')+'" hidden'));
+    assert.ok(html.includes('id="recap" hidden'));
+    assert.ok(html.includes('data-three=') && html.includes('data-five='));
+    assert.match(html,/type="module" src="ear-share.mjs"/);
+  }
+});
+
+test('the share card shows the three available contrasts without an answer key',()=>{
+  const img=file('media/puzzles/three.png');
+  assert.equal(img.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(img.readUInt32BE(16),1200);
+  assert.equal(img.readUInt32BE(20),630);
+  for(const [,path] of frames){
+    const html=read('listen/'+(path||'index.html'));
+    assert.ok(html.includes('property="og:image" content="https://lazying.art/media/puzzles/three.png"'));
+    assert.match(html,/property="og:image:alt" content="[^"]*light.*night.*藍.*南.*理.*你/);
+    assert.ok(html.includes('property="og:url" content="https://lazying.art/listen/'+path+'"'));
+  }
 });
