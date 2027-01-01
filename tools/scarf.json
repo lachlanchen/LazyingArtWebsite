@@ -1,0 +1,233 @@
+[
+  {
+    "short": "EN",
+    "slug": "",
+    "lang": "en",
+    "companion": "index.html",
+    "title": "Would you keep the word “red”?",
+    "heading": "What colour was Dad’s scarf?",
+    "strap": "FICTION  ·  THREE LINE EDITS",
+    "scene": "A kitchen clock shows a family photo taken at the same minute in another year. Its screen is greyscale. The clock works perfectly.",
+    "caption": "Dec 31 · Six years ago",
+    "story": "Three possible next lines. Which would you keep, revise or ask the writer about?",
+    "choices": [
+      "Keep it",
+      "Revise it",
+      "Ask first"
+    ],
+    "read": "Read the editor’s note",
+    "lead": "Suggested edit",
+    "you": "You chose",
+    "next": "Next line",
+    "done": "See the revision notes",
+    "back": "Try again",
+    "index": "Line",
+    "outcome": [
+      "Keep",
+      "Revise",
+      "Ask"
+    ],
+    "rationale": "Why",
+    "trigger": "Reopen if",
+    "line": "Draft",
+    "revision": "One possible edit",
+    "cards": [
+      [
+        "At 21:52 Dad came back in the red scarf I’d knitted two feet too long.",
+        "The narrator knitted the scarf. They could remember its colour even if the clock can’t show it.",
+        "A later draft switches to a narrator who has never seen the scarf in person.",
+        ""
+      ],
+      [
+        "I held the yarn against a bright red pixel on the clock’s display.",
+        "A person can remember red. A bright red pixel on this screen would break a rule of the story.",
+        "The screen changes, or we learn the narrator is imagining the colour.",
+        "I held the yarn against the screen. The stitches were right. For the red, I had to trust my memory."
+      ],
+      [
+        "“Was that the red one?” my new flatmate asked.",
+        "The flatmate might be guessing. Maybe they folded the scarf yesterday. I’d ask the writer what prompted the question.",
+        "The flatmate starts claiming to know the colour from the picture alone.",
+        ""
+      ]
+    ],
+    "kit": "Leave a note for the next draft",
+    "desc": "It’s easy to forget why you left a line alone. Change the narrator in the first line. Which note would you reopen?",
+    "fields": "Line ID / Exact words / Decision / Why / Reopen if",
+    "promptLabel": "A question for a second reader or an AI assistant",
+    "prompt": "Read the three alternative lines separately. Which word, if any, makes each one impossible under the stated story rules? Quote only that word or phrase. If a character could be guessing, give me one question for the author. Leave the prose alone.",
+    "copy": "Copy the scene and question",
+    "success": "Copied. Paste into a note or share with a reader.",
+    "manual": "Select the text above and copy it.",
+    "files": "Download the three fictional decisions as a reading copy. No account needed. This page takes no uploads and runs no AI.",
+    "single": "One text file",
+    "zip": "Three Markdown notes · ZIP",
+    "hint": "Keep the files for reading. The app doesn’t import them.",
+    "steps": "Want to keep a revision notebook?",
+    "detail": "We make AiMemo. Paste a decision into a note and put the line ID in its title. When you change a scene, search that ID. You can also do this in a plain text editor.",
+    "cost": "Typed notes, search and data export are free with a web account. AI is optional. The free web plan includes 30 AI replies per month. Personal is US$2.99 a month for 300 replies. Check renewal and local pricing before subscribing.",
+    "app": "Open AiMemo on the web",
+    "options": "Compare plans",
+    "manualCopy": "How to export your own notes",
+    "ios": "App Store · US$0.99 in the US",
+    "play": "Google Play · Free download",
+    "otherPuzzle": "Try five email edits",
+    "maker": "Original exercise by LazyingArt with AI assistance. The suggested edits are a matter of judgment.",
+    "sceneLabel": "Clock showing 21:52 and a monochrome picture of a long striped scarf.",
+    "titleMini": "The red scarf"
+  },
+  {
+    "short": "繁",
+    "slug": "-zh",
+    "lang": "zh-Hant",
+    "companion": "zh.html",
+    "title": "你會刪掉「紅」這個字嗎？",
+    "heading": "爸爸的圍巾是什麼顏色？",
+    "strap": "小說編輯練習　·　三句話",
+    "scene": "廚房的時鐘每分鐘都會翻出一張往年在同一分鐘拍的家庭照。螢幕只能顯示深淺不同的灰階。這是寫實故事，時鐘運作正常。",
+    "caption": "12 月 31 日　·　六年前",
+    "story": "接下來有三種寫法。換你當編輯，哪些句子會保留、改寫，或是先問問作者？",
+    "choices": [
+      "保留",
+      "改寫",
+      "先問作者"
+    ],
+    "read": "看編輯的說法",
+    "lead": "編輯的一種讀法",
+    "you": "你的選擇",
+    "next": "下一句",
+    "done": "看校稿筆記",
+    "back": "再讀一次",
+    "index": "原稿",
+    "outcome": [
+      "保留",
+      "改寫",
+      "先問"
+    ],
+    "rationale": "理由",
+    "trigger": "什麼時候要重看",
+    "line": "原句",
+    "revision": "試著這樣改",
+    "cards": [
+      [
+        "21:52，爸爸又戴著那條紅圍巾回來了。我織的，多織了整整兩尺。",
+        "說話的人親手織了這條圍巾。就算螢幕顯示不出紅色，也會記得原來的顏色。",
+        "換成一個從未親眼見過圍巾的人來敘述。",
+        ""
+      ],
+      [
+        "我把毛線貼在時鐘螢幕上，對準一個鮮紅的像素。",
+        "問題出在「像素」。這塊螢幕只顯示灰階，像素本身不會是紅色的。",
+        "換了螢幕，或後文交代紅色是敘事者想像出來的。",
+        "我把毛線貼上螢幕。針腳對了。至於那個紅，只能靠記憶。"
+      ],
+      [
+        "「是紅色那條嗎？」剛搬來的室友問。",
+        "問句也可能是猜測。搞不好他昨天才幫忙摺過這條圍巾。我會先問作者，室友為什麼這樣問？",
+        "室友改口，說他單憑這張照片就能確定顏色。",
+        ""
+      ]
+    ],
+    "kit": "留張紙條給下一稿",
+    "desc": "最容易忘記的是當初為什麼沒改。試著把第一句的敘事者換掉，再看哪張筆記該翻出來。",
+    "fields": "句子編號／原文／決定／理由／什麼時候要重看",
+    "promptLabel": "給試讀者或 AI 助手的問題",
+    "prompt": "請把三句話當成三種獨立寫法。哪個字詞讓句子在這個故事設定下不可能成立？只引用關鍵字詞。若角色有可能在猜，請留一個問題給作者。先不要改寫原文。",
+    "copy": "複製情境和問題",
+    "success": "已複製。可以貼進筆記或交給試讀者。",
+    "manual": "請選取上方文字再複製。",
+    "files": "三張虛構的校稿筆記，已整理成可讀檔案。不用登入，不用上傳，也不會呼叫模型。",
+    "single": "一份純文字檔",
+    "zip": "三張 Markdown 筆記 · ZIP",
+    "hint": "檔案供閱讀和留存，無法直接匯入 App。",
+    "steps": "想留下每次改稿的理由嗎？",
+    "detail": "我們做了 AiMemo。把每次的決定貼進筆記，標題放上句子編號。下次改動場景，搜編號就找得到。用純文字編輯器也可以。",
+    "cost": "網頁版登入後，文字筆記、搜尋和匯出都免費。AI 可自由選用，每月有 30 次免費回覆。Personal 月費 2.99 美元，含每月 300 次回覆。訂閱前請先確認續訂條件和當地售價。",
+    "app": "開啟 AiMemo 網頁版",
+    "options": "比較方案",
+    "manualCopy": "如何匯出自己的筆記",
+    "ios": "App Store · 美國售價 US$0.99",
+    "play": "Google Play · 免費下載",
+    "otherPuzzle": "再試試五封郵件的編輯練習",
+    "maker": "LazyingArt 原創練習，使用 AI 協助創作。編輯意見供參考。",
+    "sceneLabel": "時鐘顯示 21:52，黑白照片裡有一條長長的條紋圍巾。",
+    "titleMini": "紅圍巾"
+  },
+  {
+    "short": "简",
+    "slug": "-hans",
+    "lang": "zh-Hans",
+    "companion": "hans.html",
+    "title": "你会删掉“红”这个字吗？",
+    "heading": "爸爸的围巾是什么颜色？",
+    "strap": "小说编辑练习　·　三句话",
+    "scene": "厨房的时钟每分钟都会翻出一张往年在同一分钟拍的家庭照。屏幕只能显示深浅不同的灰阶。这是写实故事，时钟运作正常。",
+    "caption": "12 月 31 日　·　六年前",
+    "story": "接下来有三种写法。换你当编辑，哪些句子会保留、改写，或是先问问作者？",
+    "choices": [
+      "保留",
+      "改写",
+      "先问作者"
+    ],
+    "read": "看编辑的说法",
+    "lead": "编辑的一种读法",
+    "you": "你的选择",
+    "next": "下一句",
+    "done": "看校稿笔记",
+    "back": "再读一次",
+    "index": "原稿",
+    "outcome": [
+      "保留",
+      "改写",
+      "先问"
+    ],
+    "rationale": "理由",
+    "trigger": "什么时候要重看",
+    "line": "原句",
+    "revision": "试着这样改",
+    "cards": [
+      [
+        "21:52，爸爸又戴着那条红围巾回来了。我织的，多织了整整两尺。",
+        "说话的人亲手织了这条围巾。就算屏幕显示不出红色，也会记得原来的颜色。",
+        "换成一个从未亲眼见过围巾的人来叙述。",
+        ""
+      ],
+      [
+        "我把毛线贴在时钟屏幕上，对准一个鲜红的像素。",
+        "问题出在“像素”。这块屏幕只显示灰阶，像素本身不会是红色的。",
+        "换了屏幕，或后文交代红色是叙事者想象出来的。",
+        "我把毛线贴到屏幕上。针脚对了。至于那抹红，只能靠记忆。"
+      ],
+      [
+        "“是红色那条吗？”刚搬来的室友问。",
+        "问句也可能是猜测。也许他昨天才帮忙叠过这条围巾。我会先问作者，室友为什么这样问？",
+        "室友改口，说他单凭这张照片就能确定颜色。",
+        ""
+      ]
+    ],
+    "kit": "留张纸条给下一稿",
+    "desc": "最容易忘记的是当初为什么没改。试着把第一句的叙事者换掉，再看哪条笔记该翻出来。",
+    "fields": "句子编号／原文／决定／理由／什么时候要重看",
+    "promptLabel": "给试读者或 AI 助手的问题",
+    "prompt": "请把三句话当成三种独立写法。哪个字词让句子在这个故事设定下不可能成立？只引用关键字词。若角色有可能在猜，请留一个问题给作者。先不要改写原文。",
+    "copy": "复制场景和问题",
+    "success": "已复制。可以贴进笔记或交给试读者。",
+    "manual": "请选中上面的文字并复制。",
+    "files": "三条虚构的校稿笔记，已整理成可读文件。不用登录，无需上传，也不会调用模型。",
+    "single": "一份纯文本文件",
+    "zip": "三条 Markdown 笔记 · ZIP",
+    "hint": "文件供阅读和留存，无法直接导入应用。",
+    "steps": "想记下每次改稿的理由吗？",
+    "detail": "我们做了 AiMemo。把每次的决定贴进笔记，标题放上句子编号。下次改动场景，搜编号就找得到。用纯文本编辑器也可以。",
+    "cost": "网页版登录后，文字笔记、搜索和导出都免费。AI 可选，每月有 30 次免费回复。Personal 月费 2.99 美元，每月含 300 次回复。订阅前请先确认续订条件和当地售价。",
+    "app": "打开 AiMemo 网页版",
+    "options": "比较方案",
+    "manualCopy": "如何导出自己的笔记",
+    "ios": "App Store · 美国售价 US$0.99",
+    "play": "Google Play · 免费下载",
+    "otherPuzzle": "再试试五封邮件的编辑练习",
+    "maker": "LazyingArt 原创练习，使用 AI 辅助创作。编辑意见仅供参考。",
+    "sceneLabel": "时钟显示 21:52，黑白照片里有一条长长的条纹围巾。",
+    "titleMini": "红围巾"
+  }
+]

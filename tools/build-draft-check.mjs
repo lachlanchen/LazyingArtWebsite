@@ -36,6 +36,11 @@ function card(d,[theme,note,draft,diff,reason,edit],i) {
       </article>`;
 }
 function render(d) {
+  const fiction = {
+    en:['clock.html', 'Fiction exercise · What colour was Dad’s scarf?'],
+    'zh-Hans':['clock-hans.html', '小说编辑练习 · 爸爸的围巾是什么颜色？'],
+    'zh-Hant':['clock-zh.html', '小說編輯練習 · 爸爸的圍巾是什麼顏色？']
+  }[d.lang];
   assert.equal(d.questions.length,5);
   assert.deepEqual(d.questions.map(q=>Boolean(q[3])),[true,false,true,true,false]);
   const sheet = d.questions.map(([theme,note,draft],i)=>`
@@ -130,6 +135,7 @@ function render(d) {
         </details>
         <small>${d.privacy}</small>
       </section>
+      <p><a href="${fiction[0]}">${fiction[1]} →</a></p>
       <section class="memo">
         <div class="kicker">AiMemo</div>
         <h2>${d.memo}</h2>

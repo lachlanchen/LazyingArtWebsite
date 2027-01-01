@@ -1,0 +1,53 @@
+—— 2027-01-01-0001 ——
+
+S01 · The red scarf · Keep
+
+Created   2027-01-01T21:52:00+08:00
+Updated   2027-01-01T21:52:00+08:00
+Type      note
+Status    open
+Tags      S01
+
+A kitchen clock shows a family photo taken at the same minute in another year. Its screen is greyscale. The clock works perfectly.
+
+Draft · At 21:52 Dad came back in the red scarf I’d knitted two feet too long.
+
+Why · The narrator knitted the scarf. They could remember its colour even if the clock can’t show it.
+
+Reopen if · A later draft switches to a narrator who has never seen the scarf in person.
+
+
+—— 2027-01-01-0002 ——
+
+S02 · The red scarf · Revise
+
+Created   2027-01-01T21:53:00+08:00
+Updated   2027-01-01T21:53:00+08:00
+Type      note
+Status    open
+Tags      S02
+
+Draft · I held the yarn against a bright red pixel on the clock’s display.
+
+Why · A person can remember red. A bright red pixel on this screen would break a rule of the story.
+
+One possible edit · I held the yarn against the screen. The stitches were right. For the red, I had to trust my memory.
+
+Reopen if · The screen changes, or we learn the narrator is imagining the colour.
+
+
+—— 2027-01-01-0003 ——
+
+S03 · The red scarf · Ask
+
+Created   2027-01-01T21:54:00+08:00
+Updated   2027-01-01T21:54:00+08:00
+Type      note
+Status    open
+Tags      S03
+
+Draft · “Was that the red one?” my new flatmate asked.
+
+Why · The flatmate might be guessing. Maybe they folded the scarf yesterday. I’d ask the writer what prompted the question.
+
+Reopen if · The flatmate starts claiming to know the colour from the picture alone.

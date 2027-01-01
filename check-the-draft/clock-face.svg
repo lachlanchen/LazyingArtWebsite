@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 208" fill="none">
+  <defs>
+    <pattern id="b" width="3" height="3" patternUnits="userSpaceOnUse"><path fill="#777" d="M0 0h1v1H0z"/></pattern>
+    <pattern id="a" width="5" height="4" patternUnits="userSpaceOnUse"><path stroke="#444" stroke-width=".8" d="m0 0 2 3 2-3"/></pattern>
+    <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#aaa" stroke-width=".85" d="M0 1h5m-5 2h5"/></pattern>
+    <clipPath id="crop"><rect x="5" y="5" width="320" height="198" rx="5"/></clipPath>
+  </defs>
+  <rect width="330" height="208" rx="8" fill="#e9e9e9"/>
+  <g clip-path="url(#crop)">
+    <path fill="#fbfbfb" d="M0 0h330v208H0z"/>
+    <path fill="url(#b)" opacity=".25" d="M0 0h330v208H0z"/>
+    <path fill="#e2e2e2" d="M0 112 31 93 63 82 105 105 147 91 204 81 248 90 294 62 330 46v98H0Z"/>
+    <path fill="url(#b)" opacity=".66" d="M155 126 236 102l41-16 53-24v115H0v-62l84-22Z"/>
+    <g stroke="#292929" stroke-width="1.8" stroke-linecap="round">
+      <path d="M225 20q7-1 11 5 4-8 12-10M197 35q4 0 9 4 2-6 8-7M290 23q4 0 6 3 1-4 7-5"/>
+    </g>
+    <path fill="#bbb" d="M0 137h330v71H0z"/>
+    <path fill="url(#h)" d="M0 137h330v71H0z"/>
+    <path fill="#ededed" d="M0 151h65v2H0zm30 11h123v1H30zm75-19h67v2h-67zm85 12h79v2h-79zm87-12h53v2h-53z"/>
+    <g stroke="#444" stroke-width="2">
+      <path d="M94 126v-15m-7 5h14m-1 4h6v6"/>
+      <path fill="#f2f2f2" d="M63 138v-6h6v-7h53v7h7v6z"/>
+      <path d="M73 129h45" stroke-dasharray="4 3"/>
+      <path fill="#444" d="M52 137h86l-7 6H59z"/>
+    </g>
+    <g stroke="#292929"><path d="M0 167h330m-302 0v50m84-50v50m173-50v50" stroke-width="6"/><path d="M0 164h330" stroke="#fff" stroke-width="1.2"/></g>
+    <!-- Coat, collar, wool hat and folded scarf. -->
+    <path fill="#2a2a2a" d="M130 221c5-37 7-68 27-81l32-20h42l29 18c10 8 15 47 20 83z"/>
+    <path fill="url(#a)" d="M130 221c5-37 7-68 27-81l32-20h42l29 18c10 8 15 47 20 83z"/>
+    <path stroke="#bbb" d="M154 144q10 8 15 57m91-57q-9 19-10 57m-82-60 19 15h42l13-15"/>
+    <path fill="#333" d="M182 95h59c-1 22-11 31-20 36h-23c-6-8-14-16-16-36Z"/>
+    <path fill="#868686" stroke="#222" stroke-width="2" d="M182 103q-8-53 31-49 32 6 26 44Z"/>
+    <path fill="url(#a)" d="M182 103q-8-53 31-49 32 6 26 44Z"/>
+    <path fill="#ddd" stroke="#222" stroke-width="2" d="M178 91q37-8 64-6l3 15q-35 1-65 7Z"/>
+    <path stroke="#555" stroke-width="9" stroke-dasharray="2 2.7" d="M181 99q33-7 61-6"/>
+    <path fill="#dedede" stroke="#222" stroke-width="2" d="M178 115q28 12 59-1 8 6 6 21-26 15-69 2-1-13 4-22Z"/>
+    <path stroke="#545454" stroke-width="3" d="M177 120q24 14 63 0m-66 10q32 13 68 1"/>
+    <path stroke="#222" stroke-width="23" d="M188 133q-27 36-61 26t-59 15"/>
+    <path stroke="#eee" stroke-width="19" d="M188 133q-27 36-61 26t-59 15"/>
+    <path stroke="#525252" stroke-width="17" stroke-dasharray="6 10" d="M188 133q-27 36-61 26t-59 15"/>
+    <path stroke="#222" stroke-width="1.9" d="m60 166-7 9m10-6-9 10m12-8-7 10m10-7-6 10m9-8-5 11m9-8-6 11"/>
+  </g>
+</svg>

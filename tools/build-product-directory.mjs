@@ -269,6 +269,7 @@ const exercises = [
   'listen/postcard.html', 'listen/postcard-zh.html', 'listen/postcard-hans.html',
   'aimemo-export/', 'aimemo-export/hans.html', 'aimemo-export/zh.html',
   'check-the-draft/', 'check-the-draft/hans.html', 'check-the-draft/zh.html',
+  'check-the-draft/clock.html', 'check-the-draft/clock-hans.html', 'check-the-draft/clock-zh.html',
   'night-market/', 'yum-cha/', 'yum-cha/en.html', 'yum-cha/ja.html',
   'yum-cha/order.html', 'yum-cha/order-hans.html', 'yum-cha/order-en.html', 'yum-cha/order-ja.html',
   'yum-cha/thanks.html', 'yum-cha/thanks-hans.html', 'yum-cha/thanks-en.html', 'yum-cha/thanks-ja.html',
