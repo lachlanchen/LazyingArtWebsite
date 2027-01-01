@@ -46,6 +46,7 @@ function render(d){
   const text=[
    '<!doctype html>','<html lang="'+d.lang+'">','<head>',
    '  <meta charset="utf-8">','  <meta name="viewport" content="width=device-width,initial-scale=1">',
+   '  <meta name="apple-itunes-app" content="app-id=6819458905">',
    '  <title>'+esc(d.title)+' · LazyingArt</title>',
    '  <meta name="description"'+attr('content',d.description)+'>',
    '  <link rel="canonical" href="'+url(d)+'">',

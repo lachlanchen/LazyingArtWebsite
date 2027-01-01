@@ -65,6 +65,7 @@ function render(simple) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6808872450">
   <title>${title} · One sound, how many pictures? · L &amp; N</title>
   <meta name="description" content="${short} Play a free listening game in Cantonese and Mandarin with six printable cards.">
   <meta property="og:title" content="${title}">

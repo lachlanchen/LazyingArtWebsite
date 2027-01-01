@@ -31,6 +31,7 @@ function render(d) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6808872450">
   <title>${esc(d.title)} · LazyingArt</title>
   <meta name="description" content="${esc(d.intro)}">
   <link rel="canonical" href="${base+file(d)}">

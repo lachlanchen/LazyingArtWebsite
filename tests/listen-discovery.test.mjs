@@ -7,6 +7,31 @@ const read = path => readFile(new URL(path, root), 'utf8');
 const home = read('index.html');
 const directory = read('products/index.html');
 
+test('a dedicated listening exercise offers only its own iOS app in Safari', () => {
+  for (const [topics, id] of [
+    [['odd', 'swap', 'sky'], '6808872450'],
+    [['door', 'kana', 'postcard'], '6819458905']
+  ]) {
+    for (const topic of topics) {
+      for (const suffix of topic === 'sky' ? ['', '-hans'] : ['', '-hans', '-zh']) {
+        const path = 'listen/' + topic + suffix + '.html';
+        const html = read(path);
+        const head = html.split('</head>')[0];
+        assert.equal((html.match(/apple-itunes-app/g) || []).length, 1, path);
+        assert.ok(head.includes('<meta name="apple-itunes-app" content="app-id=' + id + '">'), path);
+        const ids = [...html.matchAll(/href="https:\/\/apps\.apple\.com\/app\/id(\d+)"/g)].map(m => m[1]);
+        assert.deepEqual([...new Set(ids)], [id], path);
+      }
+    }
+  }
+  // These pages also serve as ClearPair landing pages with the #other fragment.
+  for (const page of ['index', 'zh', 'hans']) {
+    const hub = read('listen/' + page + '.html');
+    assert.ok(hub.includes('id="other"'));
+    assert.ok(!hub.includes('apple-itunes-app'));
+  }
+});
+
 test('listeners can go straight from the profile home page to a three-word trial', () => {
   const shortcut = home.match(/<a class="listen-shortcut"[\s\S]+?<\/a>/)[0];
   assert.match(shortcut, /href="listen\/"/);
