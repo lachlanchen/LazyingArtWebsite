@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Which cup goes? · LazyingArt</title>
+  <meta name="description" content="A Hong Kong café order with a twist. Sort out the ice, the milk and the takeaway bag. Then try two Cantonese tones.">
+  <meta property="og:title" content="Which cup goes? · LazyingArt">
+  <meta property="og:description" content="A Hong Kong café order with a twist. Sort out the ice, the milk and the takeaway bag. Then try two Cantonese tones.">
+  <meta property="og:url" content="https://lazying.art/yum-cha/order-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/yum-cha/order-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Which cup goes? 茶走唔走，走冰嗰杯拎走。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lazying.art/yum-cha/order-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/yum-cha/order.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/yum-cha/order-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/yum-cha/order-en.html">
+  <link rel="alternate" hreflang="ja" href="https://lazying.art/yum-cha/order-ja.html">
+  <link rel="icon" href="counter.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="order.css">
+  <script defer src="order.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">LazyingArt</a>
+    <nav aria-label="Language"><a href="order.html" lang="zh-Hant">繁</a><a href="order-hans.html" lang="zh-Hans">简</a><a href="order-en.html" lang="en" aria-current="page">EN</a><a href="order-ja.html" lang="ja">日本語</a></nav>
+  </header>
+  <main>
+    <section class="shopfront" aria-labelledby="title">
+      <div class="awning"></div>
+      <div class="sign"><div><b>Hong Kong café · Cantonese</b>
+        <h1 id="title">Which cup goes?</h1>
+        <p>Two drinks for table six. One is to go.</p></div>
+        <img src="counter.svg" alt="A ceramic mug of milk tea and a tall glass of lemon tea await your order." width="236" height="154">
+      </div>
+      <div class="counter">
+        <p lang="yue-Hant">一杯茶走，一杯凍檸茶走冰。<br>茶走唔走，走冰嗰杯拎走。</p>
+        <details class="jyut"><summary>Show Jyutping</summary>
+          <p lang="yue-Latn">jat1 bui1 caa4 zau2, jat1 bui1 dung3 ning2 caa4 zau2 bing1.<br>caa4 zau2 m4 zau2, zau2 bing1 go2 bui1 ling1 zau2.</p>
+        </details>
+      </div>
+    </section>
+    <section class="bill" aria-labelledby="slip">
+      <div class="stamp"><h2 id="slip">Order slip</h2><b>Table 6</b></div>
+      <form hidden autocomplete="off">
+    <fieldset data-correct="1">
+      <legend><span>01</span> Which one goes in the bag?</legend>
+      <div class="pair">
+        <label><input required type="radio" name="q0" value="0"><span>Milk tea</span></label>
+        <label><input required type="radio" name="q0" value="1"><span>Lemon tea</span></label>
+      </div>
+    </fieldset>
+    <fieldset data-correct="0">
+      <legend><span>02</span> Any ice in the lemon tea?</legend>
+      <div class="pair">
+        <label><input required type="radio" name="q1" value="0"><span>No ice</span></label>
+        <label><input required type="radio" name="q1" value="1"><span>With ice</span></label>
+      </div>
+    </fieldset>
+    <fieldset data-correct="1">
+      <legend><span>03</span> What goes in the milk tea?</legend>
+      <div class="pair">
+        <label><input required type="radio" name="q2" value="0"><span>Evaporated milk</span></label>
+        <label><input required type="radio" name="q2" value="1"><span>Sweetened condensed milk</span></label>
+      </div>
+    </fieldset>
+        <button class="send">Send to the kitchen →</button>
+      </form>
+      <noscript><ol><li>Which one goes in the bag?<br>Milk tea / Lemon tea</li><li>Any ice in the lemon tea?<br>No ice / With ice</li><li>What goes in the milk tea?<br>Evaporated milk / Sweetened condensed milk</li></ol></noscript>
+      <details id="result" data-grade="{n} / 3 correct" data-pass="Got it" data-miss="Check the order">
+        <summary>Check the answers</summary>
+        <div class="serve"><b>For here · <span lang="yue-Hant">茶走</span></b><b>To go · <span lang="yue-Hant">凍檸茶</span></b></div>
+        <ol>
+        <li><b>Lemon tea</b><span></span><p>拎走 means to take away. The customer wants to take the one without ice. That puts the lemon in the bag.</p></li>
+        <li><b>No ice</b><span></span><p>走冰 means leave the ice out. The tea is still served cold.</p></li>
+        <li><b>Sweetened condensed milk</b><span></span><p>茶走 is a café shorthand. Sweetened condensed milk usually takes the place of evaporated milk and sugar. This drink stays at the table.</p></li>
+        </ol>
+        <button class="again" hidden>↺ Try again</button>
+      </details>
+    </section>
+    <section class="tone" aria-labelledby="contrast">
+      <div class="sub">Say it aloud</div>
+      <h2 id="contrast">Winter or cold?</h2>
+      <p class="example" lang="yue-Hant"><b>冬</b>天飲<b>凍</b>檸茶</p>
+      <p class="roman" lang="yue-Latn">dung1 tin1 jam2 dung3 ning2 caa4</p>
+      <p>Drinking iced lemon tea in winter.</p>
+      <p class="cue" hidden>Say 冬 high, then 凍 a little lower. Keep each syllable level. Tap a character for a pitch cue. The beeps illustrate relative height only.</p>
+      <p class="muted" role="status">Pitch cues are unavailable. Follow the lines with your voice.</p>
+      <div class="tones">
+        <button type="button" disabled><span lang="yue-Hant">冬</span> <b lang="yue-Latn">dung1</b><i></i><small>High level</small></button>
+        <button type="button" disabled><span lang="yue-Hant">凍</span> <b lang="yue-Latn">dung3</b><i></i><small>Mid level</small></button>
+      </div>
+      <a class="trial" href="https://language-agent.lazying.art/cantonese/">Try 夫 and 副 for free ↗</a>
+      <small>The same two tones on a new syllable. Open “High or middle?” and choose “Try the contrast”. The examples need a Cantonese voice on your device.</small>
+    </section>
+    <section class="product" aria-labelledby="app">
+      <div class="sub">LazyingArt · ClearPair</div>
+      <h2 id="app">How do you sound?</h2>
+      <p>We built ClearPair to let you hear a word pair, record a take and compare it with the example. These screens show the Cantonese edition on Android.</p>
+      <div class="trip">
+      <figure><a href="cantonese-1.png"><img loading="lazy" width="540" height="960" src="cantonese-1.png" alt="See the two pitches"></a><figcaption>See the two pitches</figcaption></figure>
+      <figure><a href="cantonese-2.png"><img loading="lazy" width="540" height="960" src="cantonese-2.png" alt="Pick the word you hear"></a><figcaption>Pick the word you hear</figcaption></figure>
+      <figure><a href="cantonese-3.png"><img loading="lazy" width="540" height="960" src="cantonese-3.png" alt="Record your take"></a><figcaption>Record your take</figcaption></figure>
+      </div>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6819458905">App Store ↗<small>Eight courses · US$0.99</small></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.cantonese">Google Play ↗<small>Cantonese · US$0.99</small></a>
+      </div>
+      <small>US prices. Your local store shows current prices and availability.</small>
+    </section>
+  </main>
+  <footer>
+    <a href="en.html">← What time is 九點四?</a>
+    <p>Look up the words · Words.hk</p>
+    <a lang="yue-Hant" href="https://words.hk/zidin/%E8%8C%B6%E8%B5%B0">茶走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E8%B5%B0%E5%86%B0">走冰 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%8B%8E%E8%B5%B0">拎走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%AA%B8%E8%8C%B6">檸茶 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%86%AC%E5%A4%A9">冬天 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%87%8D">凍 ↗</a>
+  </footer>
+</body>
+</html>

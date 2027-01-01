@@ -1,0 +1,262 @@
+[
+  {
+    "lang": "zh-Hant",
+    "short": "繁",
+    "file": "order.html",
+    "clock": "./",
+    "label": "香港茶餐廳　·　練習單",
+    "title": "邊杯拎走？",
+    "lead": "6 號枱點了兩杯，這張單怎麼寫？",
+    "description": "「茶走唔走，走冰嗰杯拎走。」你會怎麼落單？點兩杯飲品，練「冬」和「凍」兩個聲調。",
+    "order": "6 號枱",
+    "status": "落單紙",
+    "language": "語言",
+    "open": "看粵拼",
+    "q": [
+      [
+        "哪杯放進外賣袋？",
+        "茶走",
+        "凍檸茶",
+        "「拎走」是帶走。客人說要拎走的是「走冰嗰杯」，所以外賣袋裡有檸檬。"
+      ],
+      [
+        "凍檸茶要加冰嗎？",
+        "不加冰",
+        "加冰",
+        "「走冰」就是不要冰塊。飲品仍然是凍的。"
+      ],
+      [
+        "茶走用哪種奶？",
+        "淡奶",
+        "煉奶",
+        "茶餐廳的「茶走」通常用甜煉奶代替淡奶和砂糖。這杯留在店裡喝，還是甜的。"
+      ]
+    ],
+    "check": "送單",
+    "grade": "答對 {n} / 3 題",
+    "correct": "答對",
+    "miss": "再看這句",
+    "reset": "再試一次",
+    "reveal": "對答案",
+    "where": "外賣",
+    "here": "堂飲",
+    "tag": "講多一句",
+    "prompt": "「冬」和「凍」差在哪？",
+    "line": "冬天喝冰檸檬茶。",
+    "high": "高平",
+    "mid": "中平",
+    "pitch": "先用舒服的高音讀「冬」，再放低一點讀「凍」。兩個字各自讀平。按字聽高低示意，這兩聲是提示音，沒有讀出字音。",
+    "noaudio": "這裡播不了提示音。看兩條線，用自己的聲音試試。",
+    "try": "免費練習「夫」和「副」",
+    "guide": "同樣是一聲和三聲。打開「高平還是中平？」再按「試著分辨」。示範讀音需要裝置支援粵語。",
+    "app": "想聽聽自己讀得怎樣？",
+    "detail": "我們做的 ClearPair 可以播放一對詞，錄下你的聲音，再跟示範對照。畫面來自 Android 粵語版。",
+    "images": [
+      "看兩個音的高度",
+      "聽是哪個字",
+      "錄下自己讀的字"
+    ],
+    "apple": "八門課 · NT$30 / HK$8",
+    "google": "粵語單科 · NT$34 / HK$8",
+    "note": "2026/12/31 查價，實際售價以當地商店為準。",
+    "back": "「九點四」幾點飲茶？",
+    "refs": "查詞",
+    "credit": "粵典",
+    "pic": "一杯奶茶和一杯凍檸茶，兩杯都在桌上等你落單。"
+  },
+  {
+    "lang": "zh-Hans",
+    "short": "简",
+    "file": "order-hans.html",
+    "clock": "./",
+    "label": "香港茶餐厅　·　粤语小测",
+    "title": "邊杯拎走？",
+    "lead": "6 号桌点了两杯饮料，菜单该怎么填？",
+    "description": "「茶走唔走，走冰嗰杯拎走。」你会把哪杯装袋？点两杯饮料，学着分辨「冬」和「冻」两个声调。",
+    "order": "6 号桌",
+    "status": "点菜单",
+    "language": "语言",
+    "open": "看粤拼",
+    "q": [
+      [
+        "哪杯放进外带袋？",
+        "茶走",
+        "冻柠茶",
+        "「拎走」是带走。客人说要带走「走冰嗰杯」，所以袋子里有柠檬。"
+      ],
+      [
+        "冻柠茶要加冰吗？",
+        "不加冰",
+        "加冰",
+        "「走冰」就是不要冰块。饮料仍然是冷的。"
+      ],
+      [
+        "茶走用哪种奶？",
+        "淡奶",
+        "炼乳",
+        "香港茶餐厅的「茶走」通常用甜炼乳代替淡奶和砂糖。这杯留在店里喝，还是甜的。"
+      ]
+    ],
+    "check": "下单",
+    "grade": "答对 {n} / 3 题",
+    "correct": "答对",
+    "miss": "再看这句",
+    "reset": "再试一次",
+    "reveal": "对答案",
+    "where": "带走",
+    "here": "店里喝",
+    "tag": "再说一句",
+    "prompt": "「冬」和「冻」差在哪？",
+    "line": "冬天喝冰柠檬茶。",
+    "high": "高平",
+    "mid": "中平",
+    "pitch": "先用舒服的高音读「冬」，再放低一点读「冻」。两个字各自读平。按字听高低示意，这两声是提示音，没有读出字音。",
+    "noaudio": "这里播不了提示音。看两条线，用自己的声音试试。",
+    "try": "免费练习「夫」和「副」",
+    "guide": "这两个字也读一声和三声。打开粤语课的第一组，选听辨。示范读音需要设备支持粤语。",
+    "app": "想听听自己读得怎样？",
+    "detail": "我们做的 ClearPair 可以播放一对词，录下你的声音，再跟示范对照。画面来自 Android 粤语版。",
+    "images": [
+      "看两个声调的高度",
+      "听是哪个字",
+      "录下自己读的字"
+    ],
+    "apple": "八门课 · US$0.99",
+    "google": "粤语单科 · US$0.99",
+    "note": "美国商店参考价。实际售价和供应情况以当地商店为准。",
+    "back": "「九點四」是几点？（繁体）",
+    "refs": "查词",
+    "credit": "粵典",
+    "pic": "一杯奶茶和一杯冻柠茶，两杯都在桌上等你下单。"
+  },
+  {
+    "lang": "en",
+    "short": "EN",
+    "file": "order-en.html",
+    "clock": "en.html",
+    "label": "Hong Kong café · Cantonese",
+    "title": "Which cup goes?",
+    "lead": "Two drinks for table six. One is to go.",
+    "description": "A Hong Kong café order with a twist. Sort out the ice, the milk and the takeaway bag. Then try two Cantonese tones.",
+    "order": "Table 6",
+    "status": "Order slip",
+    "language": "Language",
+    "open": "Show Jyutping",
+    "q": [
+      [
+        "Which one goes in the bag?",
+        "Milk tea",
+        "Lemon tea",
+        "拎走 means to take away. The customer wants to take the one without ice. That puts the lemon in the bag."
+      ],
+      [
+        "Any ice in the lemon tea?",
+        "No ice",
+        "With ice",
+        "走冰 means leave the ice out. The tea is still served cold."
+      ],
+      [
+        "What goes in the milk tea?",
+        "Evaporated milk",
+        "Sweetened condensed milk",
+        "茶走 is a café shorthand. Sweetened condensed milk usually takes the place of evaporated milk and sugar. This drink stays at the table."
+      ]
+    ],
+    "check": "Send to the kitchen",
+    "grade": "{n} / 3 correct",
+    "correct": "Got it",
+    "miss": "Check the order",
+    "reset": "Try again",
+    "reveal": "Check the answers",
+    "where": "To go",
+    "here": "For here",
+    "tag": "Say it aloud",
+    "prompt": "Winter or cold?",
+    "line": "Drinking iced lemon tea in winter.",
+    "high": "High level",
+    "mid": "Mid level",
+    "pitch": "Say 冬 high, then 凍 a little lower. Keep each syllable level. Tap a character for a pitch cue. The beeps illustrate relative height only.",
+    "noaudio": "Pitch cues are unavailable. Follow the lines with your voice.",
+    "try": "Try 夫 and 副 for free",
+    "guide": "The same two tones on a new syllable. Open “High or middle?” and choose “Try the contrast”. The examples need a Cantonese voice on your device.",
+    "app": "How do you sound?",
+    "detail": "We built ClearPair to let you hear a word pair, record a take and compare it with the example. These screens show the Cantonese edition on Android.",
+    "images": [
+      "See the two pitches",
+      "Pick the word you hear",
+      "Record your take"
+    ],
+    "apple": "Eight courses · US$0.99",
+    "google": "Cantonese · US$0.99",
+    "note": "US prices. Your local store shows current prices and availability.",
+    "back": "What time is 九點四?",
+    "refs": "Look up the words",
+    "credit": "Words.hk",
+    "pic": "A ceramic mug of milk tea and a tall glass of lemon tea await your order."
+  },
+  {
+    "lang": "ja",
+    "short": "日本語",
+    "file": "order-ja.html",
+    "clock": "ja.html",
+    "label": "香港の茶餐廳　·　広東語",
+    "title": "お持ち帰りはどっち？",
+    "lead": "6番テーブルの注文を伝票に書いてみよう。",
+    "description": "香港の喫茶店で「走」はどんな意味？ 2杯の注文を読み解いて、「冬」と「凍」の声調を練習しよう。",
+    "order": "6番席",
+    "status": "注文伝票",
+    "language": "言語",
+    "open": "発音記号を見る",
+    "q": [
+      [
+        "持ち帰るのは？",
+        "ミルクティー",
+        "レモンティー",
+        "「拎走」は持ち帰り。「走冰嗰杯」は氷抜きのほう。袋に入るのはレモンティーです。"
+      ],
+      [
+        "レモンティーに氷は？",
+        "入れない",
+        "入れる",
+        "「走冰」は氷抜き。飲み物自体は冷たいままです。"
+      ],
+      [
+        "ミルクティーに入れるのは？",
+        "無糖練乳",
+        "加糖練乳",
+        "「茶走」は、いつもの無糖練乳と砂糖の代わりに、加糖練乳を使うミルクティー。こちらは店内で飲みます。"
+      ]
+    ],
+    "check": "注文を通す",
+    "grade": "3問中 {n} 問正解",
+    "correct": "正解",
+    "miss": "もう一度確認",
+    "reset": "もう一度",
+    "reveal": "答え合わせ",
+    "where": "持ち帰り",
+    "here": "店内",
+    "tag": "声に出してみよう",
+    "prompt": "「冬」と「凍」の違いは？",
+    "line": "冬にアイスレモンティーを飲む。",
+    "high": "高く平らに",
+    "mid": "中くらいで平らに",
+    "pitch": "「冬」は高めに、「凍」はそれより少し低めに。どちらも高さを変えずに発音します。文字を押すと高低の目安になる電子音が鳴ります。",
+    "noaudio": "音が出ません。線の高さを見ながら声に出してみましょう。",
+    "try": "「夫」と「副」を無料で練習",
+    "guide": "こちらも第1声と第3声です。広東語コースの最初のペアで聴き比べてみてください。音声見本の再生には端末の広東語音声が必要です。",
+    "app": "自分の声で聞いてみよう",
+    "detail": "私たちが作った ClearPair では、2つの単語を聞き比べ、自分の声を録音してお手本と比べられます。画面は Android 版の広東語コースです。",
+    "images": [
+      "声の高さを見る",
+      "聞こえた字を選ぶ",
+      "自分の声を録る"
+    ],
+    "apple": "8コース · ¥150",
+    "google": "広東語 · ¥170",
+    "note": "2026年12月31日の日本での価格です。最新の価格はストアでご確認ください。",
+    "back": "「九點四」は何時？",
+    "refs": "辞書で調べる",
+    "credit": "粵典",
+    "pic": "ミルクティーのカップと、レモンティーのグラスが並んでいます。"
+  }
+]

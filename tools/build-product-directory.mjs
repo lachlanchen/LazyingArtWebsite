@@ -270,6 +270,7 @@ const exercises = [
   'aimemo-export/', 'aimemo-export/hans.html', 'aimemo-export/zh.html',
   'check-the-draft/', 'check-the-draft/hans.html', 'check-the-draft/zh.html',
   'night-market/', 'yum-cha/', 'yum-cha/en.html', 'yum-cha/ja.html',
+  'yum-cha/order.html', 'yum-cha/order-hans.html', 'yum-cha/order-en.html', 'yum-cha/order-ja.html',
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',
   'first-pulse/', 'first-pulse/zh.html', 'first-pulse/hans.html',
