@@ -21,9 +21,11 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/hans.html">
   <link rel="icon" href="ln.png">
   <link rel="stylesheet" href="ear.css">
+  <link rel="stylesheet" href="round-apps.css">
   <script defer src="ear.js"></script>
   <script type="module" src="ear-share.mjs"></script>
   <script type="module" src="sample.mjs"></script>
+  <script type="module" src="round-apps.mjs"></script>
 </head>
 <body>
   <header>
@@ -68,19 +70,29 @@
           <button type="button" disabled><strong></strong><small></small></button>
           <button type="button" disabled><strong></strong><small></small></button>
         </div>
-        <p id="result" role="status" aria-atomic="true"></p>
-        <p id="compare-cue" hidden></p>
-        <div id="recap" hidden>
-          <div class="sequence"><span>播放</span><b id="played"></b>
-            <span>你的选择</span><b id="picked"></b></div>
-          <button type="button" id="copy-round" data-done="已复制。朋友会听到相同的三题，看不到你的答案。" data-manual="请长按或右键点击下方链接复制。" hidden>复制这三题</button>
-          <small id="copy-result" role="status"></small>
-          <a id="round-link" href="hans.html" hidden></a>
-          <p id="stretch"></p>
-          <a class="peek-cta" href="#get">看 L &amp; N 的练习画面和下载选项 ↓</a>
-          <small class="peek-price">中国大陆 App Store ¥8 · 各地价格见下方</small>
+        <div id="round-result">
+          <p id="result" role="status" aria-atomic="true"></p>
+          <p id="compare-cue" hidden></p>
+          <button type="button" id="next" hidden></button>
+          <div id="recap" hidden>
+            <div class="sequence"><span>播放</span><b id="played"></b>
+              <span>你的选择</span><b id="picked"></b></div>
+            <button type="button" id="copy-round" data-done="已复制。朋友会听到相同的三题，看不到你的答案。" data-manual="请长按或右键点击下方链接复制。" hidden>复制这三题</button>
+            <small id="copy-result" role="status"></small>
+            <a id="round-link" href="hans.html" hidden></a>
+            <p id="stretch"></p>
+            <a class="peek-cta" href="#get">看 L &amp; N 的练习画面和下载选项 ↓</a>
+            <small class="peek-price">中国大陆 App Store ¥8 · 各地价格见下方</small>
+            <div id="round-apps" role="group" aria-label="用 L &amp; N 练习" hidden>
+              <div class="round-editions"></div>
+              <div class="round-options">
+                <a href="#get">看画面 ↓</a>
+                <a class="starter">Android 免费试练部分词对 ↗</a>
+              </div>
+              <small>已在免费版解锁？继续用就好，无需再买 Pro。</small>
+            </div>
+          </div>
         </div>
-        <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>展开下面的词对，逐个听。</p></noscript>
       <div class="hint"><span>合成语音 · 不用麦克风</span><a href="#get">下载与价格 ↓</a></div>

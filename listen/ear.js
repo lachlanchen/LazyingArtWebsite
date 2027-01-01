@@ -150,7 +150,9 @@ function answer(which) {
   next.textContent = index === 2 ? copy.again : copy.next;
   next.hidden = false;
   next.focus({preventScroll:true});
-  next.scrollIntoView?.({block:'nearest'});
+  // On short screens, keep the answer and the button to play again ahead of the links.
+  const panel = index === 2 && find('round-result');
+  (panel || next).scrollIntoView?.({block:'nearest'});
 }
 function fromURL() {
   const target = /^#(en|zh|yue)(?:-([1-6]))?$/.exec(location.hash);
@@ -171,6 +173,7 @@ next.addEventListener('click', () => {
     history.replaceState(null,'','#'+current+'-'+(order+1));
   } else step();
   hear.focus({preventScroll:true});
+  hear.scrollIntoView?.({block:'nearest'});
 });
 hear.addEventListener('click', () => play());
 choices.forEach((b,i) => b.addEventListener('click', () => answer(i)));

@@ -21,9 +21,11 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/hans.html">
   <link rel="icon" href="ln.png">
   <link rel="stylesheet" href="ear.css">
+  <link rel="stylesheet" href="round-apps.css">
   <script defer src="ear.js"></script>
   <script type="module" src="ear-share.mjs"></script>
   <script type="module" src="sample.mjs"></script>
+  <script type="module" src="round-apps.mjs"></script>
 </head>
 <body>
   <header>
@@ -68,19 +70,29 @@
           <button type="button" disabled><strong></strong><small></small></button>
           <button type="button" disabled><strong></strong><small></small></button>
         </div>
-        <p id="result" role="status" aria-atomic="true"></p>
-        <p id="compare-cue" hidden></p>
-        <div id="recap" hidden>
-          <div class="sequence"><span>Played</span><b id="played"></b>
-            <span>You chose</span><b id="picked"></b></div>
-          <button type="button" id="copy-round" data-done="Copied. Friends get the same three words. Your score stays here." data-manual="Press and hold or right-click the link to copy it." hidden>Copy this round</button>
-          <small id="copy-result" role="status"></small>
-          <a id="round-link" href="./" hidden></a>
-          <p id="stretch"></p>
-          <a class="peek-cta" href="#get">See inside L &amp; N · US$0.99 ↓</a>
-          <small class="peek-price">Android also has a free starter edition.</small>
+        <div id="round-result">
+          <p id="result" role="status" aria-atomic="true"></p>
+          <p id="compare-cue" hidden></p>
+          <button type="button" id="next" hidden></button>
+          <div id="recap" hidden>
+            <div class="sequence"><span>Played</span><b id="played"></b>
+              <span>You chose</span><b id="picked"></b></div>
+            <button type="button" id="copy-round" data-done="Copied. Friends get the same three words. Your score stays here." data-manual="Press and hold or right-click the link to copy it." hidden>Copy this round</button>
+            <small id="copy-result" role="status"></small>
+            <a id="round-link" href="./" hidden></a>
+            <p id="stretch"></p>
+            <a class="peek-cta" href="#get">See inside L &amp; N · US$0.99 ↓</a>
+            <small class="peek-price">Android also has a free starter edition.</small>
+            <div id="round-apps" role="group" aria-label="Practice in L &amp; N" hidden>
+              <div class="round-editions"></div>
+              <div class="round-options">
+                <a href="#get">App preview ↓</a>
+                <a class="starter">Free starter for Android ↗</a>
+              </div>
+              <small>Already unlocked? Keep using your edition.</small>
+            </div>
+          </div>
         </div>
-        <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>Open the word pairs below for individual audio clips.</p></noscript>
       <div class="hint"><span>Synthetic voice · No mic</span><a href="#get">Get the app ↓</a></div>

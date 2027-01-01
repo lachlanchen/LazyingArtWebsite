@@ -1,0 +1,23 @@
+#round-result { scroll-margin-block: .66rem }
+#round-apps { margin: .7rem 0 .4rem; line-height: 1.35 }
+.round-editions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem }
+#round-apps .buy {
+  padding: .5rem .15rem;
+  background: #2d315d;
+  border: 1px solid #9196d1;
+  gap: .09rem;
+  font-size: .95rem;
+  border-radius: .68rem;
+  color: #fff;
+}
+#round-apps .buy small { font-size: .85rem }
+#round-apps .buy small:last-child { color: #aff5df }
+.round-options {
+  display: flex; flex-wrap: wrap; gap: .12rem .65rem; justify-content: space-between;
+  font-size: .89rem;
+}
+.round-options a { text-wrap: balance }
+#round-apps > small { display: block; font-size: .85rem; color: #d2d2ea; text-wrap: pretty }
+@media (forced-colors:active) {
+  #round-apps .buy { border-color: LinkText }
+}
