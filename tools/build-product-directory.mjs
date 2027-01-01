@@ -270,6 +270,7 @@ const exercises = [
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',
   'first-pulse/', 'first-pulse/zh.html', 'first-pulse/hans.html',
+  'spin/light.html', 'spin/light-zh.html', 'spin/light-hans.html',
   'spin/', 'spin/zh.html', 'try/zh.html', 'try/hans.html',
 ].map(path => new URL(path, 'https://lazying.art/').href);
 // Google cross-site submission requires ownership of every included site.

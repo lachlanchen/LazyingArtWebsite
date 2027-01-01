@@ -1,0 +1,42 @@
+<svg viewBox="0 0 360 136" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id="lamp">
+      <stop stop-color="#fffdec"/>
+      <stop offset=".53" stop-color="#ffdb80"/>
+      <stop offset=".88" stop-color="#fa9044"/>
+      <stop offset="1" stop-color="#e4762b"/>
+    </radialGradient>
+    <radialGradient id="spill">
+      <stop stop-color="#ffb95d" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ff9d39" stop-opacity="0"/>
+    </radialGradient>
+    <g id="housing">
+      <circle r="51" stroke="#9fb3be" stroke-opacity=".6" stroke-width="4" stroke-dasharray=".8 3.65059"/>
+      <circle r="46" stroke="#6a7c86" stroke-width="1.4" fill="#192630"/>
+      <circle r="40" stroke="#040911" stroke-width="5" fill="#060912"/>
+    </g>
+    <g id="light">
+      <circle r="62" fill="url(#spill)"/>
+      <circle r="38" fill="url(#lamp)"/>
+    </g>
+    <g id="line" stroke-linecap="round">
+      <path d="M0 -43V43" stroke="#080d1a" stroke-width="5"/>
+      <path d="M0 -43V43" stroke="#fff9df" stroke-width="1.8"/>
+      <path d="M0 -57V-48M0 57V48" stroke="#82f2d0" stroke-width="4"/>
+    </g>
+    <g id="arrow" stroke="#d7e0ef" stroke-linecap="round" stroke-width="2"><path d="M-6 0H5M1 -4L5 0L1 4"/></g>
+  </defs>
+  <use href="#housing" x="60" y="68"/><use href="#housing" x="300" y="68"/>
+  <use href="#light" x="60" y="68"/>
+  <use href="#line" x="60" y="68"/>
+  <g id="path2"><use href="#light" x="180" y="68"/></g>
+  <circle id="empty" cx="180" cy="68" r="49" stroke="#acbfcb" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g id="axis" transform="rotate(45 180 68)">
+    <circle cx="180" cy="68" r="45.5" stroke="#83e3c5" stroke-width="2"/>
+    <circle cx="180" cy="68" r="40" stroke="#040911" stroke-width="4"/>
+    <use href="#line" x="180" y="68"/>
+  </g>
+  <g id="path3" style="opacity:0"><use href="#light" x="300" y="68"/></g>
+  <use href="#line" x="300" y="68" transform="rotate(90 300 68)"/>
+  <use href="#arrow" x="120" y="68"/><use href="#arrow" x="240" y="68"/>
+</svg>

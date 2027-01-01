@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多挡一片，怎么反而亮了？ · LazyingArt</title>
+  <meta name="description" content="两片偏振片的透光轴相差 90°，眼前一片黑。在中间插入第三片，转转看。">
+  <link rel="canonical" href="https://lazying.art/spin/light-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/spin/light.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/spin/light-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/spin/light-hans.html">
+  <meta property="og:title" content="多挡一片，怎么反而亮了？">
+  <meta property="og:description" content="两片偏振片的透光轴相差 90°，眼前一片黑。在中间插入第三片，转转看。">
+  <meta property="og:url" content="https://lazying.art/spin/light-hans.html">
+  <link rel="stylesheet" href="filters.css">
+  <script type="module" src="polarizers.mjs"></script>
+</head>
+<body>
+<header><a href="/">LazyingArt</a><nav aria-label="语言"><a lang="en" href="light.html">English</a><a lang="zh-Hant" href="light-zh.html">繁體</a></nav></header>
+<main>
+  <h1>多挡一片，怎么反而亮了？</h1>
+  <p>两片偏振片的透光轴相差 90°，眼前一片黑。在中间插入第三片，转转看。</p>
+  <section id="bench" aria-label="光学小实验" data-present="false">
+    <div class="labels"><span>第一片 0°</span><span><span id="gap">空位</span><span id="mid">中间</span></span><span>最后一片 90°</span></div>
+    <svg viewBox="0 0 360 136" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="lamp">
+          <stop stop-color="#fffdec"/>
+          <stop offset=".53" stop-color="#ffdb80"/>
+          <stop offset=".88" stop-color="#fa9044"/>
+          <stop offset="1" stop-color="#e4762b"/>
+        </radialGradient>
+        <radialGradient id="spill">
+          <stop stop-color="#ffb95d" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#ff9d39" stop-opacity="0"/>
+        </radialGradient>
+        <g id="housing">
+          <circle r="51" stroke="#9fb3be" stroke-opacity=".6" stroke-width="4" stroke-dasharray=".8 3.65059"/>
+          <circle r="46" stroke="#6a7c86" stroke-width="1.4" fill="#192630"/>
+          <circle r="40" stroke="#040911" stroke-width="5" fill="#060912"/>
+        </g>
+        <g id="light">
+          <circle r="62" fill="url(#spill)"/>
+          <circle r="38" fill="url(#lamp)"/>
+        </g>
+        <g id="line" stroke-linecap="round">
+          <path d="M0 -43V43" stroke="#080d1a" stroke-width="5"/>
+          <path d="M0 -43V43" stroke="#fff9df" stroke-width="1.8"/>
+          <path d="M0 -57V-48M0 57V48" stroke="#82f2d0" stroke-width="4"/>
+        </g>
+        <g id="arrow" stroke="#d7e0ef" stroke-linecap="round" stroke-width="2"><path d="M-6 0H5M1 -4L5 0L1 4"/></g>
+      </defs>
+      <use href="#housing" x="60" y="68"/><use href="#housing" x="300" y="68"/>
+      <use href="#light" x="60" y="68"/>
+      <use href="#line" x="60" y="68"/>
+      <g id="path2"><use href="#light" x="180" y="68"/></g>
+      <circle id="empty" cx="180" cy="68" r="49" stroke="#acbfcb" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <g id="axis" transform="rotate(45 180 68)">
+        <circle cx="180" cy="68" r="45.5" stroke="#83e3c5" stroke-width="2"/>
+        <circle cx="180" cy="68" r="40" stroke="#040911" stroke-width="4"/>
+        <use href="#line" x="180" y="68"/>
+      </g>
+      <g id="path3" style="opacity:0"><use href="#light" x="300" y="68"/></g>
+      <use href="#line" x="300" y="68" transform="rotate(90 300 68)"/>
+      <use href="#arrow" x="120" y="68"/><use href="#arrow" x="240" y="68"/>
+    </svg>
+    <div class="meters"><span>100%</span><span id="after">100%</span><span id="final">0%</span></div>
+    <p class="sr" role="status" id="out" data-reading="中间转到 {angle}°。通过中间剩 {middle}，通过最后一片剩 {end}。" data-empty="抽掉中间那片，最后就没有光透过。">抽掉中间那片，最后就没有光透过。</p>
+    <div id="panel" hidden>
+      <button type="button" id="insert" data-insert="插入中间那片" data-remove="抽掉中间那片">插入中间那片</button>
+      <label for="angle">中间的角度 <strong id="rotation">45°</strong></label>
+      <input type="range" id="angle" min="0" max="90" step="1" value="45">
+      <div role="group" aria-label="插入或转动中间的偏振片" class="presets">
+        <button type="button" data-deg="0" aria-pressed="false">0°</button>
+        <button type="button" data-deg="30" aria-pressed="false">30°</button>
+        <button type="button" data-deg="45" aria-pressed="false">45°</button>
+        <button type="button" data-deg="60" aria-pressed="false">60°</button>
+        <button type="button" data-deg="90" aria-pressed="false">90°</button>
+      </div>
+    </div>
+    <small>以通过第一片后的光强为 100%。 白线是透光轴。光晕仅作示意，请看数字比较光强。</small>
+  </section>
+  <h2>哪两个角度都能留下 18.75% 的光？</h2>
+  <details>
+    <summary>看角度和算法</summary>
+    <p>试试 30° 和 60°。转到 30°，中间那片让 ¾ 的光通过，最后一片再让其中的 ¼ 通过。转到 60°，两个分数交换位置，两次都剩 3/16。</p><p>通过第一片后，电场沿竖直方向振动。理想偏振片只让电场沿透光轴的分量通过。把相邻两片透光轴夹角的余弦值平方，就得到这一步透过的光强比例。</p>
+    <p class="formula">cos² θ × cos²(90° − θ)<br>= cos² θ × sin² θ<br>= ¼ sin²(2θ)</p>
+    <p>转到 45° 时，每一步都留下一半。最后剩下第一片出光的四分之一。如果从第一片前的非偏振光开始算，第一片也减半，最后就剩原来的八分之一。</p>
+    <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/84.36.html" rel="noreferrer">看加州大学圣巴巴拉分校的实验照片 ↗</a>
+  </details>
+  <aside>
+    <h2>从电磁波读到光子</h2>
+    <a href="https://www.youtube.com/watch?v=LBFBQr_xKEM&amp;t=3861s" rel="noreferrer">从 1:04:21 开始看 Susskind 讲偏振片 ↗</a>
+    <p>在目录点第 5 章，找“From Electromagnetic Waves to a Polarizer”一节。这本笔记是英文版。</p>
+    <a class="open" href="https://lachlan.lazying.art/Bunko/?book=physics-quantum-mechanics-stanford">在 Bunko 免费读 ↗</a>
+    <small>这是我们用 AI 协助整理的独立社区笔记。小实验由我们设计，未获讲者或校方背书。</small>
+    <p>想离线读？可购买我们的 Bunko App，把书存到设备。实际价格以当地商店为准。</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6815137919">App Store ↗ <small>SG · S$0.98</small></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.bunko">Google Play ↗ <small>SG · S$1.48</small></a>
+    </div>
+  </aside>
+</main>
+<footer><a href="zh.html">试试自旋测量</a><a href="/try/hans.html">口袋读书会</a></footer>
+</body>
+</html>
