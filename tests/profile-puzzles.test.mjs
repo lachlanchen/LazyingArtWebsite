@@ -22,10 +22,10 @@ test('the listening trial and cart experiment work before JS, before the app she
 });
 
 
-test('kana and last train are reachable in one tap and track language changes in either direction', () => {
+test('kana, last train and the paper leaf are reachable in one tap and track language changes in either direction', () => {
   const block = home.split('<div class="quick-trials">')[1].split('</div>')[0];
-  for (const key of ['kana','odd']) {
-    assert.ok(block.includes('<a class="' + key + '-shortcut" href="listen/' + key + '.html" target="_blank" rel="noopener noreferrer">'));
+  for (const [key, folder] of [['kana','listen'], ['odd','listen'], ['leaf','try']]) {
+    assert.ok(block.includes('<a class="' + key + '-shortcut" href="' + folder + '/' + key + '.html" target="_blank" rel="noopener noreferrer">'));
     assert.ok(block.includes('data-i18n="' + key + '_shortcut"'));
     assert.equal((home.match(new RegExp(key + "_shortcut: '[^']+',", 'g')) || []).length, 13);
   }
@@ -36,9 +36,9 @@ test('kana and last train are reachable in one tap and track language changes in
     vm.runInNewContext(setLinks, {lang, document:{querySelector(selector) {
       return {setAttribute(key, value) {assert.equal(key, 'href'); links.set(selector, value);}};
     }}});
-    for (const key of ['kana','odd']) {
+    for (const [key, folder] of [['kana','listen'], ['odd','listen'], ['leaf','try']]) {
       const file = links.get('.' + key + '-shortcut');
-      assert.equal(file, 'listen/' + key + suffix + '.html');
+      assert.equal(file, folder + '/' + key + suffix + '.html');
       assert.ok(load(file).includes('lang="' + available + '"'));
     }
   }
