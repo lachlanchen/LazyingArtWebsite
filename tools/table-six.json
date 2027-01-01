@@ -1,0 +1,245 @@
+{
+  "lines": [
+    [
+      "等陣先，茶走都要拎走呀！",
+      "dang2 zan6 sin1, caa4 zau2 dou1 jiu3 ling1 zau2 aa3!",
+      1
+    ],
+    [
+      "凍檸茶留低，我喺度飲。",
+      "dung3 ning2 caa4 lau4 dai1, ngo5 hai2 dou6 jam2.",
+      0
+    ],
+    [
+      "凍檸茶加返少少冰，唔該。",
+      "dung3 ning2 caa4 gaa1 faan1 siu2 siu2 bing1, m4 goi1.",
+      1
+    ]
+  ],
+  "ending": [
+    "師傅：「仲有一個要走。」",
+    "你：「邊個呀？」",
+    "師傅：「你呀，收工喇！留咗個蛋撻畀你。」"
+  ],
+  "editions": {
+    "zh-Hant": {
+      "call": "等等，6 號枱要改單！",
+      "start": "接下這一單",
+      "desc": "你剛把凍檸茶放進袋子，客人又叫住你。三次改單，撐到下班。",
+      "round": "改單",
+      "bag": "外賣袋",
+      "ice": "凍檸茶",
+      "route": [
+        "凍檸茶",
+        "兩杯",
+        "茶走"
+      ],
+      "cubes": [
+        "走冰",
+        "少冰"
+      ],
+      "thanks": "收下蛋撻時，你會怎麼道謝？",
+      "play": "再玩一次改單",
+      "note": "看粵拼和提示",
+      "win": "沒錯！",
+      "fix": "改好單了。",
+      "score": "準確接單 {n} / 3",
+      "title": "最後還有誰要走？",
+      "next": "客人又開口了",
+      "end": "收工？",
+      "out": "試試讀「冬」和「凍」",
+      "result": "接住蛋撻",
+      "captions": [
+        "「走」在這裡是離開。下班啦！"
+      ],
+      "turn": [
+        [
+          "袋子裡現在放什麼？",
+          "只放凍檸茶",
+          "兩杯都放",
+          "留意「都」字。",
+          "凍檸茶已在袋子裡。茶走「也」要帶走，現在兩杯都在袋子裡。"
+        ],
+        [
+          "哪杯留在袋子裡？",
+          "茶走",
+          "凍檸茶",
+          "「喺度」就是在這裡。",
+          "「留低」的是凍檸茶。把它拿出來，袋子裡就只剩茶走。"
+        ],
+        [
+          "凍檸茶要怎麼做？",
+          "繼續走冰",
+          "改成少冰",
+          "「加返」是加回去。",
+          "走冰是一塊冰都不要。客人現在想要一點點冰，這杯改成少冰。"
+        ]
+      ]
+    },
+    "zh-Hans": {
+      "call": "等一下，6 号桌要改单！",
+      "start": "接下这一单",
+      "desc": "你刚把冻柠茶放进袋子，客人又叫住你。三次改单，撑到下班。",
+      "round": "改单",
+      "bag": "打包袋",
+      "ice": "冻柠茶",
+      "route": [
+        "冻柠茶",
+        "两杯",
+        "茶走"
+      ],
+      "cubes": [
+        "不加冰",
+        "少冰"
+      ],
+      "thanks": "收下蛋挞时，你会怎么道谢？",
+      "play": "再玩一次改单",
+      "note": "看粤拼和提示",
+      "win": "没错！",
+      "fix": "改好单了。",
+      "score": "准确接单 {n} / 3",
+      "title": "最后还有谁要走？",
+      "next": "客人又开口了",
+      "end": "下班了？",
+      "out": "试试读「冬」和「凍」",
+      "result": "接过蛋挞",
+      "captions": [
+        "“走”在这里是离开。下班啦！"
+      ],
+      "turn": [
+        [
+          "袋子里现在放什么？",
+          "只放冻柠茶",
+          "两杯都放",
+          "留意“都”字。",
+          "冻柠茶已在袋子里。茶走“也”要带走，现在两杯都在袋子里。"
+        ],
+        [
+          "哪杯留在袋子里？",
+          "茶走",
+          "冻柠茶",
+          "“喺度”就是在这里。",
+          "“留低”的是冻柠茶。把它拿出来，袋子里就只剩茶走。"
+        ],
+        [
+          "冻柠茶要怎么做？",
+          "继续不加冰",
+          "改成少冰",
+          "“加返”是加回去。",
+          "走冰是一块冰都不要。客人现在想要一点点冰，这杯改成少冰。"
+        ]
+      ]
+    },
+    "en": {
+      "call": "Wait! Table six has changed their mind.",
+      "start": "Take the order",
+      "desc": "You’ve just bagged the lemon tea. Catch three changes before your shift ends.",
+      "round": "Change",
+      "bag": "To go",
+      "ice": "Lemon tea",
+      "route": [
+        "Lemon tea",
+        "Both cups",
+        "Milk tea"
+      ],
+      "cubes": [
+        "No ice",
+        "Light ice"
+      ],
+      "thanks": "What would you say as you take it?",
+      "play": "Play the changes again",
+      "note": "See Jyutping and a hint",
+      "win": "Got it!",
+      "fix": "Order corrected.",
+      "score": "You caught {n} of 3 changes",
+      "title": "Who else needs to go?",
+      "next": "One more thing…",
+      "end": "Clock out?",
+      "out": "Hear the pitch difference between 冬 and 凍",
+      "result": "Take the egg tart",
+      "captions": [
+        "“There’s one more to go.”",
+        "“Who?”",
+        "“You! Your shift’s over. I saved you an egg tart.”"
+      ],
+      "turn": [
+        [
+          "What goes in the bag now?",
+          "Just the lemon tea",
+          "Both cups",
+          "都 means “too” here.",
+          "The lemon tea was already in the bag. They want the milk tea to go too. Both go in."
+        ],
+        [
+          "Which cup stays in the bag?",
+          "Milk tea",
+          "Lemon tea",
+          "喺度 means “here”.",
+          "They want to keep the lemon tea here (留低). Take it out of the bag. The milk tea still goes with them."
+        ],
+        [
+          "What about the lemon tea?",
+          "Still no ice",
+          "A little ice",
+          "加返 means “add back”.",
+          "走冰 meant no ice. Now they want just a little (少少), so the new order is 少冰."
+        ]
+      ]
+    },
+    "ja": {
+      "call": "待って！ 6番テーブルから注文の変更です",
+      "start": "変更を聞く",
+      "desc": "レモンティーを袋に入れたところで、また呼ばれました。あと3つの変更に対応すれば、今日の仕事はおしまい。",
+      "round": "変更",
+      "bag": "持ち帰り",
+      "ice": "レモンティー",
+      "route": [
+        "レモンティー",
+        "両方",
+        "ミルクティー"
+      ],
+      "cubes": [
+        "氷なし",
+        "氷少なめ"
+      ],
+      "thanks": "ここで何と言ってお礼をする？",
+      "play": "注文変更をもう一度",
+      "note": "粤拼とヒントを見る",
+      "win": "正解！",
+      "fix": "注文を直しました。",
+      "score": "正解は3問中{n}問",
+      "title": "最後に帰るのは誰？",
+      "next": "「あ、もう一つ…」",
+      "end": "仕事は終わり？",
+      "out": "「冬」と「凍」の音の高さを比べる",
+      "result": "エッグタルトを受け取る",
+      "captions": [
+        "「あと一人、帰らなきゃ」「誰ですか？」",
+        "「君だよ、もう上がっていいよ。エッグタルトを取っておいたよ」"
+      ],
+      "turn": [
+        [
+          "今、袋に入れるのは？",
+          "レモンティーだけ",
+          "両方",
+          "ここでの「都」は「〜も」です。",
+          "レモンティーはすでに袋の中。ミルクティーも持ち帰るので、両方とも袋に入れます。"
+        ],
+        [
+          "袋に残すのは？",
+          "ミルクティー",
+          "レモンティー",
+          "「喺度」は「ここで」です。",
+          "レモンティーは店内で飲むので、袋から出します。持ち帰るのはミルクティーだけです。"
+        ],
+        [
+          "レモンティーの氷は？",
+          "氷なしのまま",
+          "氷少なめに変更",
+          "「加返」は「もう一度入れる」です。",
+          "「走冰」は氷なし。今度は少しだけ（少少）入れてほしいので、氷少なめ（少冰）に変更します。"
+        ]
+      ]
+    }
+  }
+}

@@ -1,6 +1,7 @@
 // node tools/build-order.mjs [--check]
 import {readFileSync as read,writeFileSync as write} from 'node:fs';
 import assert from 'node:assert/strict';
+import {tableSix} from './table-six.mjs';
 const pages = JSON.parse(read(new URL('./order-data.json',import.meta.url)));
 const replies = JSON.parse(read(new URL('./thanks-data.json', import.meta.url)));
 const base = 'https://lazying.art/yum-cha/';
@@ -8,7 +9,7 @@ const path = d => base + d.file;
 const h = x => x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const line = '茶走唔走，走冰嗰杯拎走。';
 const key = [1,0,1];
-const terms = ['茶走','走冰','拎走','檸茶','冬天','凍'];
+const terms = ['茶走','走冰','拎走','檸茶','冬天','凍','都','留低','喺度','返','少少','收工'];
 
 function pair(d,[q,a,b],i) {
   return `    <fieldset data-correct="${key[i]}">
@@ -48,6 +49,8 @@ function output(d) {
   <link rel="icon" href="counter.svg" type="image/svg+xml">
   <link rel="stylesheet" href="order.css">
   <script defer src="order.js"></script>
+  <link rel="stylesheet" href="last-call.css">
+  <script defer src="last-call.js"></script>
 </head>
 <body>
   <header>
@@ -82,6 +85,7 @@ ${d.q.map((q,i)=>pair(d,q,i)).join('\n')}
         <ol>
         ${list}
         </ol>
+${tableSix(d.lang,reply.slug)}
         <button class="again" hidden>↺ ${h(d.reset)}</button>
       </details>
     </section>

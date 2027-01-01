@@ -22,6 +22,8 @@
   <link rel="icon" href="counter.svg" type="image/svg+xml">
   <link rel="stylesheet" href="order.css">
   <script defer src="order.js"></script>
+  <link rel="stylesheet" href="last-call.css">
+  <script defer src="last-call.js"></script>
 </head>
 <body>
   <header>
@@ -78,7 +80,121 @@
         <li><b>不加冰</b><span></span><p>「走冰」就是不要冰塊。飲品仍然是凍的。</p></li>
         <li><b>煉奶</b><span></span><p>茶餐廳的「茶走」通常用甜煉奶代替淡奶和砂糖。這杯留在店裡喝，還是甜的。</p></li>
         </ol>
-        <button class="again" hidden>↺ 再試一次</button>
+    <div class="late" hidden data-win="沒錯！" data-fix="改好單了。">
+    <div class="invitation">
+      <h3>等等，6 號枱要改單！</h3>
+      <p>你剛把凍檸茶放進袋子，客人又叫住你。三次改單，撐到下班。</p>
+      <button type="button" class="accept">接下這一單 →</button>
+    </div>
+    <div class="ticket-contents" data-slip="0" hidden>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 17V9a8 8 0 1 1 16 0v8" transform="translate(0 2)"/>
+  <path d="M7 15h34l3 31H4Z" fill="#fbce96"/><path d="M16 15v3m16-3v3"/>
+  <g class="lemon"><circle cx="30" cy="31" r="8" fill="#fff6a2"/><path d="M22 31h16m-8-8v16m-6-14 12 12m-12 0 12-12" stroke-width="1.1"/></g>
+  <g class="milk"><path d="M12 26h14v6a7 7 0 1 1-14 0Z" fill="#fffdf5"/><path d="M26 28h2a3.5 3.5 0 0 1 0 7h-2M11 39h17"/></g>
+</svg><span>外賣袋<b>凍檸茶</b></span></div>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="m30 27 3-20 11-4"/><path d="M10 13h28l-4 33H14Z" fill="#fff9df"/><path fill="#f8ba52" stroke="none" d="M13.5 23H35l-2.4 21H16Z"/>
+  <path d="m29 32 4-21M10 18h27"/><path d="M15 24a10 10 0 0 0 20 0Z" fill="#f7ee9d"/><path d="M25 24v10m0-10-7 7m7-7 7 7"/>
+  <path class="ice" d="m15 19 6-2 3 6-6 2zm9 0h6v6h-6z" fill="#c7f6fb" stroke-width="1.6"/>
+</svg><span>凍檸茶<b>走冰</b></span></div>
+    </div>
+    <div class="ticket-contents" data-slip="1" hidden>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 17V9a8 8 0 1 1 16 0v8" transform="translate(0 2)"/>
+  <path d="M7 15h34l3 31H4Z" fill="#fbce96"/><path d="M16 15v3m16-3v3"/>
+  <g class="lemon"><circle cx="30" cy="31" r="8" fill="#fff6a2"/><path d="M22 31h16m-8-8v16m-6-14 12 12m-12 0 12-12" stroke-width="1.1"/></g>
+  <g class="milk"><path d="M12 26h14v6a7 7 0 1 1-14 0Z" fill="#fffdf5"/><path d="M26 28h2a3.5 3.5 0 0 1 0 7h-2M11 39h17"/></g>
+</svg><span>外賣袋<b>兩杯</b></span></div>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="m30 27 3-20 11-4"/><path d="M10 13h28l-4 33H14Z" fill="#fff9df"/><path fill="#f8ba52" stroke="none" d="M13.5 23H35l-2.4 21H16Z"/>
+  <path d="m29 32 4-21M10 18h27"/><path d="M15 24a10 10 0 0 0 20 0Z" fill="#f7ee9d"/><path d="M25 24v10m0-10-7 7m7-7 7 7"/>
+  <path class="ice" d="m15 19 6-2 3 6-6 2zm9 0h6v6h-6z" fill="#c7f6fb" stroke-width="1.6"/>
+</svg><span>凍檸茶<b>走冰</b></span></div>
+    </div>
+    <div class="ticket-contents" data-slip="2" hidden>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 17V9a8 8 0 1 1 16 0v8" transform="translate(0 2)"/>
+  <path d="M7 15h34l3 31H4Z" fill="#fbce96"/><path d="M16 15v3m16-3v3"/>
+  <g class="lemon"><circle cx="30" cy="31" r="8" fill="#fff6a2"/><path d="M22 31h16m-8-8v16m-6-14 12 12m-12 0 12-12" stroke-width="1.1"/></g>
+  <g class="milk"><path d="M12 26h14v6a7 7 0 1 1-14 0Z" fill="#fffdf5"/><path d="M26 28h2a3.5 3.5 0 0 1 0 7h-2M11 39h17"/></g>
+</svg><span>外賣袋<b>茶走</b></span></div>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="m30 27 3-20 11-4"/><path d="M10 13h28l-4 33H14Z" fill="#fff9df"/><path fill="#f8ba52" stroke="none" d="M13.5 23H35l-2.4 21H16Z"/>
+  <path d="m29 32 4-21M10 18h27"/><path d="M15 24a10 10 0 0 0 20 0Z" fill="#f7ee9d"/><path d="M25 24v10m0-10-7 7m7-7 7 7"/>
+  <path class="ice" d="m15 19 6-2 3 6-6 2zm9 0h6v6h-6z" fill="#c7f6fb" stroke-width="1.6"/>
+</svg><span>凍檸茶<b>走冰</b></span></div>
+    </div>
+    <div class="ticket-contents" data-slip="3" hidden>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="M16 17V9a8 8 0 1 1 16 0v8" transform="translate(0 2)"/>
+  <path d="M7 15h34l3 31H4Z" fill="#fbce96"/><path d="M16 15v3m16-3v3"/>
+  <g class="lemon"><circle cx="30" cy="31" r="8" fill="#fff6a2"/><path d="M22 31h16m-8-8v16m-6-14 12 12m-12 0 12-12" stroke-width="1.1"/></g>
+  <g class="milk"><path d="M12 26h14v6a7 7 0 1 1-14 0Z" fill="#fffdf5"/><path d="M26 28h2a3.5 3.5 0 0 1 0 7h-2M11 39h17"/></g>
+</svg><span>外賣袋<b>茶走</b></span></div>
+      <div><svg viewBox="0 0 48 50" width="48" height="50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+  <path d="m30 27 3-20 11-4"/><path d="M10 13h28l-4 33H14Z" fill="#fff9df"/><path fill="#f8ba52" stroke="none" d="M13.5 23H35l-2.4 21H16Z"/>
+  <path d="m29 32 4-21M10 18h27"/><path d="M15 24a10 10 0 0 0 20 0Z" fill="#f7ee9d"/><path d="M25 24v10m0-10-7 7m7-7 7 7"/>
+  <path class="ice" d="m15 19 6-2 3 6-6 2zm9 0h6v6h-6z" fill="#c7f6fb" stroke-width="1.6"/>
+</svg><span>凍檸茶<b>少冰</b></span></div>
+    </div>
+    <div class="amendment" hidden data-solution="1">
+      <div class="change-number">改單 · 1 / 3</div>
+      <h3 tabindex="-1" lang="yue-Hant">等陣先，茶走都要拎走呀！</h3>
+      <details class="translation"><summary>看粵拼和提示</summary>
+        <span lang="yue-Latn">dang2 zan6 sin1, caa4 zau2 dou1 jiu3 ling1 zau2 aa3!</span><p>留意「都」字。</p>
+      </details>
+      <p id="ask-0">袋子裡現在放什麼？</p>
+      <div class="changes" role="group" aria-labelledby="ask-0">
+        <button type="button" class="choice">只放凍檸茶</button><button type="button" class="choice">兩杯都放</button>
+      </div>
+      <div class="outcome" hidden>
+        <p tabindex="-1"><strong></strong> 凍檸茶已在袋子裡。茶走「也」要帶走，現在兩杯都在袋子裡。</p>
+        <button type="button" class="continue">客人又開口了 →</button>
+      </div>
+    </div>
+    <div class="amendment" hidden data-solution="0">
+      <div class="change-number">改單 · 2 / 3</div>
+      <h3 tabindex="-1" lang="yue-Hant">凍檸茶留低，我喺度飲。</h3>
+      <details class="translation"><summary>看粵拼和提示</summary>
+        <span lang="yue-Latn">dung3 ning2 caa4 lau4 dai1, ngo5 hai2 dou6 jam2.</span><p>「喺度」就是在這裡。</p>
+      </details>
+      <p id="ask-1">哪杯留在袋子裡？</p>
+      <div class="changes" role="group" aria-labelledby="ask-1">
+        <button type="button" class="choice">茶走</button><button type="button" class="choice">凍檸茶</button>
+      </div>
+      <div class="outcome" hidden>
+        <p tabindex="-1"><strong></strong> 「留低」的是凍檸茶。把它拿出來，袋子裡就只剩茶走。</p>
+        <button type="button" class="continue">客人又開口了 →</button>
+      </div>
+    </div>
+    <div class="amendment" hidden data-solution="1">
+      <div class="change-number">改單 · 3 / 3</div>
+      <h3 tabindex="-1" lang="yue-Hant">凍檸茶加返少少冰，唔該。</h3>
+      <details class="translation"><summary>看粵拼和提示</summary>
+        <span lang="yue-Latn">dung3 ning2 caa4 gaa1 faan1 siu2 siu2 bing1, m4 goi1.</span><p>「加返」是加回去。</p>
+      </details>
+      <p id="ask-2">凍檸茶要怎麼做？</p>
+      <div class="changes" role="group" aria-labelledby="ask-2">
+        <button type="button" class="choice">繼續走冰</button><button type="button" class="choice">改成少冰</button>
+      </div>
+      <div class="outcome" hidden>
+        <p tabindex="-1"><strong></strong> 走冰是一塊冰都不要。客人現在想要一點點冰，這杯改成少冰。</p>
+        <button type="button" class="continue">收工？ →</button>
+      </div>
+    </div>
+    <div class="clock-out" hidden>
+      <div class="tally" data-score="準確接單 {n} / 3"></div>
+      <h3 tabindex="-1">最後還有誰要走？</h3>
+      <div class="scene" lang="yue-Hant"><p>師傅：「仲有一個要走。」</p><p>你：「邊個呀？」</p><p>師傅：「你呀，收工喇！留咗個蛋撻畀你。」</p></div>
+      <p>「走」在這裡是離開。下班啦！</p>
+      <p>收下蛋撻時，你會怎麼道謝？</p>
+      <a href="thanks.html">接住蛋撻 →</a>
+      <a href="#contrast">試試讀「冬」和「凍」 ↓</a>
+      <button type="button" class="reset-changes">↺ 再玩一次改單</button>
+    </div>
+  </div>
+        <button class="again" hidden>↺ 從第一張單重玩</button>
       </details>
     </section>
     <section class="tone" aria-labelledby="contrast">
@@ -116,7 +232,7 @@
     <a href="./">← 「九點四」幾點飲茶？</a>
     <a href="thanks.html">收了蛋撻，講「唔該」定「多謝」？ →</a>
     <p>查詞 · 粵典</p>
-    <a lang="yue-Hant" href="https://words.hk/zidin/%E8%8C%B6%E8%B5%B0">茶走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E8%B5%B0%E5%86%B0">走冰 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%8B%8E%E8%B5%B0">拎走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%AA%B8%E8%8C%B6">檸茶 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%86%AC%E5%A4%A9">冬天 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%87%8D">凍 ↗</a>
+    <a lang="yue-Hant" href="https://words.hk/zidin/%E8%8C%B6%E8%B5%B0">茶走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E8%B5%B0%E5%86%B0">走冰 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%8B%8E%E8%B5%B0">拎走 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%AA%B8%E8%8C%B6">檸茶 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%86%AC%E5%A4%A9">冬天 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%87%8D">凍 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E9%83%BD">都 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E7%95%99%E4%BD%8E">留低 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%96%BA%E5%BA%A6">喺度 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E8%BF%94">返 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E5%B0%91%E5%B0%91">少少 ↗</a> <a lang="yue-Hant" href="https://words.hk/zidin/%E6%94%B6%E5%B7%A5">收工 ↗</a>
   </footer>
 </body>
 </html>
