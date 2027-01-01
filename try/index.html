@@ -12,17 +12,25 @@
   <link rel="canonical" href="https://lazying.art/try/">
   <link rel="alternate" hreflang="en" href="https://lazying.art/try/">
   <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/try/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/try/hans.html">
   <link rel="icon" href="/logos/apps/bunko.png">
   <link rel="stylesheet" href="club.css">
 </head>
 <body>
   <header><a class="brand" href="/">LazyingArt</a>
-    <a class="switch" href="zh.html" lang="zh-Hant">繁體中文</a>
+    <div class="editions"><a class="switch" href="zh.html" lang="zh-Hant">繁體</a><a class="switch" href="hans.html" lang="zh-Hans">简体</a></div>
   </header>
   <main>
     <h1>Pocket book club</h1>
     <p class="lead">Three free games. Guess a novel, try two Cantonese tones and catch a tiny lie.</p>
     <nav aria-label="Games"><a href="#book">01　Guess</a><a href="#tones">02　Speak</a><a href="#memory">03　Recall</a></nav>
+    <div class="quick"><div class="shelf-label" id="shelf-label">Apps & prices</div>
+      <div class="shelf" role="navigation" aria-labelledby="shelf-label">
+        <a href="#bunko-download"><img src="/logos/apps/bunko.png" width="36" height="36" alt=""><strong>Bunko</strong><span>Read offline</span></a>
+        <a href="#clearpair"><img src="/logos/apps/clearpair-cantonese.webp" width="36" height="36" alt=""><strong>ClearPair</strong><span>Try tones</span></a>
+        <a href="#aimemo"><img src="/logos/apps/aimemo.jpg" width="36" height="36" alt=""><strong>AiMemo</strong><span>Voice notes</span></a>
+      </div>
+    </div>
     <div class="paper">
       <a href="pairs.html"><span aria-hidden="true">📚</span> 12 books · Let the characters choose six</a>
       <a href="/night-market/"><span aria-hidden="true">🧄</span> Night market sketchpad (Chinese)</a>
@@ -71,7 +79,7 @@
       <a class="primary" href="https://language-agent.lazying.art/cantonese/">Practise 詩 and 試 for free ↗</a>
       <small>In “High or middle?” tap “Try the contrast”. If you see 夫 and 副, tap the arrow to the right of “1 / 2” for pair 2, then “Hear the pair”. Audio needs Cantonese voice support.</small>
       <a class="puzzle" href="/yum-cha/en.html">Dim sum at 九點四. Try three Cantonese clock puzzles →</a>
-      <div class="app">
+      <div class="app" id="clearpair">
         <h3><img src="/logos/apps/clearpair-cantonese.webp" width="37" height="37" loading="lazy" alt="">ClearPair</h3>
         <p>One paid download on Apple includes all eight courses. The Android price covers Cantonese alone.</p>
         <div class="stores" role="group" aria-label="ClearPair">
@@ -93,7 +101,7 @@
       <a class="primary" href="https://aimemo.lazying.art/">Write your clue in AiMemo ↗</a>
       <div class="app" id="aimemo">
         <h3><img src="/logos/apps/aimemo.jpg" width="37" height="37" loading="lazy" alt="">AiMemo</h3>
-        <p>Sign in to write text notes free on the web. The Apple download is paid. Android is free to download. AI plans are optional. <a href="/aimemo-plans/">Compare web plans</a></p>
+        <p>Sign in to save a voice note or write for free on the web. Speech processing needs internet access. The Apple download is paid. Android is free to download. AI plans are optional. <a href="/aimemo-plans/">Compare web plans</a></p>
         <div class="stores" role="group" aria-label="AiMemo">
           <a href="https://apps.apple.com/app/id6757573920"><span>App Store <span aria-hidden="true">↗</span></span><small>US$0.99</small></a>
           <a href="https://play.google.com/store/apps/details?id=art.lazying.aimemo"><span>Google Play <span aria-hidden="true">↗</span></span><small>Free download</small></a>

@@ -73,3 +73,54 @@ for (const [lang,file] of [['en',''],['zh-Hant','zh.html']]) {
     assert.match(sections[2],/訂閱可自行選擇|AI plans are optional/);
   });
 }
+
+const languages = [['en',''],['zh-Hant','zh.html'],['zh-Hans','hans.html']];
+for (const [lang,file] of languages) {
+  test(lang+' app shortcuts lead directly to complete local prices with no tracking or script', () => {
+    const html=read('try/'+(file||'index.html'));
+    const base='https://lazying.art/try/';
+    assert.ok(html.includes('<html lang="'+lang+'">'));
+    assert.ok(html.includes('rel="canonical" href="'+base+file+'"'));
+    assert.ok(read('discovery-sitemap.xml').includes('<loc>'+base+file+'</loc>'));
+    assert.doesNotMatch(html,/<(script|iframe|input|form|object)\b|on(click|load|submit)=/i);
+    assert.equal((html.match(/<details\b/g)||[]).length,4);
+    for (const [code,rel] of languages) {
+      assert.ok(html.includes('hreflang="'+code+'" href="'+base+rel+'"'));
+      if (lang!==code) assert.ok(html.includes('class="switch" href="'+(rel||'./')+'" lang="'+code+'"'));
+    }
+    const front=html.split('<div class="shelf" role="navigation" aria-labelledby="shelf-label">')[1].split('</div>')[0];
+    const items=Array.from(front.matchAll(/<a href="#([^"]+)"><img src="\/([^"]+)"[^>]*><strong>([^<]+)<\/strong>/g));
+    assert.equal(items.length,3);
+    for (const [i,[,id,image,name]] of items.entries()) {
+      const [expected,apple,play]=storePairs[i];
+      assert.ok(read(image).length>0);
+      assert.equal(name,expected);
+      const parts=html.split('<div class="app" id="'+id+'">');
+      assert.equal(parts.length,2);
+      const block=parts[1].split('</section>')[0];
+      assert.ok(block.includes('aria-label="'+name+'"'));
+      assert.ok(block.includes('https://apps.apple.com/app/id'+apple+'"'));
+      assert.ok(block.includes('https://play.google.com/store/apps/details?id=art.lazying.'+play+'"'));
+      assert.ok(block.includes('<time datetime='));
+      assert.match(block,/paid|付费|付費/i);
+    }
+    assert.match(html,/Speech processing needs internet|語音處理需要網路|语音处理需要联网/);
+  });
+}
+test('Simplified Chinese distinguishes the Singapore downloads, mainland lookup, invitations and translations',()=>{
+  const html=read('try/hans.html');
+  const sections=html.split('<section ').slice(1);
+  assert.equal(sections.length,3);
+  sections.forEach((block,i)=>{
+    const buttons=[...block.matchAll(/<a href="https:\/\/(?:apps\.apple|play\.google)\.com\/[^"]+">.*?<small>([^<]+)<\/small><\/a>/g)];
+    assert.deepEqual(buttons.map(m=>m[1]),['S$0.98',i===2?'免费下载':'S$1.48']);
+    assert.match(block,/新加坡商店下载价，<time datetime="2027-01-01">/);
+    if (i===1) assert.match(block,/中国大陆 App Store 当天的下载价为 ¥8/);
+    else assert.match(block,/当天在中国大陆 App Store 未查到这款应用/);
+  });
+  assert.match(html,/注册需要邀请码/);
+  assert.match(html,/AI 生成的/);
+  assert.match(html,/未经讲者或校方认可/);
+  assert.match(html,/AI 订阅可自行选择/);
+  assert.doesNotMatch(html,/NT\$|HK\$/);
+});

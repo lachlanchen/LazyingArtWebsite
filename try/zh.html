@@ -12,17 +12,25 @@
   <link rel="canonical" href="https://lazying.art/try/zh.html">
   <link rel="alternate" hreflang="en" href="https://lazying.art/try/">
   <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/try/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/try/hans.html">
   <link rel="icon" href="/logos/apps/bunko.png">
   <link rel="stylesheet" href="club.css">
 </head>
 <body>
   <header><a class="brand" href="/">LazyingArt</a>
-    <a class="switch" href="./" lang="en">English</a>
+    <div class="editions"><a class="switch" href="./" lang="en">English</a><a class="switch" href="hans.html" lang="zh-Hans">简体</a></div>
   </header>
   <main>
     <h1>口袋讀書會</h1>
     <p class="lead">猜一本書，練兩個粵語聲調，再給朋友出一道找碴題。三題都能免費玩。</p>
     <nav aria-label="選一題"><a href="#book">01　猜書</a><a href="#tones">02　讀音</a><a href="#memory">03　記憶</a></nav>
+    <div class="quick"><div class="shelf-label" id="shelf-label">下載與售價</div>
+      <div class="shelf" role="navigation" aria-labelledby="shelf-label">
+        <a href="#bunko-download"><img src="/logos/apps/bunko.png" width="36" height="36" alt=""><strong>Bunko</strong><span>離線讀書</span></a>
+        <a href="#clearpair"><img src="/logos/apps/clearpair-cantonese.webp" width="36" height="36" alt=""><strong>ClearPair</strong><span>練聲調</span></a>
+        <a href="#aimemo"><img src="/logos/apps/aimemo.jpg" width="36" height="36" alt=""><strong>AiMemo</strong><span>語音筆記</span></a>
+      </div>
+    </div>
     <div class="paper">
       <a href="pairs-zh.html"><span aria-hidden="true">📚</span> 十二本書，六本讓書裡的人挑</a>
       <a href="/night-market/"><span aria-hidden="true">🧄</span> 夜市速記 · 竹籤寫，大蒜擦</a>
@@ -71,7 +79,7 @@
       <a class="primary" href="https://language-agent.lazying.art/cantonese/">免費練習「詩」和「試」 ↗</a>
       <small>在「高平還是中平？」點「試著分辨」。如果看到「夫、副」，按「1 / 2」旁的右箭頭切到第 2 組，再點「連讀詞對」。示範發音需有粵語語音支援。</small>
       <a class="puzzle" href="/yum-cha/">朋友約「九點四」飲茶。你幾點到？玩三題 →</a>
-      <div class="app">
+      <div class="app" id="clearpair">
         <h3><img src="/logos/apps/clearpair-cantonese.webp" width="37" height="37" loading="lazy" alt="">ClearPair</h3>
         <p>Apple 版付費下載一次，包含八門課程。Android 版按課程購買，這裡連到粵語單科。</p>
         <div class="stores" role="group" aria-label="ClearPair">
@@ -93,7 +101,7 @@
       <a class="primary" href="https://aimemo.lazying.art/">用 AiMemo 寫下你的題目 ↗</a>
       <div class="app" id="aimemo">
         <h3><img src="/logos/apps/aimemo.jpg" width="37" height="37" loading="lazy" alt="">AiMemo</h3>
-        <p>登入後可在網頁版免費打字記筆記。Apple 版付費下載，Android 版免費下載。AI 訂閱可自行選擇。<a href="/aimemo-plans/zh.html">試算網頁版費用</a></p>
+        <p>登入後可用語音記下想法，也可以在網頁版免費打字記筆記。語音處理需要網路。Apple 版付費下載，Android 版免費下載。AI 訂閱可自行選擇。<a href="/aimemo-plans/zh.html">試算網頁版費用</a></p>
         <div class="stores" role="group" aria-label="AiMemo">
           <a href="https://apps.apple.com/app/id6757573920"><span>App Store <span aria-hidden="true">↗</span></span><small>NT$30 · HK$8</small></a>
           <a href="https://play.google.com/store/apps/details?id=art.lazying.aimemo"><span>Google Play <span aria-hidden="true">↗</span></span><small>免費下載</small></a>
