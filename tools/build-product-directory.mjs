@@ -268,6 +268,7 @@ const exercises = [
   'listen/sky.html', 'listen/sky-hans.html',
   'listen/odd.html', 'listen/odd-zh.html', 'listen/odd-hans.html',
   'listen/swap.html', 'listen/swap-zh.html', 'listen/swap-hans.html',
+  'listen/door.html', 'listen/door-zh.html', 'listen/door-hans.html',
   'listen/kana.html', 'listen/kana-zh.html', 'listen/kana-hans.html',
   'listen/postcard.html', 'listen/postcard-zh.html', 'listen/postcard-hans.html',
   'aimemo-export/', 'aimemo-export/hans.html', 'aimemo-export/zh.html',

@@ -1,0 +1,227 @@
+[
+  {
+    "lang": "en",
+    "name": "English",
+    "suffix": "",
+    "title": "Who's downstairs? 係 or 喺 in a Cantonese text",
+    "headline": "One tiny square. Two different texts.",
+    "intro": "You’re meeting Ching for dim sum. Fill both gaps to ask if she’s still at home.",
+    "description": "Spot the difference between 係 and 喺 in three Cantonese messages. Read the ending, then try the same two tones in other words.",
+    "preview": "Are you still at home?",
+    "alt": "Choose which character to put first in 你＿咪仲＿屋企？ The two choices are 係 and 喺.",
+    "by": "Cantonese · 3 texts",
+    "you": "You",
+    "other": "Ching",
+    "pick": "Pick the order",
+    "progress": "Text",
+    "try": "Take another look",
+    "hit": "That fits.",
+    "next": "Next text",
+    "last": "Read your reply",
+    "restart": "Play again",
+    "reveal": "Read the full exchange",
+    "lead": "You’re both downstairs.",
+    "end1": "Downstairs? Me too.",
+    "end2": "At your place.",
+    "see": "You each went to the other person’s door.",
+    "questions": [
+      [
+        "Are you still at home?",
+        "Here 係咪 asks a yes or no question. 喺 tells you where someone is. Look for the small 口 on the left.",
+        "Try keeping 係咪 together. That leaves 喺 in front of the place.",
+        "are you",
+        "still",
+        "at",
+        "home"
+      ],
+      [
+        "“No, I’m downstairs.” Ask her where she is.",
+        "喺邊度 asks where. 係邊個 asks who. One tiny square, one slightly awkward question.",
+        "That asks “Who are you?” You already know it’s Ching."
+      ],
+      [
+        "“Outside your building.” Which character completes “The one in red is me”?",
+        "係 connects the person in the red top with 我, “me”.",
+        "喺 usually goes before a place. Here the person in red is saying who she is."
+      ]
+    ],
+    "hint": "In this chat, 係 tells you who. 喺 tells you where.",
+    "sketch": "Pitch sketches for two Cantonese tones",
+    "six": "low, fairly level",
+    "two": "rises high",
+    "tonedetail": "The numbers in Jyutping mark tones. Follow the lines with a finger. They’re sketches for single syllables. Real voices vary.",
+    "links": "Look up the words in 粵典",
+    "practice": "Which tone goes up?",
+    "product": "In ClearPair’s Cantonese course, pick “Tone 2 or 6?” Listen to 史 (si2, history) and 事 (si6, matter). Then try the same contrast with 虎 (fu2, tiger) and 父 (fu6, father).",
+    "details": "This chat is free. ClearPair is our paid pronunciation app and needs a Cantonese voice on your device. Check the price in your local store.",
+    "apple": "All 8 courses · US$0.99",
+    "android": "Cantonese only · US$0.99",
+    "back": "Try another pair by ear · 理 or 你?",
+    "invite": "Which message would you send? Try 係 and 喺 →",
+    "share": "Copy the puzzle link",
+    "copied": "Link copied",
+    "failed": "Copy this link",
+    "reply": "Choose a reply",
+    "choose": "Pick a character",
+    "pos": [
+      "is",
+      "at"
+    ],
+    "convo": [
+      "Are you still at home?",
+      "No, I’m downstairs.",
+      "Where are you?",
+      "Outside your building. The one in red is me."
+    ]
+  },
+  {
+    "lang": "zh-Hant",
+    "name": "繁體",
+    "suffix": "-zh",
+    "title": "你係咪仲喺屋企？三句廣東話，分清係同喺",
+    "headline": "差一個「口」，你會點打？",
+    "intro": "你同阿晴約咗飲茶。想問佢出咗門未，兩個空格點填？",
+    "description": "一句「你係咪仲喺屋企？」入面，係同喺各用一次。試覆三句短訊，睇吓兩個人最後去咗邊。",
+    "preview": "「係」同「喺」邊個行先？",
+    "alt": "你＿咪仲＿屋企？短訊入面兩個空格，揀係同喺嘅次序。",
+    "by": "廣東話 · 三句短訊",
+    "you": "你",
+    "other": "阿晴",
+    "pick": "揀次序",
+    "progress": "短訊",
+    "try": "睇多眼",
+    "hit": "啱喇！",
+    "next": "下一句",
+    "last": "睇你點覆",
+    "restart": "再玩一次",
+    "reveal": "睇完整對話",
+    "lead": "邊個屋企樓下？",
+    "end1": "我也在樓下。",
+    "end2": "在你家樓下。",
+    "see": "原來兩個人都去咗對方屋企。",
+    "questions": [
+      [
+        "你是不是還在家？",
+        "「係咪」兩個字一齊睇，等於「是不是」。「喺」左邊多個口，呢度解「在」。",
+        "試吓先搵出「係咪」，再將「喺」放喺地點前面。",
+        "是不是",
+        "還",
+        "在",
+        "家"
+      ],
+      [
+        "阿晴話佢喺樓下。你想問佢喺邊，揀邊句？",
+        "「喺邊度」問地方。「係邊個」問身份。好彩未撳傳送。",
+        "呢句係問「你是誰？」小心阿晴以為你刪咗佢個電話。"
+      ],
+      [
+        "阿晴話佢到咗你屋企樓下。佢想講「穿紅衣服的那個人是我」，會打邊個字？",
+        "「着紅衫嗰個」同「我」講緊同一個人，中間就用「係」。",
+        "「喺」後面通常係地點，今次係講緊邊個人着紅衫。"
+      ]
+    ],
+    "hint": "講緊邊個人，用「係」。講緊喺邊度，用「喺」。",
+    "sketch": "粵語第六聲同第二聲嘅單音示意",
+    "six": "低低哋，平住讀",
+    "two": "由中間升上去",
+    "tonedetail": "粵拼後面個數字係聲調。試吓用手指跟住條線讀。條線只係單字示意，每個人嘅聲線都有分別。",
+    "links": "去粵典查字",
+    "practice": "換兩對字，仲聽唔聽得出？",
+    "product": "喺 ClearPair 粵語課程揀「分清第 2 和第 6 聲」。聽完「史」si2 同「事」si6，再換「虎」fu2 同「父」fu6。邊個音升上去？",
+    "details": "短訊遊戲免費。想跟住練發音，可以用我哋另外收費嘅 ClearPair。裝置需要支援粵語語音。實際收費以當地商店為準。",
+    "apple": "八個課程 · HK$8 ／ NT$30",
+    "android": "淨粵語 · HK$8 ／ NT$34",
+    "back": "再試一對，用耳仔分「理」同「你」",
+    "invite": "差一個「口」，你會點覆？試分「係」同「喺」→",
+    "share": "複製題目連結",
+    "copied": "已複製連結",
+    "failed": "複製呢條連結",
+    "reply": "揀一句",
+    "choose": "揀一個字",
+    "pos": [
+      "是",
+      "在"
+    ],
+    "convo": [
+      "你是不是還在家？",
+      "不在，我在樓下。",
+      "你在哪兒？",
+      "你家樓下。穿紅衣服的那個是我。"
+    ]
+  },
+  {
+    "lang": "zh-Hans",
+    "name": "简体",
+    "suffix": "-hans",
+    "title": "你係咪仲喺屋企？三条消息分清粤语的係和喺",
+    "headline": "两个字只差一张嘴。",
+    "intro": "你约了阿晴去喝早茶。想问她是不是还在家，两个空格怎么填？",
+    "description": "试着回复三条粤语消息，认出「係咪」和「喺屋企」。最后猜猜两个人各自站在谁家楼下。",
+    "preview": "「係」和「喺」，哪个在前？",
+    "alt": "你＿咪仲＿屋企？选一选消息里係和喺的顺序。",
+    "by": "粤语 · 三条消息",
+    "you": "你",
+    "other": "阿晴",
+    "pick": "选顺序",
+    "progress": "消息",
+    "try": "再想想",
+    "hit": "选对了！",
+    "next": "下一句",
+    "last": "看你怎么回",
+    "restart": "再玩一次",
+    "reveal": "展开完整对话",
+    "lead": "谁家楼下？",
+    "end1": "我也在楼下。",
+    "end2": "在你家楼下。",
+    "see": "原来两个人都去了对方家楼下。",
+    "questions": [
+      [
+        "你是不是还在家？",
+        "把「係咪」连起来看，就是“是不是”。「喺」多了个口字旁，这里是“在”。",
+        "先找“是不是”，对应「係咪」。表示地点的「喺」放在「屋企」前。",
+        "是不是",
+        "还",
+        "在",
+        "家"
+      ],
+      [
+        "阿晴说她在楼下。你想问她在哪儿，回哪句？",
+        "「喺邊度」问地点，「係邊個」问身份。幸好还没点发送。",
+        "这句问的是“你是谁？”阿晴可能以为你把她的号码删了。"
+      ],
+      [
+        "阿晴说她到了你家楼下。她想说“穿红衣服的那个是我”，会打哪个字？",
+        "「着紅衫嗰個」和「我」指同一个人。中间用「係」。",
+        "「喺」后面常跟地点。这句说的是谁穿着红衣服。"
+      ]
+    ],
+    "hint": "这段话里，认人用「係」，说在哪儿用「喺」。",
+    "sketch": "粤语第六声和第二声的单字示意图",
+    "six": "较低，比较平",
+    "two": "向高处升",
+    "tonedetail": "粤拼末尾的数字表示声调。跟着线的走向读一遍。图里画的是单字的大致音高变化，每个人的声音会有差别。",
+    "links": "在粤典里查字",
+    "practice": "换一对字，还听得出来吗？",
+    "product": "在 ClearPair 粤语课里选“分清第 2 和第 6 声”。先听「史」si2 和「事」si6，再换「虎」fu2 和「父」fu6。哪个音往上升？",
+    "details": "消息练习免费。想跟着练发音，可以用我们另售的 ClearPair。设备需要支持粤语语音。实际价格以当地商店为准。",
+    "apple": "八门课 · 中国大陆 ¥8 ／ US$0.99",
+    "android": "单门粤语 · US$0.99",
+    "back": "再用耳朵试试「理」和「你」",
+    "invite": "两个字差一张嘴。试着用「係」和「喺」回消息 →",
+    "share": "复制题目链接",
+    "copied": "已复制链接",
+    "failed": "复制这个链接",
+    "reply": "选一句",
+    "choose": "选一个字",
+    "pos": [
+      "是",
+      "在"
+    ],
+    "convo": [
+      "你是不是还在家？",
+      "不在，我在楼下。",
+      "你在哪儿？",
+      "你家楼下。穿红衣服的那个是我。"
+    ]
+  }
+]
