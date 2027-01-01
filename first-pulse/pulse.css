@@ -89,7 +89,14 @@ summary { padding:.63rem 0; font-size:.88rem; color:var(--green); font-weight:70
 .demo { padding:.82rem .95rem; margin-top:.95rem; background:var(--green); border-radius:.7rem; color:white; flex-wrap:wrap; gap:.16rem .65rem; }
 .demo small { font-weight:540; }
 .buy { border-top:2px solid; padding:1.65rem 0; row-gap:.9rem; }
-.shops { display:grid; gap:.57rem; }
+.practice h2 { margin-top:.52rem; }
+.practice p { margin-top:.68rem; }
+.mac-preview { display:block; margin-top:1rem; font-size:.9rem; color:var(--green); font-weight:670; }
+.mac-preview img { display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:.65rem; }
+.mac-preview span { display:block; padding:.46rem 0; }
+.shops { display:grid; align-self:center; gap:.57rem; }
+.shops h2 { margin:0; }
+.shops p { margin-bottom:.56rem; }
 .shops a { flex-wrap:wrap; justify-content:space-between; border:1px solid; border-radius:.68rem; background:white; padding:.7rem .9rem; gap:.18rem .65rem; }
 .shops span { font-size:.92rem; color:var(--green); }
 .shops a:hover, .demo:hover { text-decoration:underline; }
@@ -133,7 +140,7 @@ footer { padding:1.3rem 0 2rem; border-top:1px solid var(--rule); font-size:.94r
   body { max-width:32rem; }
   header { padding:.42rem 0; }
   main, .buy { display:flex; flex-direction:column; align-items:stretch; padding:1.16rem 0; }
-  .intro, .timing { align-self:stretch; }
+  .intro, .timing, .shops { align-self:stretch; }
   .intro p { font-size:1rem; }
   h1 { margin:.28rem 0 .56rem; font-size:clamp(1.77rem,8.1vw,2.35rem); }
   #board { padding-top:.91rem; box-shadow:.23rem .23rem 0 var(--ink); }

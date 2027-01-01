@@ -116,3 +116,23 @@ test('three complete public routes lead to the real exercise and the correct pai
   assert.ok(read('products/index.html').includes('href="../first-pulse/"'));
   assert.ok(read('index.html').includes('href="first-pulse/"'));
 });
+
+test('Mac phrase loop straddles one change and uses the actual practice screen', () => {
+  const start = 6000, end = 10000;
+  assert.deepEqual(Array.from({length:(end-start)/1000},(_,i)=>{
+    const cue=cueAt(start+i*1000);
+    return [cue.chord,cue.beat];
+  }), [['Em',3],['Em',4],['Am',1],['Am',2]]);
+  const image=readFileSync(new URL('first-pulse/musia-mac.png',root));
+  assert.deepEqual([image.readUint32BE(16),image.readUint32BE(20)],[1280,800]);
+  for(const path of ['index.html','zh.html','hans.html']){
+    const page=read('first-pulse/'+path);
+    const section=page.slice(page.indexOf('<section class="buy"'),page.indexOf('<footer>'));
+    assert.match(section,/id="loop"/);
+    assert.match(section,/0:06.*0:10/);
+    assert.match(section,/Set A.*Set B/);
+    assert.match(section,/href="musia-mac.png".*target="_blank"/);
+    assert.match(section,/<img src="musia-mac.png".*loading="lazy" alt="[^"]*0:06[^"]*"/);
+    assert.match(section,/Em.+Am/);
+  }
+});

@@ -21,7 +21,12 @@ const editions = [
     diagram:'Low to high', fret:'Fret',
     hear:'Hear it in Musia', intro:'Open First Pulse, choose Play beside Tap, then press ▶. Scroll to Current chord to see what comes next.',
     web:'Free web exercise', time:'22 s with sound', apps:'Get Musia', price:['US$2.99','US$2.99'],
-    product:'Practise the built-in chord change, then slow down or loop a phrase. Tap feedback measures your timing. Musia doesn’t grade your guitar playing.',
+    caption:'First Pulse on Mac · View full size',
+    alt:'Musia on Mac at 0:06 with Em under your fingers, Am coming next and Set A ready to click.',
+    practice:'Loop the four seconds around the change.',
+    step1:'In First Pulse on Mac, click <b>Set A</b> at <b>0:06</b> and <b>Set B</b> at <b>0:10</b>.',
+    step2:'Count “three, four” on Em, then strum Am on “one”. At full speed you get another try every four seconds.',
+    product:'Slow down as needed. Tap mode checks your timing. Musia doesn’t listen to or grade your guitar playing.',
     note:'US prices checked 1 Jan 2027. One purchase per platform. Local prices apply. Streaming songs requires internet.',
     footer:'More from LazyingArt', strings:'Strings'
   },
@@ -41,7 +46,12 @@ const editions = [
     diagram:'從粗弦到細弦', fret:'格數',
     hear:'在 Musia 聽聽看', intro:'打開 First Pulse，選 Tap 旁邊的 Play，再按 ▶。往下看 Current chord，就能先看到下一個和弦。',
     web:'免費網頁練習', time:'22 秒有聲示範', apps:'下載 Musia', price:['HK$22 · NT$90','HK$23 · NT$100'],
-    product:'用內建練習換和弦，或放慢、重複播放一小段。節拍回饋只看點按的時間，不評分吉他演奏。',
+    caption:'Mac 版 First Pulse · 查看大圖',
+    alt:'Mac 版 Musia 停在 0:06，畫面顯示 Em 指法與下一個和弦 Am，左邊可以按 Set A。',
+    practice:'只練換和弦前後的四秒。',
+    step1:'在 Mac 版打開 First Pulse，<b>0:06</b> 按 <b>Set A</b>，<b>0:10</b> 按 <b>Set B</b>。',
+    step2:'按著 Em 數「三、四」，數到「一」就刷 Am。原速播放，每四秒就能再試一次。',
+    product:'跟不上就放慢。Tap 模式只看點按的時間，不收音，也不評分吉他演奏。',
     note:'香港及台灣價格查於 2027 年 1 月 1 日。各平台分開買斷，以當地商店為準。串流歌曲需要網路。',
     footer:'更多 LazyingArt 作品', strings:'弦名'
   },
@@ -61,7 +71,12 @@ const editions = [
     diagram:'从粗弦到细弦', fret:'品数',
     hear:'在 Musia 里听听看', intro:'打开 First Pulse，选 Tap 旁边的 Play，再按 ▶。往下看 Current chord，就能提前看到下一个和弦。',
     web:'免费网页练习', time:'22 秒有声示范', apps:'下载 Musia', price:['SG · S$3.98','SG · S$3.99'],
-    product:'用内置练习换和弦，或放慢、循环播放一小段。节拍反馈只看点按的时间，不给吉他演奏打分。',
+    caption:'Mac 版 First Pulse · 查看大图',
+    alt:'Mac 版 Musia 停在 0:06，画面显示 Em 指法和下一个和弦 Am，左边可以按 Set A。',
+    practice:'只练换和弦前后的四秒。',
+    step1:'在 Mac 版打开 First Pulse，<b>0:06</b> 按 <b>Set A</b>，<b>0:10</b> 按 <b>Set B</b>。',
+    step2:'按住 Em 数“三、四”，数到“一”就扫 Am。原速播放，每四秒就能再试一次。',
+    product:'跟不上就放慢。Tap 模式只看点按的时间，不收音，也不给吉他演奏打分。',
     note:'新加坡价格查于 2027 年 1 月 1 日。各平台单独买断，以当地商店为准。在线播放歌曲需要网络。',
     footer:'更多 LazyingArt 作品', strings:'弦名'
   }
@@ -234,8 +249,17 @@ function render(e) {
 </main>
 ${ear(e)}
 <section class="buy" aria-labelledby="apps">
-  <div><h2 id="apps">${e.apps}</h2><p>${e.product}</p></div>
+  <div class="practice">
+    <div class="label">Musia · Mac</div>
+    <h2 id="loop">${e.practice}</h2>
+    <p>${e.step1}</p><p>${e.step2}</p>
+    <a class="mac-preview" href="musia-mac.png">
+      <img src="musia-mac.png" width="1280" height="800" loading="lazy" alt="${e.alt}">
+      <span>${e.caption} ↗</span>
+    </a>
+  </div>
   <div class="shops">
+    <h2 id="apps">${e.apps}</h2><p>${e.product}</p>
     <a href="https://apps.apple.com/app/id6816265930?mt=12"><b>Mac App Store ↗</b><span>${e.price[0]}</span></a>
     <a href="https://play.google.com/store/apps/details?id=art.lazying.musia"><b>Google Play ↗</b><span>${e.price[1]}</span></a>
     <small>${e.note}</small>
