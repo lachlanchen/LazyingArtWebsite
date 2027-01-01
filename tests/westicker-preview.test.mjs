@@ -31,6 +31,14 @@ test('WeBlog is an internal preview, not a private API or store download',()=>{
  assert.equal(item.repository,undefined);
  const card=read('products/index.html').match(/<article id="weblog"[\s\S]*?<\/article>/)[0];
  assert.match(card,/Internal testing/);
- assert.doesNotMatch(card,/<a |data-web-app|store-button/);
+ // Keep the card restricted to the signed preview in the Android download catalogue.
+ const preview=JSON.parse(read('downloads/catalog.json')).apps.find(app=>app.id==='weblog');
+ assert.equal(preview.channel,'preview');
+ assert.equal(preview.package,'art.lazying.weblog');
+ assert.match(card,/direct APK download for testing/);
+ assert.doesNotMatch(card,/no public download|data-web-app|apps\.apple\.com|play\.google\.com/);
+ const links=[...card.matchAll(/<a\b[^>]*>/g)].map(m=>m[0]);
+ assert.equal(links.length,1);
+ assert.ok(links[0].includes(`data-apk-download="weblog" href="${preview.url}" download="${preview.filename}"`));
  assert.doesNotMatch(read('index.html')+card,/https:\/\/(?:weblog.lazying.art|github.com\/lachlanchen\/WeBlog)/);
 });

@@ -29,7 +29,6 @@ for (const project of [
   "LocalKnowledgeTerminal",
   "PocketPolyglot",
   "leonardsusskind",
-  "L-and-N",
   "Video2Book",
   "LazyEdit",
   "paper-revision-skill",
@@ -42,6 +41,8 @@ for (const project of [
   assert.match(html, new RegExp(`https://github\\.com/lachlanchen/${project}`));
 }
 
+assert.match(html, /href="\.\.\/listen\/"[^>]*>Play three words/);
+assert.doesNotMatch(html, /github\.com\/lachlanchen\/L-and-N"/);
 assert.match(html, /Seven small ways to begin/);
 assert.match(html, /OpenHI Software Reproducibility · USD 500/);
 assert.match(html, /KiCad Plugin Evaluation · USD 400/);

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-20",
+  "updated": "2027-01-01",
   "title": "LazyingArt products, books and open-source tools",
   "groups": [
     {
@@ -78,7 +78,7 @@
       "group": "play",
       "name": "LazyOracle",
       "url": "https://oracle.lazying.art/",
-      "repository": "https://github.com/lachlanchen/LazyOracle",
+      "repository": null,
       "kind": "Android · web app",
       "description": "Explore tarot, the I Ching and BaZi for cultural reflection. Try the free BaZi summary on the web. Unsure of the birth hour? Select “I do not know the birth time” instead of guessing. An optional paid web report sends your birth details and optional question to Tianji Cloud. No subscription. Export your report before clearing browser data.",
       "action": "Explore LazyOracle",
@@ -144,10 +144,10 @@
       "group": "learn",
       "name": "L & N speech practice",
       "url": "https://l-and-n.lazying.art/",
-      "repository": "https://github.com/lachlanchen/L-and-N",
+      "repository": null,
       "kind": "iPhone · iPad · Android · Mac · Apple Watch · Ubuntu",
       "ubuntuDownload": true,
-      "description": "Practice the L/N contrast in English, Mandarin, and Cantonese: listen to word pairs, record a word, and inspect the feedback.",
+      "description": "Hear pairs like light and night in English, 理 and 你 in Cantonese, or 蓝 and 南 in Mandarin. Record a word and play it back beside the model.",
       "action": "Try the practice",
       "featured": true,
       "storeLinks": [
@@ -332,24 +332,13 @@
     {
       "id": "howyougotrich",
       "group": "learn",
-      "name": "HowYouGotRich",
-      "url": "https://lachlan.lazying.art/HowYouGotRich/",
-      "repository": "https://github.com/lachlanchen/HowYouGotRich",
+      "name": "How Did You Get Rich?",
+      "url": "https://lachlan.lazying.art/HowDidYouGetRich/",
+      "repository": "https://github.com/lachlanchen/HowDidYouGetRich",
       "kind": "Book and reader",
       "description": "Read and compare accounts of business, work, and wealth creation. Examples are material to study, not a promised outcome.",
       "action": "Open the reader",
       "featured": false
-    },
-    {
-      "id": "lkt",
-      "group": "build",
-      "name": "Local Knowledge Terminal",
-      "url": "https://lazying.art/lkt/",
-      "repository": "https://github.com/lachlanchen/LocalKnowledgeTerminal",
-      "kind": "Fixed-scope service",
-      "description": "Find out whether a document collection is ready for local search, multilingual knowledge cards, citations, and provenance.",
-      "action": "See the sample and scope",
-      "featured": true
     },
     {
       "id": "agintiflow",
@@ -429,17 +418,6 @@
       "featured": false
     },
     {
-      "id": "mcp",
-      "group": "build",
-      "name": "MCP boundary review",
-      "url": "https://lazying.art/mcp-boundary-review/",
-      "repository": "https://github.com/lachlanchen/LazyPromotion",
-      "kind": "Fixed-scope service",
-      "description": "Review one pinned MCP server's authority and data boundaries. Start with the executed sample before a fit check.",
-      "action": "Read the sample",
-      "featured": true
-    },
-    {
       "id": "musia",
       "group": "create",
       "name": "Fun Lazying Art / Musia",
@@ -506,7 +484,7 @@
       "icon": "weblog.png",
       "preview": true,
       "kind": "In development · Internal testing",
-      "description": "Turn a conversation into a draft for your own WordPress site. Review and edit the words, then choose when to publish. WeBlog is in internal testing, with no public download yet.",
+      "description": "Turn a conversation into a draft for your own WordPress site. Review and edit the words, then choose when to publish. The Android preview is available as a direct APK download for testing.",
       "action": "In development",
       "featured": false
     },
@@ -573,7 +551,7 @@
       "group": "play",
       "name": "SHI: The Shape of Power",
       "url": "https://lachlan.lazying.art/ShiGame/",
-      "repository": "https://github.com/lachlanchen/ShiGame",
+      "repository": null,
       "kind": "iPhone · iPad · Android",
       "description": "Lead a column through late Qin China in a branching historical strategy narrative. Weigh grain, trust and exposure before each order. One purchase, offline play.",
       "action": "Explore the game",

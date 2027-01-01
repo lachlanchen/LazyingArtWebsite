@@ -322,6 +322,28 @@
         }
 
         .app-shortcuts { max-width: 1400px; margin: 0 auto 1.5rem; }
+        .listen-shortcut {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto .6rem;
+            padding: .66rem 1rem;
+            min-height: 44px;
+            color: var(--primary);
+            background: var(--glass);
+            border: 1px solid var(--control-border);
+            border-radius: 24px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+        .listen-shortcut svg { flex: none; }
+        .listen-shortcut:hover { border-color: currentColor; }
+        .listen-shortcut:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
         .app-shelf {
             display: flex;
             flex-wrap: wrap;
@@ -1996,6 +2018,12 @@
 
     <section class="top-banner">
         <div class="app-shortcuts">
+            <a class="listen-shortcut" href="listen/" target="_blank" rel="noopener noreferrer">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 16v-4a9 9 0 0 1 18 0v4M4 13h3v8H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 1-2ZM20 13h-3v8h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-1-2Z"/>
+                </svg>
+                <span data-i18n="listen_shortcut">L or N? Try three words</span>
+            </a>
         <nav class="app-shelf" id="app-shortcuts" aria-label="Explore LazyingArt apps" data-app-aria="shortcuts">
             <a href="#beta-launch-title"><img src="/logos/apps/echomind.png" width="80" height="80" alt=""><span>EchoMind</span></a>
             <a href="#aimemo-download-title"><img src="/logos/apps/aimemo.jpg" width="80" height="80" alt=""><span>AiMemo</span></a>
@@ -2358,7 +2386,6 @@
                         <a href="eink/" class="secondary-button carousel-detail-link" data-i18n="detail_link" target="_blank" rel="noopener noreferrer">View details →</a>
                     <div class="carousel-buy-actions">
                         <a href="mailto:contact@lazying.art?subject=Eink%20Words%20Card%20availability" class="secondary-button" data-i18n="nav_contact">Contact</a>
-                        <small><a href="https://github.com/lachlanchen/EinkWordsGPT" style="color: var(--accent); text-decoration:none;" target="_blank" rel="noopener noreferrer">GitHub →</a></small>
                     </div>
                 </div>
                 <div class="carousel-buy-card" data-slide="2">
@@ -2662,7 +2689,6 @@
                     <h3 class="feature-title" data-i18n="ecos_card_onlyideas_title">OnlyIdeas</h3>
                     <p class="feature-description" data-i18n="ecos_card_onlyideas_desc">Research-to-product community for bold concepts.</p>
                     <div style="margin-top: .75rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
-                        <small><a href="https://github.com/lachlanchen/OnlyIdeasLanding" style="color: var(--accent); text-decoration:none;" target="_blank" rel="noopener noreferrer">GitHub <span class="link-icon" aria-hidden="true">↗</span></a></small>
                         <a href="https://onlyideas.art" class="secondary-button" target="_blank" rel="noopener noreferrer">onlyideas.art <span class="link-icon" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
@@ -2682,7 +2708,6 @@
                     <h3 class="feature-title" data-i18n="ecos_card_eink_title">Eink Words Card</h3>
                     <p class="feature-description" data-i18n="ecos_card_eink_desc">E-ink vocabulary device for focused daily learning.</p>
                     <div style="margin-top: .75rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
-                        <small><a href="https://github.com/lachlanchen/EinkWordsGPT" style="color: var(--accent); text-decoration:none;" target="_blank" rel="noopener noreferrer">GitHub <span class="link-icon" aria-hidden="true">↗</span></a></small>
                         <a href="eink/" class="secondary-button" target="_blank" rel="noopener noreferrer">View details <span class="link-icon" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
@@ -2709,7 +2734,6 @@
                     <h3 class="feature-title" data-i18n="ecos_card_aimemo_title">AiMemo</h3>
                     <p class="feature-description" data-i18n="ecos_card_aimemo_desc">Conversational ledger that turns chats, emails, and notes into structured tables for travel, fitness, and research.</p>
                     <div style="margin-top: .75rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
-                        <small><a href="https://github.com/lachlanchen/AiMemo" style="color: var(--accent); text-decoration:none;" target="_blank" rel="noopener noreferrer">GitHub <span class="link-icon" aria-hidden="true">↗</span></a></small>
                         <a href="https://memo.lazying.art" class="secondary-button" target="_blank" rel="noopener noreferrer">memo.lazying.art <span class="link-icon" aria-hidden="true">↗</span></a>
                     </div>
                 </div>
@@ -2938,6 +2962,7 @@
                 top_banner_coin: 'Learn LazyingArt Coin',
                 top_banner_metamask: 'Add MetaMask',
                 beta_badge: 'Phone & Mac',
+                listen_shortcut: 'L or N? Try three words',
                 app_landn_desc: 'Hear the difference. Practise L and N in English, Mandarin and Cantonese.',
                 app_bunko_desc: 'Read classics with pinyin, furigana and parallel translations. Carry an aligned passage on Apple Watch.',
                 app_onlyideas_desc: "Read research with equations, figures and parallel translations. On iPhone, iPad, Mac and Android.",
@@ -3157,6 +3182,7 @@
                 top_banner_coin: 'LazyingArt Coin を知る',
                 top_banner_metamask: 'MetaMaskに追加',
                 beta_badge: 'スマートフォンとMac',
+                listen_shortcut: 'L と N、3 語を聞き分けよう',
                 app_landn_desc: 'LとNの違いを聞いて、発音を練習。英語・普通話・広東語に対応。',
                 app_bunko_desc: 'ピンイン・ふりがな・対訳とともに古典を読む。文ごとに並んだ一節をApple Watchでも。',
                 app_onlyideas_desc: "数式・図・対訳とともに論文を読む。iPhone・iPad・Mac・Androidに対応。",
@@ -3361,6 +3387,7 @@
                 top_banner_coin: '了解 LazyingArt Coin',
                 top_banner_metamask: '加入 MetaMask',
                 beta_badge: '手机与 Mac',
+                listen_shortcut: '蓝还是南？听三个字',
                 app_landn_desc: '听清区别，开口练习。支持英语、普通话和粤语的 L/N 发音练习。',
                 app_bunko_desc: '配合拼音、假名与对照译文，阅读经典。把逐句对齐的一段文字带到 Apple Watch。',
                 app_onlyideas_desc: "保留公式与插图，对照译文读论文。支持 iPhone、iPad、Mac 和 Android。",
@@ -3568,6 +3595,7 @@
                 top_banner_coin: '了解 LazyingArt Coin',
                 top_banner_metamask: '加入 MetaMask',
                 beta_badge: '手機與 Mac',
+                listen_shortcut: '理定你？聽三個字',
                 app_landn_desc: '聽清差別，開口練習。支援英語、普通話和粵語的 L/N 發音練習。',
                 app_bunko_desc: '配合拼音、假名與對照譯文，閱讀經典。把逐句對齊的一段文字帶到 Apple Watch。',
                 app_onlyideas_desc: "保留公式與插圖，對照譯文讀論文。支援 iPhone、iPad、Mac 和 Android。",
@@ -3775,6 +3803,7 @@
                 top_banner_coin: 'LazyingArt Coin 알아보기',
                 top_banner_metamask: 'MetaMask에 추가',
                 beta_badge: '휴대폰과 Mac',
+                listen_shortcut: 'L일까 N일까? 세 단어 들어보기',
                 app_landn_desc: 'L과 N의 차이를 듣고 발음을 연습하세요. 영어, 중국어 표준어, 광둥어를 지원합니다.',
                 app_bunko_desc: '병음, 후리가나, 대역 번역과 함께 고전을 읽어 보세요. 문장별로 나란히 정리된 짧은 글을 Apple Watch에서도 읽을 수 있어요.',
                 app_onlyideas_desc: "수식, 그림, 대역 번역과 함께 논문을 읽으세요. iPhone, iPad, Mac과 Android에서 사용할 수 있습니다.",
@@ -3980,6 +4009,7 @@
                 top_banner_coin: 'معرفة LazyingArt Coin',
                 top_banner_metamask: 'أضف إلى MetaMask',
                 beta_badge: 'الهاتف وMac',
+                listen_shortcut: 'هل تسمع L أم N؟ جرّب ثلاث كلمات',
                 app_landn_desc: 'اسمع الفرق وتدرّب على نطق L وN بالإنجليزية والماندرين والكانتونية.',
                 app_bunko_desc: 'اقرأ الأدب الكلاسيكي مع البينيين والفوريغانا والترجمات الموازية. خذ مقطعًا متقابل الجمل معك على Apple Watch.',
                 app_onlyideas_desc: "اقرأ الأبحاث مع المعادلات والأشكال والترجمات المتوازية على iPhone وiPad وMac وAndroid.",
@@ -4185,6 +4215,7 @@
                 top_banner_coin: 'Tìm hiểu LazyingArt Coin',
                 top_banner_metamask: 'Thêm MetaMask',
                 beta_badge: 'Điện thoại và Mac',
+                listen_shortcut: 'L hay N? Nghe thử ba từ',
                 app_landn_desc: 'Nghe sự khác biệt, luyện phát âm L và N trong tiếng Anh, tiếng Quan thoại và tiếng Quảng Đông.',
                 app_bunko_desc: 'Đọc tác phẩm kinh điển với pinyin, furigana và bản dịch song song. Mang một đoạn đối chiếu từng câu lên Apple Watch.',
                 app_onlyideas_desc: "Đọc nghiên cứu cùng công thức, hình minh họa và bản dịch song song trên iPhone, iPad, Mac và Android.",
@@ -4390,6 +4421,7 @@
                 top_banner_coin: 'Découvrir LazyingArt Coin',
                 top_banner_metamask: 'Ajouter MetaMask',
                 beta_badge: 'Téléphone et Mac',
+                listen_shortcut: 'L ou N ? Écoutez trois mots',
                 app_landn_desc: 'Écoutez la différence. Entraînez-vous à prononcer L et N en anglais, mandarin et cantonais.',
                 app_bunko_desc: 'Lisez les classiques avec pinyin, furigana et traductions en parallèle. Emportez un passage aligné phrase par phrase sur Apple Watch.',
                 app_onlyideas_desc: "Lisez les articles avec équations, figures et traductions en parallèle, sur iPhone, iPad, Mac et Android.",
@@ -4595,6 +4627,7 @@
                 top_banner_coin: 'Conocer LazyingArt Coin',
                 top_banner_metamask: 'Añadir MetaMask',
                 beta_badge: 'Teléfono y Mac',
+                listen_shortcut: '¿L o N? Escucha tres palabras',
                 app_landn_desc: 'Escucha la diferencia. Practica L y N en inglés, mandarín y cantonés.',
                 app_bunko_desc: 'Lee clásicos con pinyin, furigana y traducciones en paralelo. Lleva un pasaje alineado frase por frase en el Apple Watch.',
                 app_onlyideas_desc: "Lee artículos con ecuaciones, figuras y traducciones en paralelo, en iPhone, iPad, Mac y Android.",
@@ -4800,6 +4833,7 @@
                 top_banner_coin: 'Conhecer LazyingArt Coin',
                 top_banner_metamask: 'Adicionar MetaMask',
                 beta_badge: 'Telefone e Mac',
+                listen_shortcut: 'L ou N? Ouça três palavras',
                 app_landn_desc: 'Ouça a diferença. Pratique L e N em inglês, mandarim e cantonês.',
                 app_bunko_desc: 'Leia clássicos com pinyin, furigana e traduções em paralelo. Leve um trecho alinhado frase a frase no Apple Watch.',
                 app_onlyideas_desc: "Leia artigos com equações, figuras e traduções em paralelo, no iPhone, iPad, Mac e Android.",
@@ -5005,6 +5039,7 @@
                 top_banner_coin: 'LazyingArt Coin entdecken',
                 top_banner_metamask: 'MetaMask hinzufügen',
                 beta_badge: 'Smartphone und Mac',
+                listen_shortcut: 'L oder N? Hör dir drei Wörter an',
                 app_landn_desc: 'Höre den Unterschied. Übe L und N auf Englisch, Mandarin und Kantonesisch.',
                 app_bunko_desc: 'Lies Klassiker mit Pinyin, Furigana und Parallelübersetzungen. Nimm einen Satz für Satz ausgerichteten Abschnitt auf der Apple Watch mit.',
                 app_onlyideas_desc: "Lies Forschungsartikel mit Formeln, Abbildungen und Parallelübersetzungen auf iPhone, iPad, Mac und Android.",
@@ -5212,6 +5247,7 @@
                 top_banner_coin: 'Узнать о LazyingArt Coin',
                 top_banner_metamask: 'Добавить MetaMask',
                 beta_badge: 'Телефон и Mac',
+                listen_shortcut: 'L или N? Послушайте три слова',
                 app_landn_desc: 'Услышьте разницу. Тренируйте L и N на английском, путунхуа и кантонском.',
                 app_bunko_desc: 'Читайте классику с пиньинем, фуриганой и параллельными переводами. Короткий отрывок с переводом по предложениям — и на Apple Watch.',
                 app_onlyideas_desc: "Читайте научные статьи с формулами, иллюстрациями и параллельным переводом на iPhone, iPad, Mac и Android.",
@@ -5417,6 +5453,7 @@
                 top_banner_coin: 'LazyingArt Coin’i öğren',
                 top_banner_metamask: 'MetaMask’e ekle',
                 beta_badge: 'Telefon ve Mac',
+                listen_shortcut: 'L mi N mi? Üç kelimeyi dinle',
                 app_landn_desc: 'Farkı duyun. İngilizce, Mandarin ve Kantonca L ve N seslerini çalışın.',
                 app_bunko_desc: 'Klasikleri pinyin, furigana ve paralel çevirilerle okuyun. Cümle cümle eşleştirilmiş bir bölümü Apple Watch’a taşıyın.',
                 app_onlyideas_desc: "Araştırma makalelerini denklemler, şekiller ve paralel çevirilerle iPhone, iPad, Mac ve Android’de okuyun.",
@@ -5612,6 +5649,11 @@
             const serviceDict = window.serviceTranslations?.[lang] || window.serviceTranslations?.en || {};
             const releaseDict = window.appReleaseTranslations?.[lang] || window.appReleaseTranslations?.en || {};
             document.documentElement.lang = lang;
+            const exercise = document.querySelector('.listen-shortcut');
+            if (exercise) {
+                const locale = { 'zh-Hant': 'zh.html', 'zh-Hans': 'hans.html' }[lang] || '';
+                exercise.setAttribute('href', 'listen/' + locale);
+            }
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 const text = (dict && dict[key]) || serviceDict[key] || releaseDict[key] || translations.en[key] || window.serviceTranslations?.en?.[key] || window.appReleaseTranslations?.en?.[key] || '';
