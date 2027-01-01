@@ -18,6 +18,7 @@
   <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
   <link rel="stylesheet" href="pulse.css">
   <script type="module" src="beat.mjs"></script>
+  <script type="module" src="compare.mjs"></script>
 </head>
 <body>
 <header>
@@ -78,6 +79,37 @@
     <a class="demo" href="https://musia.lazying.art/?song=first-pulse" target="_blank" rel="noopener noreferrer"><strong>Free web exercise ↗</strong><small>22 s with sound</small></a>
   </section>
 </main>
+<section id="bass" aria-labelledby="question">
+  <div>
+    <div class="label">Musia · Listening break</div>
+    <h2 id="question">What if you hit the thick E?</h2>
+    <p>Hold the same Am shape. Start one strum on the fifth string and the other on the sixth.</p>
+    <p class="answer">Still A minor. The thick string adds another E below the A. The E after the slash tells you which note is in the bass.</p>
+  </div>
+  <div>
+    <div class="cards" role="group" aria-label="Play a strum">
+      <div class="voicing">
+      <b>Am</b>
+      <code><strong>×</strong>02210</code>
+      <span class="notes"><span class="sr">Low to high</span>A E A C E</span>
+      <button type="button" disabled aria-label="Am · From A"><span aria-hidden="true">▶</span> From A</button>
+    </div>
+      <div class="voicing">
+      <b>Am/E</b>
+      <code><strong>0</strong>02210</code>
+      <span class="notes"><span class="sr">Low to high</span>E A E A C E</span>
+      <button type="button" disabled aria-label="Am/E · From low E"><span aria-hidden="true">▶</span> From low E</button>
+    </div>
+    </div>
+    <small>× skip · 0 open · 1, 2 fret numbers</small>
+    <div class="tone-options">
+      <label><input type="checkbox" id="alone" disabled> Lowest note only</label>
+      <label><input type="checkbox" id="octave" disabled> Up an octave</label>
+    </div>
+    <small role="status" data-blocked="No sound available. Try the two shapes on your guitar.">Two synthesised strums. Try the higher octave on small speakers.</small>
+    <noscript><p>No sound available. Try the two shapes on your guitar.</p></noscript>
+  </div>
+</section>
 <section class="buy" aria-labelledby="apps">
   <div><h2 id="apps">Get Musia</h2><p>Practise the built-in chord change, then slow down or loop a phrase. Tap feedback measures your timing. Musia doesn’t grade your guitar playing.</p></div>
   <div class="shops">

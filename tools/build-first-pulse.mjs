@@ -76,6 +76,64 @@ const x = i => 48 + 52*i;
 const path = ed => ed.file === 'index.html' ? './' : ed.file;
 const external = ed => new URL(path(ed),base).href;
 
+const listening = {
+  en: {
+    label:'Musia · Listening break', heading:'What if you hit the thick E?',
+    lead:'Hold the same Am shape. Start one strum on the fifth string and the other on the sixth.',
+    compare:'Play a strum', bass:'Lowest note only', up:'Up an octave',
+    five:'From A', six:'From low E', notes:'Low to high', explain:'Still A minor. The thick string adds another E below the A. The E after the slash tells you which note is in the bass.',
+    tip:'Two synthesised strums. Try the higher octave on small speakers.',
+    hint:'× skip · 0 open · 1, 2 fret numbers', blocked:'No sound available. Try the two shapes on your guitar.'
+  },
+  'zh-Hant': {
+    label:'Musia · 聽力練習', heading:'多刷了最粗的 E 弦呢？',
+    lead:'左手維持 Am 的按法。一次從第 5 弦開始刷，一次從第 6 弦開始刷。',
+    compare:'聽聽兩種刷法', bass:'只聽最低音', up:'升高八度',
+    five:'從 A 弦開始', six:'從粗 E 弦開始', notes:'從低到高', explain:'還是 A 小和弦。多刷一條弦，A 的下方就多了一個 E。斜線後的 E 表示最低音是 E。',
+    tip:'兩段合成音示範。用手機喇叭聽不清楚，可以升高八度。',
+    hint:'× 不彈 · 0 空弦 · 1、2 是格數', blocked:'暫時無法播放。試試在吉他上刷這兩個和弦。'
+  },
+  'zh-Hans': {
+    label:'Musia · 听力练习', heading:'多扫了最粗的 E 弦呢？',
+    lead:'左手保持 Am 的指法。一次从第 5 弦开始扫，一次从第 6 弦开始扫。',
+    compare:'听听两种扫弦', bass:'只听最低音', up:'升高八度',
+    five:'从 A 弦开始', six:'从粗 E 弦开始', notes:'从低到高', explain:'还是 A 小和弦。多扫一根弦，A 的下方就多了一个 E。斜线后的 E 表示最低音是 E。',
+    tip:'两段合成音示范。用手机外放听不清楚，可以升高八度。',
+    hint:'× 不弹 · 0 空弦 · 1、2 是品数', blocked:'暂时无法播放。试试在吉他上弹这两个和弦。'
+  }
+};
+
+function ear(e) {
+  const l = listening[e.lang];
+  const card = (name, fret, words) => `<div class="voicing">
+      <b>${name}</b>
+      <code><strong>${fret}</strong>02210</code>
+      <span class="notes"><span class="sr">${l.notes}</span>${fret === '0' ? 'E ' : ''}A E A C E</span>
+      <button type="button" disabled aria-label="${name} · ${words}"><span aria-hidden="true">▶</span> ${words}</button>
+    </div>`;
+  return `<section id="bass" aria-labelledby="question">
+  <div>
+    <div class="label">${l.label}</div>
+    <h2 id="question">${l.heading}</h2>
+    <p>${l.lead}</p>
+    <p class="answer">${l.explain}</p>
+  </div>
+  <div>
+    <div class="cards" role="group" aria-label="${l.compare}">
+      ${card('Am', '×', l.five)}
+      ${card('Am/E', '0', l.six)}
+    </div>
+    <small>${l.hint}</small>
+    <div class="tone-options">
+      <label><input type="checkbox" id="alone" disabled> ${l.bass}</label>
+      <label><input type="checkbox" id="octave" disabled> ${l.up}</label>
+    </div>
+    <small role="status" data-blocked="${l.blocked}">${l.tip}</small>
+    <noscript><p>${l.blocked}</p></noscript>
+  </div>
+</section>`;
+}
+
 function markers(shape) {
   const row = shapes[shape];
   return row.frets.map((fret,i) => {
@@ -126,6 +184,7 @@ function render(e) {
   <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
   <link rel="stylesheet" href="pulse.css">
   <script type="module" src="beat.mjs"></script>
+  <script type="module" src="compare.mjs"></script>
 </head>
 <body>
 <header>
@@ -173,6 +232,7 @@ function render(e) {
     <a class="demo" href="https://musia.lazying.art/?song=first-pulse"><strong>${e.web} ↗</strong><small>${e.time}</small></a>
   </section>
 </main>
+${ear(e)}
 <section class="buy" aria-labelledby="apps">
   <div><h2 id="apps">${e.apps}</h2><p>${e.product}</p></div>
   <div class="shops">

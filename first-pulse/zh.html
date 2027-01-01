@@ -18,6 +18,7 @@
   <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
   <link rel="stylesheet" href="pulse.css">
   <script type="module" src="beat.mjs"></script>
+  <script type="module" src="compare.mjs"></script>
 </head>
 <body>
 <header>
@@ -78,6 +79,37 @@
     <a class="demo" href="https://musia.lazying.art/?song=first-pulse" target="_blank" rel="noopener noreferrer"><strong>免費網頁練習 ↗</strong><small>22 秒有聲示範</small></a>
   </section>
 </main>
+<section id="bass" aria-labelledby="question">
+  <div>
+    <div class="label">Musia · 聽力練習</div>
+    <h2 id="question">多刷了最粗的 E 弦呢？</h2>
+    <p>左手維持 Am 的按法。一次從第 5 弦開始刷，一次從第 6 弦開始刷。</p>
+    <p class="answer">還是 A 小和弦。多刷一條弦，A 的下方就多了一個 E。斜線後的 E 表示最低音是 E。</p>
+  </div>
+  <div>
+    <div class="cards" role="group" aria-label="聽聽兩種刷法">
+      <div class="voicing">
+      <b>Am</b>
+      <code><strong>×</strong>02210</code>
+      <span class="notes"><span class="sr">從低到高</span>A E A C E</span>
+      <button type="button" disabled aria-label="Am · 從 A 弦開始"><span aria-hidden="true">▶</span> 從 A 弦開始</button>
+    </div>
+      <div class="voicing">
+      <b>Am/E</b>
+      <code><strong>0</strong>02210</code>
+      <span class="notes"><span class="sr">從低到高</span>E A E A C E</span>
+      <button type="button" disabled aria-label="Am/E · 從粗 E 弦開始"><span aria-hidden="true">▶</span> 從粗 E 弦開始</button>
+    </div>
+    </div>
+    <small>× 不彈 · 0 空弦 · 1、2 是格數</small>
+    <div class="tone-options">
+      <label><input type="checkbox" id="alone" disabled> 只聽最低音</label>
+      <label><input type="checkbox" id="octave" disabled> 升高八度</label>
+    </div>
+    <small role="status" data-blocked="暫時無法播放。試試在吉他上刷這兩個和弦。">兩段合成音示範。用手機喇叭聽不清楚，可以升高八度。</small>
+    <noscript><p>暫時無法播放。試試在吉他上刷這兩個和弦。</p></noscript>
+  </div>
+</section>
 <section class="buy" aria-labelledby="apps">
   <div><h2 id="apps">下載 Musia</h2><p>用內建練習換和弦，或放慢、重複播放一小段。節拍回饋只看點按的時間，不評分吉他演奏。</p></div>
   <div class="shops">
