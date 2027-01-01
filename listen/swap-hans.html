@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>换一组英语单词，你还分得出 L 和 N 吗？ · LazyingArt</title>
+  <meta name="description" content="先听三个英语单词，中间练习 light 和 night，再换三组全新的选项。哪一组最容易听错？">
+  <link rel="canonical" href="https://lazying.art/listen/swap-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/swap.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/swap-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/swap-hans.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="换一组英语单词，你还分得出 L 和 N 吗？">
+  <meta property="og:url" content="https://lazying.art/listen/swap-hans.html">
+  <meta property="og:description" content="先听三个英语单词，中间练习 light 和 night，再换三组全新的选项。哪一组最容易听错？">
+  <meta property="og:image" content="https://lazying.art/listen/swap-hans.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="换一组英语单词，你还分得出 L 和 N 吗？ 先听三个英语单词，中间练习 light 和 night，再换三组全新的选项。哪一组最容易听错？">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="swap.css">
+  <script type="module" src="swap.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="/">LazyingArt</a>
+    <nav><a href="swap.html" lang="en" hreflang="en">EN</a><a href="swap-zh.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><a href="swap-hans.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="kicker">L &amp; N　/　英语听音游戏</div>
+      <h1>换了单词，还听得出来吗？</h1>
+      <p>先听三个英语单词，中间练习 light 和 night，再换三组全新的选项。哪一组最容易听错？</p>
+    </section>
+    <section id="booth" hidden
+      data-play="播放一个词"
+      data-again="再听一次"
+      data-busy="播放中…"
+      data-fail="音频没播出来。请检查音量和网络，再按一次。"
+      data-before="先听三个"
+      data-mid="对照听音"
+      data-after="换三组词"
+      data-end="两轮的记录"
+      data-ask="选出刚才听到的单词。"
+      data-unsure="不确定"
+      data-wait="先听再选，可以重播。"
+      data-both="两个词都听一遍，注意刚开始的声音。"
+      data-heard="已播放"
+      data-picked="你选了"
+      data-correct="答对"
+      data-wrong="听成了别的词"
+      data-clip="题目播放的词"
+      data-tally="答对"
+      data-manual="复制这个链接，就能玩相同六题。"
+      data-ok="链接已复制。不会分享你的答案。">
+      <ol id="path"><li>先听三个</li><li>听音对照</li><li>换三组词</li></ol>
+      <audio id="tape" preload="none"></audio>
+      <div id="console">
+        <h2 id="stage" tabindex="-1"></h2>
+        <div id="listen">
+          <button type="button" id="play">
+            <span class="cassette" aria-hidden="true">
+  <span class="paper"><span class="mark">L &amp; N</span><span id="seq">1 / 3</span></span>
+  <span class="spools"><i></i><span class="bars"></span><i></i></span>
+  <span class="bottom"><i></i><i></i></span>
+</span>
+            <span class="key"><span id="play-icon" aria-hidden="true">▶</span><span id="label">播放一个词</span></span>
+          </button>
+          <div id="picks" role="group" aria-label="选出刚才听到的词">
+            <button type="button" lang="en" disabled></button>
+            <button type="button" lang="en" disabled></button>
+            <button type="button" disabled>不确定</button>
+          </div>
+        </div>
+        <div id="lesson" hidden>
+          <p>试着拉长 night 开头的 nnn，感受鼻腔的振动。换成 light，让气流从舌头两侧通过。</p>
+          <div class="model">
+            <button type="button" data-word="light"><span aria-hidden="true">▶</span> <span lang="en">light</span><small></small></button>
+            <button type="button" data-word="night"><span aria-hidden="true">▶</span> <span lang="en">night</span><small></small></button>
+          </div>
+          <button type="button" id="continue" disabled>换三组新词试试 →</button>
+        </div>
+        <p role="status" aria-atomic="true" id="hint"></p>
+        <small id="hold">两轮结束后一起揭晓。</small>
+      </div>
+      <div id="report" hidden>
+        <h2 id="done" tabindex="-1">两轮的记录</h2>
+        <div id="totals"></div>
+        <p>每轮只有三题，难度不同，也可能猜中。这里记下你这次听到了什么，无法判断水平或进步幅度。</p>
+        <a class="focus" href="#app">到 L &amp; N 练这一组 · <b id="target" lang="en"></b> ↓</a>
+        <p>点击任一单词都能重播。圆点标出当时播放的词。</p>
+        <div id="rows"></div>
+        <p id="again-hint" role="status"></p>
+        <button type="button" id="retry">↺ 前后两组对调，再来一次</button>
+        <button type="button" id="copy">分享相同六题</button>
+        <div id="msg" role="status"></div><a id="url" hidden></a>
+      </div>
+      <small class="source">英语 · 合成语音 · 不用麦克风</small>
+    </section>
+    <section id="alternate">
+      <p>互动练习需要 JavaScript。你也可以直接听下面的七组示范。</p>
+      <h2>重听全部七组</h2>
+      <p lang="en"><a href="words/en-lap.mp3">▶ lap</a>　/　<a href="words/en-nap.mp3">▶ nap</a></p>
+      <p lang="en"><a href="words/en-lock.mp3">▶ lock</a>　/　<a href="words/en-knock.mp3">▶ knock</a></p>
+      <p lang="en"><a href="words/en-line.mp3">▶ line</a>　/　<a href="words/en-nine.mp3">▶ nine</a></p>
+      <p lang="en"><a href="words/en-light.mp3">▶ light</a>　/　<a href="words/en-night.mp3">▶ night</a></p>
+      <p lang="en"><a href="words/en-low.mp3">▶ low</a>　/　<a href="words/en-no.mp3">▶ no</a></p>
+      <p lang="en"><a href="words/en-life.mp3">▶ life</a>　/　<a href="words/en-knife.mp3">▶ knife</a></p>
+      <p lang="en"><a href="words/en-lot.mp3">▶ lot</a>　/　<a href="words/en-not.mp3">▶ not</a></p>
+    </section>
+    <section id="app">
+      <div class="brand"><img src="ln.png" width="48" height="48" alt=""><h2>下载 L &amp; N</h2></div>
+      <div id="try" hidden>
+        <strong>到 L &amp; N 练这一组</strong>
+        <div id="pair" lang="en"></div>
+        <p>在 L &amp; N 选英语，进入听辨，找到这组词。一次播三个音，听完再按顺序选。</p>
+      </div>
+      <p>我们做了 L &amp; N。这个网页可以免费交叉练习不同单词。App 可以专练一组，也可以录下自己的发音再和示范比较。这页只练听力。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6808872450"><b>L &amp; N</b><span>App Store ↗</span><span>US$0.99</span></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><b>L &amp; N</b><span>Google Play · Pro ↗</span><span>US$0.99</span></a>
+      </div>
+      <small>一次付费下载。标示为 2027 年 1 月 1 日美国售价，以当地商店为准。</small>
+      <p class="secondary"><a href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 免费版 · 每种语言前三组，可另外付费解锁 ↗</a></p>
+      <p class="secondary"><a href="https://l-and-n.lazying.art/">用免费网页版练习 ↗</a></p>
+    </section>
+    <aside>
+      <details><summary>两人一起玩？</summary><p>一人播放并遮住屏幕，另一人说听到了什么。三题后交换。如果改为自己念，朋友听到了什么，请另记一栏。</p></details>
+      <details><summary>录音怎么选的？</summary><p>十四段录音都来自 L &amp; N，使用同一个美式英语合成声音。一局游戏中，前后两轮和中间的练习用词都不同。再玩时就会遇到熟悉的词。</p><p>点击播放才会出声。答案只留在本页。这是听音游戏，无法评估语言能力。</p></details>
+    </aside>
+  </main>
+  <footer><a href="hans.html">← 试试英语、粤语或普通话</a></footer>
+</body>
+</html>

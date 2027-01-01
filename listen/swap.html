@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can you hear L and N when the words change? · LazyingArt</title>
+  <meta name="description" content="Hear three words, practise light and night, then try three different pairs. Which ones will catch you out?">
+  <link rel="canonical" href="https://lazying.art/listen/swap.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/swap.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/swap-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/swap-hans.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can you hear L and N when the words change?">
+  <meta property="og:url" content="https://lazying.art/listen/swap.html">
+  <meta property="og:description" content="Hear three words, practise light and night, then try three different pairs. Which ones will catch you out?">
+  <meta property="og:image" content="https://lazying.art/listen/swap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can you hear L and N when the words change? Hear three words, practise light and night, then try three different pairs. Which ones will catch you out?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="swap.css">
+  <script type="module" src="swap.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="/">LazyingArt</a>
+    <nav><a href="swap.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="swap-zh.html" lang="zh-Hant" hreflang="zh-Hant">繁</a><a href="swap-hans.html" lang="zh-Hans" hreflang="zh-Hans">简</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="kicker">L &amp; N    /    A listening game</div>
+      <h1>New words. Same two sounds.</h1>
+      <p>Hear three words, practise light and night, then try three different pairs. Which ones will catch you out?</p>
+    </section>
+    <section id="booth" hidden
+      data-play="Play one word"
+      data-again="Hear it again"
+      data-busy="Playing…"
+      data-fail="Couldn’t play that one. Check your sound and try the same button again."
+      data-before="First listen"
+      data-mid="Light / night"
+      data-after="New words"
+      data-end="Your two rounds"
+      data-ask="Pick the word you heard."
+      data-unsure="Not sure"
+      data-wait="Listen first. Replays are fine."
+      data-both="Play both words. Listen for the very start of the sound."
+      data-heard="Played"
+      data-picked="You picked"
+      data-correct="Match"
+      data-wrong="Miss"
+      data-clip="Recorded word"
+      data-tally="Matches"
+      data-manual="Copy this link to play the same questions."
+      data-ok="Link copied. Your answers stay here.">
+      <ol id="path"><li>Hear three</li><li>Compare two</li><li>Three new</li></ol>
+      <audio id="tape" preload="none"></audio>
+      <div id="console">
+        <h2 id="stage" tabindex="-1"></h2>
+        <div id="listen">
+          <button type="button" id="play">
+            <span class="cassette" aria-hidden="true">
+  <span class="paper"><span class="mark">L &amp; N</span><span id="seq">1 / 3</span></span>
+  <span class="spools"><i></i><span class="bars"></span><i></i></span>
+  <span class="bottom"><i></i><i></i></span>
+</span>
+            <span class="key"><span id="play-icon" aria-hidden="true">▶</span><span id="label">Play one word</span></span>
+          </button>
+          <div id="picks" role="group" aria-label="Choose the word">
+            <button type="button" lang="en" disabled></button>
+            <button type="button" lang="en" disabled></button>
+            <button type="button" disabled>Not sure</button>
+          </div>
+        </div>
+        <div id="lesson" hidden>
+          <p>Hold the nnn sound at the start of night. For light, let air slip past the sides of your tongue.</p>
+          <div class="model">
+            <button type="button" data-word="light"><span aria-hidden="true">▶</span> <span lang="en">light</span><small></small></button>
+            <button type="button" data-word="night"><span aria-hidden="true">▶</span> <span lang="en">night</span><small></small></button>
+          </div>
+          <button type="button" id="continue" disabled>Try three new pairs →</button>
+        </div>
+        <p role="status" aria-atomic="true" id="hint"></p>
+        <small id="hold">Your choices stay hidden until the end.</small>
+      </div>
+      <div id="report" hidden>
+        <h2 id="done" tabindex="-1">Your two rounds</h2>
+        <div id="totals"></div>
+        <p>Three tries per round are too few to measure progress. The words vary in difficulty and you can guess. These scores only describe what you heard today.</p>
+        <a class="focus" href="#app">Try this pair in L &amp; N · <b id="target" lang="en"></b> ↓</a>
+        <p>Tap either word to listen again. The dot marks the recording you heard in the round.</p>
+        <div id="rows"></div>
+        <p id="again-hint" role="status"></p>
+        <button type="button" id="retry">↺ Swap the sets and play again</button>
+        <button type="button" id="copy">Copy a link to these six questions</button>
+        <div id="msg" role="status"></div><a id="url" hidden></a>
+      </div>
+      <small class="source">English · synthetic voice · no mic</small>
+    </section>
+    <section id="alternate">
+      <p>The quiz needs JavaScript. You can still listen to the word pairs below.</p>
+      <h2>All seven pairs for replay</h2>
+      <p lang="en"><a href="words/en-lap.mp3">▶ lap</a>　/　<a href="words/en-nap.mp3">▶ nap</a></p>
+      <p lang="en"><a href="words/en-lock.mp3">▶ lock</a>　/　<a href="words/en-knock.mp3">▶ knock</a></p>
+      <p lang="en"><a href="words/en-line.mp3">▶ line</a>　/　<a href="words/en-nine.mp3">▶ nine</a></p>
+      <p lang="en"><a href="words/en-light.mp3">▶ light</a>　/　<a href="words/en-night.mp3">▶ night</a></p>
+      <p lang="en"><a href="words/en-low.mp3">▶ low</a>　/　<a href="words/en-no.mp3">▶ no</a></p>
+      <p lang="en"><a href="words/en-life.mp3">▶ life</a>　/　<a href="words/en-knife.mp3">▶ knife</a></p>
+      <p lang="en"><a href="words/en-lot.mp3">▶ lot</a>　/　<a href="words/en-not.mp3">▶ not</a></p>
+    </section>
+    <section id="app">
+      <div class="brand"><img src="ln.png" width="48" height="48" alt=""><h2>Get L &amp; N</h2></div>
+      <div id="try" hidden>
+        <strong>Try this pair in L &amp; N</strong>
+        <div id="pair" lang="en"></div>
+        <p>Choose English in L &amp; N. Open Listen, pick this pair and play three words. Tap them in order.</p>
+      </div>
+      <p>We make L &amp; N. This mixed set is a free exercise on our site. The app lets you repeat one pair, record a word and compare your voice. This page only checks listening.</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6808872450"><b>L &amp; N</b><span>App Store ↗</span><span>US$0.99</span></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><b>L &amp; N</b><span>Google Play · Pro ↗</span><span>US$0.99</span></a>
+      </div>
+      <small>One-time download. US prices checked 1 January 2027. Your store shows the local price.</small>
+      <p class="secondary"><a href="https://play.google.com/store/apps/details?id=art.lazying.landn">Free Android starter · first three pairs per language, optional unlock ↗</a></p>
+      <p class="secondary"><a href="https://l-and-n.lazying.art/">Practise in the free web app ↗</a></p>
+    </section>
+    <aside>
+      <details><summary>Playing with a friend?</summary><p>One person taps a word and covers the screen. The other says what they heard. Trade places after three. If you try reading aloud, keep a separate tally for what your friend hears.</p></details>
+      <details><summary>About the recordings</summary><p>We used fourteen short recordings from L &amp; N, all in the same synthetic American English voice. The two rounds and the practice break use separate words. Once you play again, expect some familiar words.</p><p>Audio plays only on request. Your answers stay in the current tab. Use this as a game. It can’t assess your level.</p></details>
+    </aside>
+  </main>
+  <footer><a href="./">← Try English, Cantonese or Mandarin</a></footer>
+</body>
+</html>
