@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
   <script type="module" src="ear-share.mjs"></script>
+  <script type="module" src="sample.mjs"></script>
 </head>
 <body>
   <header>
@@ -75,6 +76,7 @@
           <small id="copy-result" role="status"></small>
           <a id="round-link" href="hans.html" hidden></a>
           <p id="stretch"></p>
+          <a class="peek-cta" href="#get">看 L &amp; N 的练习画面和价格 ↓</a>
         </div>
         <button type="button" id="next" hidden></button>
       </div>
@@ -84,7 +86,40 @@
     </section>
     <section class="offer" id="get" aria-labelledby="ln">
       <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
-      <p>录下自己说的一个字，和示范交替听。一个应用就能练英语、普通话和粤语。</p>
+      <p>一个应用就能练英语、普通话和粤语。</p>
+      <div class="peek" aria-label="看看怎么练" role="group">
+        <div class="peek-tabs" hidden>
+          <button type="button" aria-controls="peek-replay" aria-pressed="true">回放</button>
+          <button type="button" aria-controls="peek-voice" aria-pressed="false">录音</button>
+          <button type="button" aria-controls="peek-air" aria-pressed="false">口形</button>
+        </div>
+        <div class="peek-views" aria-live="polite">
+          <article id="peek-replay">
+            <a href="sample-replay.jpg" class="peek-image" aria-label="放大画面 · 回放">
+              <img loading="lazy" width="222" height="480" src="sample-replay.jpg" alt="五个词答对了三个。第 2 和第 4 个播放的是 light，选成了 night。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>同一个词，听错了两次</h3><p>这一轮里，第 2 和第 4 个词都是 <b>light</b>。点这两行的小喇叭就能单独听。应用里每轮可以选 3、5 或 7 个词。</p></div>
+          </article>
+          <article id="peek-voice">
+            <a href="sample-voice.jpg" class="peek-image" aria-label="放大画面 · 录音">
+              <img loading="lazy" width="222" height="480" src="sample-voice.jpg" alt="粤语练习画面有「你」nei5、发音示范和录音按钮。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>你的「你」怎么读？</h3><p>录下一个字，先听示范，再听自己。录音可以留在设备上，明天再录一次，对比一下。</p></div>
+          </article>
+          <article id="peek-air">
+            <a href="sample-air.jpg" class="peek-image" aria-label="放大画面 · 口形">
+              <img loading="lazy" width="222" height="480" src="sample-air.jpg" alt="发 L 音时的口腔剖面图，箭头显示气流经过舌头两侧。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>气流从哪里出去？</h3><p>拉长 L 音，然后哼出 N 音，舌尖留在原处。看看 3D 口形，L 的气从舌头两侧出去，N 的气从鼻腔出去。</p></div>
+          </article>
+        </div>
+        <small>App Store 预览 · 背景由 AI 辅助制作</small>
+        <dialog aria-label="放大画面"><button type="button" autofocus>关闭</button></dialog>
+      </div>
+      <p class="sale-note">App Store 版和 Pro 都包含全部练习。实际价格以当地商店为准。</p>
       <div class="row">
         <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>中国大陆 ¥8</small><small>US$0.99 · S$0.98</small></a>
         <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>US$0.99 · S$1.48</small></a>

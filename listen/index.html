@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
   <script type="module" src="ear-share.mjs"></script>
+  <script type="module" src="sample.mjs"></script>
 </head>
 <body>
   <header>
@@ -75,6 +76,7 @@
           <small id="copy-result" role="status"></small>
           <a id="round-link" href="./" hidden></a>
           <p id="stretch"></p>
+          <a class="peek-cta" href="#get">See inside L &amp; N · US$0.99 ↓</a>
         </div>
         <button type="button" id="next" hidden></button>
       </div>
@@ -84,7 +86,40 @@
     </section>
     <section class="offer" id="get" aria-labelledby="ln">
       <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
-      <p>Hear more pairs, record a word and play it back beside the model. English, Mandarin and Cantonese in one app.</p>
+      <p>English, Mandarin and Cantonese in one app.</p>
+      <div class="peek" aria-label="Explore L &amp; N" role="group">
+        <div class="peek-tabs" hidden>
+          <button type="button" aria-controls="peek-replay" aria-pressed="true">Replay</button>
+          <button type="button" aria-controls="peek-voice" aria-pressed="false">Record</button>
+          <button type="button" aria-controls="peek-air" aria-pressed="false">Mouth</button>
+        </div>
+        <div class="peek-views" aria-live="polite">
+          <article id="peek-replay">
+            <a href="sample-replay.jpg" class="peek-image" aria-label="Enlarge the screenshot · Replay">
+              <img loading="lazy" width="222" height="480" src="sample-replay.jpg" alt="Listen results. Three correct out of five. Words 2 and 4 played light and the listener picked night.">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>Same word, two misses</h3><p>Try 3, 5 or 7 words. Here, <b>light</b> sounded like <b>night</b> twice. Tap the speakers in rows 2 and 4 to replay them.</p></div>
+          </article>
+          <article id="peek-voice">
+            <a href="sample-voice.jpg" class="peek-image" aria-label="Enlarge the screenshot · Record">
+              <img loading="lazy" width="222" height="480" src="sample-voice.jpg" alt="Cantonese practice with 你, nei5, a model clip and recording controls.">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>What does your 你 sound like?</h3><p>Record one word. Play the model, then your own take. Keep a take on your device and compare it with tomorrow’s.</p></div>
+          </article>
+          <article id="peek-air">
+            <a href="sample-air.jpg" class="peek-image" aria-label="Enlarge the screenshot · Mouth">
+              <img loading="lazy" width="222" height="480" src="sample-air.jpg" alt="An L cutaway with arrows showing airflow past the sides of the tongue.">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>Where does the air go?</h3><p>Hold an L, then hum an N. Follow the 3D arrows. Air flows past the sides of your tongue for L and through your nose for N.</p></div>
+          </article>
+        </div>
+        <small>App Store preview · AI-assisted backgrounds</small>
+        <dialog aria-label="Enlarge the screenshot"><button type="button" autofocus>Close</button></dialog>
+      </div>
+      <p class="sale-note">App Store and Pro include all pairs.</p>
       <div class="row">
         <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>US$0.99</small></a>
         <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>US$0.99</small></a>

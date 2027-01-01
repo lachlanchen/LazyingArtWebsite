@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="ear.css">
   <script defer src="ear.js"></script>
   <script type="module" src="ear-share.mjs"></script>
+  <script type="module" src="sample.mjs"></script>
 </head>
 <body>
   <header>
@@ -75,6 +76,7 @@
           <small id="copy-result" role="status"></small>
           <a id="round-link" href="zh.html" hidden></a>
           <p id="stretch"></p>
+          <a class="peek-cta" href="#get">睇吓 L &amp; N 點玩同幾錢 ↓</a>
         </div>
         <button type="button" id="next" hidden></button>
       </div>
@@ -84,7 +86,40 @@
     </section>
     <section class="offer" id="get" aria-labelledby="ln">
       <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
-      <p>想聽清楚自己點讀？錄低一個字，再同示範對住聽。一個 app 練英語、普通話同粵語。</p>
+      <p>一個 app 可以揀練英語、普通話或粵語。</p>
+      <div class="peek" aria-label="試睇三個畫面" role="group">
+        <div class="peek-tabs" hidden>
+          <button type="button" aria-controls="peek-replay" aria-pressed="true">重聽</button>
+          <button type="button" aria-controls="peek-voice" aria-pressed="false">錄音</button>
+          <button type="button" aria-controls="peek-air" aria-pressed="false">口形</button>
+        </div>
+        <div class="peek-views" aria-live="polite">
+          <article id="peek-replay">
+            <a href="sample-replay.jpg" class="peek-image" aria-label="放大畫面 · 重聽">
+              <img loading="lazy" width="222" height="480" src="sample-replay.jpg" alt="聽辨答中五個入面嘅三個。第 2 同第 4 個播 light，答咗 night。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>兩次都聽錯同一個字</h3><p>呢輪五個字，第 2 同第 4 個都係 <b>light</b>。撳返嗰兩行嘅喇叭逐個聽。喺 app 入面，每輪可以揀 3、5 或 7 個字。</p></div>
+          </article>
+          <article id="peek-voice">
+            <a href="sample-voice.jpg" class="peek-image" aria-label="放大畫面 · 錄音">
+              <img loading="lazy" width="222" height="480" src="sample-voice.jpg" alt="粵語練習畫面有「你」nei5、示範音同錄音掣。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>你個「你」點讀？</h3><p>錄低一個字，先聽示範，再聽自己。錄音可以留喺部機度，聽日再錄一次，比較吓。</p></div>
+          </article>
+          <article id="peek-air">
+            <a href="sample-air.jpg" class="peek-image" aria-label="放大畫面 · 口形">
+              <img loading="lazy" width="222" height="480" src="sample-air.jpg" alt="L 音嘅口腔剖面圖，箭嘴顯示氣流喺舌邊經過。">
+              <span aria-hidden="true">⊕</span>
+            </a>
+            <div><h3>啲氣喺邊度出？</h3><p>拉長個 L 音，跟住哼個 N 音，舌尖留喺原位。睇 3D 口形，對吓 L 點喺舌邊出氣，N 點經鼻腔出氣。</p></div>
+          </article>
+        </div>
+        <small>App Store 預覽 · 背景有 AI 協助製作</small>
+        <dialog aria-label="放大畫面"><button type="button" autofocus>關閉</button></dialog>
+      </div>
+      <p class="sale-note">App Store 版同 Pro 都包全套練習。實際售價以當地商店為準。</p>
       <div class="row">
         <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>HK$8 · NT$30</small></a>
         <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>HK$8 · NT$34</small></a>

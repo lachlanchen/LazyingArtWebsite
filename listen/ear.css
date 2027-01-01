@@ -93,3 +93,25 @@ footer { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .4re
 #round-link { max-width:100%; color:#aff5df; font-size:.95rem; display:block; padding:.65rem 0 }
 #copy-result:not(:empty) { display:block; color:#aff5df; margin:.35rem 0 }
 #stretch { margin:.55rem .05rem 0; font-size:.98rem }
+
+/* A direct look at the paid practice screens. Keep all three visible without JS. */
+#game .peek-cta { margin-top:.35rem; text-decoration-thickness:1px }
+.peek { background:#f5f5fc; border-radius:1rem; padding:.6rem }
+.peek-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.3rem }
+.peek-tabs button { background:#e5e5f5; padding:.32rem; font-size:.94rem; line-height:1.2 }
+.peek-tabs [aria-pressed="true"] { background:var(--ink); color:white }
+.peek-views article { display:grid; grid-template-columns:min(30%,6.35rem) minmax(0,1fr); align-items:center; gap:clamp(.65rem,3vw,1.3rem); padding:.8rem .12rem .4rem }
+.peek-image { position:relative; cursor:zoom-in; border-radius:.62rem }
+.peek-image img { width:100%; height:auto; border-radius:inherit; display:block }
+.peek-image span { background:#151641; color:white; border-radius:50%; line-height:1; font-size:1.3rem; padding:.14rem; position:absolute; bottom:.17rem; right:.17rem }
+.peek h3 { font-size:clamp(1.02rem,4.6vw,1.24rem); line-height:1.26; text-wrap:balance }
+.peek p { margin:.48rem 0 0; font-size:.97rem; line-height:1.44 }
+.peek small { display:block; color:#525276; font-size:.78rem; margin:.26rem .1rem 0 }
+.peek dialog { padding:.72rem; border:0; border-radius:1rem; max-height:95vh; text-align:center }
+.peek dialog::backdrop { background:rgba(12,13,54,.76) }
+.peek dialog button { display:block; width:100%; margin-bottom:.52rem }
+.peek dialog img { display:block; width:min(75vw,19rem,36vh); height:auto; border-radius:.52rem }
+#get .sale-note { margin:.86rem 0 .5rem; font-size:.88rem; color:#393c5a; text-wrap:pretty }
+@media(forced-colors:active) {
+  .peek-tabs [aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-4px }
+}
