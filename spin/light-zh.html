@@ -11,9 +11,18 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/spin/light-hans.html">
   <meta property="og:title" content="多擋一片，怎麼反而亮了？">
   <meta property="og:description" content="兩片偏光片的透光軸相差 90°，眼前一片黑。在中間插入第三片，轉轉看。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/light.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="三片偏光片分別轉到 0°、45° 和 90°。第一片後的光強當作 100%，第二片後剩 50%，第三片後是問號。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/spin/light-zh.html">
   <link rel="stylesheet" href="filters.css">
   <script type="module" src="polarizers.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
 <header><a href="/">LazyingArt</a><nav aria-label="語言"><a lang="en" href="light.html">English</a><a lang="zh-Hans" href="light-hans.html">简体</a></nav></header>
@@ -88,6 +97,11 @@
     <p>轉到 45° 時，每一步都留下一半。最後剩下第一片出光的四分之一。如果從第一片前的非偏振光開始算，第一片也減半，最後就剩原來的八分之一。</p>
     <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/84.36.html" rel="noreferrer">看加州大學聖塔芭芭拉分校的實驗照片 ↗</a>
   </details>
+  <div class="puzzle-link" hidden>
+    <button type="button" data-success="已複製連結，答案留在這裡。" data-manual="請選取並複製下方連結。">複製題目連結</button>
+    <span role="status"></span>
+    <input type="text" readonly hidden aria-label="複製題目連結">
+  </div>
   <aside>
     <h2>從電磁波讀到光子</h2>
     <a href="https://www.youtube.com/watch?v=LBFBQr_xKEM&amp;t=3861s" rel="noreferrer">從 1:04:21 開始看 Susskind 講偏光片 ↗</a>

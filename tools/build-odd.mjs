@@ -1,3 +1,4 @@
+import { preview } from './puzzle-preview.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const editions = [{
@@ -67,7 +68,7 @@ function page(c) {
   <meta name="description" content="${c.intro}">
   <meta property="og:title" content="${c.game} · L &amp; N">
   <meta property="og:description" content="${c.intro}">
-  <meta property="og:image" content="${base}ln.png">
+  ${preview('odd', c.lang)}
   <meta property="og:url" content="${base}${c.file}">
   <link rel="canonical" href="${base}${c.file}">
 ${editions.map(v=>`  <link rel="alternate" hreflang="${v.lang}" href="${base}${v.file}">`).join('\n')}

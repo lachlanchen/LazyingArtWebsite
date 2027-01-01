@@ -1,0 +1,8 @@
+.puzzle-link {margin: .55rem 0 1.35rem; color:#0d5951}
+.puzzle-link button {
+  display:inline-block; min-height:44px; padding:.55rem .9rem; border:1px solid;
+  border-radius:1.3rem; font:inherit; font-weight:650; color:inherit; background:transparent;
+}
+.puzzle-link [role="status"]:not(:empty) {display:block; font-size:.94rem; margin:.5rem 0}
+.puzzle-link input {width:100%; padding:.55rem; font:inherit; cursor:text}
+.puzzle-link :is(input,[role="status"]) {scroll-margin-block:1rem}

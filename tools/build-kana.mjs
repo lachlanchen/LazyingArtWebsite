@@ -1,3 +1,4 @@
+import { preview, puzzleLink } from './puzzle-preview.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { versions } from '../listen/kana-copy.mjs';
 import { glyphs } from '../listen/kana-round.mjs';
@@ -39,10 +40,13 @@ function page(c) {
 ${refs}
   <meta property="og:title" content="${c.title}">
   <meta property="og:description" content="${c.intro}">
+  ${preview('kana', c.lang)}
   <meta property="og:url" content="${base}${c.file}">
   <link rel="stylesheet" href="kana.css">
   <link rel="icon" href="/logos/apps/clearpair-japanese.webp">
   <script type="module" src="kana-ui.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
   <header><a href="/">LazyingArt</a><nav aria-label="${c.nav}">${nav}</nav></header>
@@ -77,6 +81,7 @@ ${refs}
         <h2>${c.tip}</h2>
         <p>${c.explanation}</p>
       </details>
+      ${puzzleLink(c.lang).replaceAll('\n', '\n    ')}
     </section>
     <section id="course" aria-labelledby="more">
       <img src="/logos/apps/clearpair-japanese.webp" width="62" height="62" alt="">

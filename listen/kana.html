@@ -13,10 +13,19 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/kana-hans.html">
   <meta property="og:title" content="Four kana. One T-shirt.">
   <meta property="og:description" content="How do you write “I buy a T-shirt at Lawson” in Japanese? Try the four missing letters.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/kana.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="シ, ン, ツ and ソ above four blank spaces in the Japanese words for Lawson and T-shirt.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/listen/kana.html">
   <link rel="stylesheet" href="kana.css">
   <link rel="icon" href="/logos/apps/clearpair-japanese.webp">
   <script type="module" src="kana-ui.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
   <header><a href="/">LazyingArt</a><nav aria-label="Page language"><a href="kana-zh.html" lang="zh-Hant">繁體</a><a href="kana-hans.html" lang="zh-Hans">简体</a></nav></header>
@@ -61,6 +70,11 @@
         <h2>Try writing the sentence in the air</h2>
         <p>Two pairs share a movement. At the end of ローソン, the long strokes go down, then up. In Tシャツ they go up, then down. The small ャ in シャ helps make the sound “sha”.</p>
       </details>
+      <div class="puzzle-link" hidden>
+        <button type="button" data-success="Link copied. Your answers stay here." data-manual="Select and copy this link.">Copy the puzzle link</button>
+        <span role="status"></span>
+        <input type="text" readonly hidden aria-label="Copy the puzzle link">
+      </div>
     </section>
     <section id="course" aria-labelledby="more">
       <img src="/logos/apps/clearpair-japanese.webp" width="62" height="62" alt="">

@@ -11,9 +11,18 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/spin/light-hans.html">
   <meta property="og:title" content="Can one more filter let more light through?">
   <meta property="og:description" content="Two polarizers cross at 90°. The view goes dark. Slide a third one between them, then turn it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/light.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three polarizers at 0°, 45° and 90°. The intensity after the first two reads 100%, then 50%. The last reading is hidden.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/spin/light.html">
   <link rel="stylesheet" href="filters.css">
   <script type="module" src="polarizers.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
 <header><a href="/">LazyingArt</a><nav aria-label="Language"><a lang="zh-Hant" href="light-zh.html">繁體</a><a lang="zh-Hans" href="light-hans.html">简体</a></nav></header>
@@ -88,6 +97,11 @@
     <p>At 45°, each step keeps half. You get a quarter of the light that left the first filter. Start with unpolarized light before the whole stack and the first filter also halves it. That leaves one eighth of the original beam.</p>
     <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/84.36.html" rel="noreferrer">See the three real filters at UC Santa Barbara ↗</a>
   </details>
+  <div class="puzzle-link" hidden>
+    <button type="button" data-success="Link copied. Your answers stay here." data-manual="Select and copy this link.">Copy the puzzle link</button>
+    <span role="status"></span>
+    <input type="text" readonly hidden aria-label="Copy the puzzle link">
+  </div>
   <aside>
     <h2>From waves to photons</h2>
     <a href="https://www.youtube.com/watch?v=LBFBQr_xKEM&amp;t=3861s" rel="noreferrer">Watch Leonard Susskind at 1:04:21 ↗</a>

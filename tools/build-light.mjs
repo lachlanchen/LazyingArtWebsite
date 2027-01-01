@@ -1,3 +1,4 @@
+import { preview, puzzleLink } from './puzzle-preview.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {editions} from '../spin/light-copy.mjs';
@@ -19,9 +20,12 @@ function build(e) {
   ${editions.map(o=>`<link rel="alternate" hreflang="${o.locale}" href="${page(o)}">`).join('\n  ')}
   <meta property="og:title" content="${e.title}">
   <meta property="og:description" content="${e.intro}">
+  ${preview('light', e.locale)}
   <meta property="og:url" content="${page(e)}">
   <link rel="stylesheet" href="filters.css">
   <script type="module" src="polarizers.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
 <header><a href="/">LazyingArt</a><nav aria-label="${e.nav}">${editions.filter(o=>e!==o).map(o=>`<a lang="${o.locale}" href="${o.file}">${o.lang}</a>`).join('')}</nav></header>
@@ -51,6 +55,7 @@ function build(e) {
     <p>${e.p3}</p>
     <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/84.36.html" rel="noreferrer">${e.demo} ↗</a>
   </details>
+  ${puzzleLink(e.locale)}
   <aside>
     <h2>${e.chapter}</h2>
     <a href="https://www.youtube.com/watch?v=LBFBQr_xKEM&amp;t=3861s" rel="noreferrer">${e.video} ↗</a>

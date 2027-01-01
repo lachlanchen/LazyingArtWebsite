@@ -13,10 +13,19 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/kana-hans.html">
   <meta property="og:title" content="一件 T 恤，四個片假名">
   <meta property="og:description" content="「去 Lawson 買一件 T 恤。」這句日文裡，剛好藏著四個很像的片假名。你能填對幾個？">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/kana.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="シ、ン、ツ、ソ四個片假名，下方是「ロー□□」和「T□ャ□」的四個空格。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://lazying.art/listen/kana-zh.html">
   <link rel="stylesheet" href="kana.css">
   <link rel="icon" href="/logos/apps/clearpair-japanese.webp">
   <script type="module" src="kana-ui.mjs"></script>
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="/media/puzzles/link.mjs"></script>
 </head>
 <body>
   <header><a href="/">LazyingArt</a><nav aria-label="頁面語言"><a href="kana.html" lang="en">English</a><a href="kana-hans.html" lang="zh-Hans">简体</a></nav></header>
@@ -61,6 +70,11 @@
         <h2>用手指在空中寫一次</h2>
         <p>店名「ローソン」最後兩個字，長筆畫先往下、再往上。「Tシャツ」裡的兩個大字剛好反過來。小小的「ャ」和「シ」合起來念 sha。</p>
       </details>
+      <div class="puzzle-link" hidden>
+        <button type="button" data-success="已複製連結，答案留在這裡。" data-manual="請選取並複製下方連結。">複製題目連結</button>
+        <span role="status"></span>
+        <input type="text" readonly hidden aria-label="複製題目連結">
+      </div>
     </section>
     <section id="course" aria-labelledby="more">
       <img src="/logos/apps/clearpair-japanese.webp" width="62" height="62" alt="">
