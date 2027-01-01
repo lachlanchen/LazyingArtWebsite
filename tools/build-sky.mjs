@@ -138,9 +138,9 @@ function render(simple) {
   <aside>
     <h2>L &amp; N <small lang="en">For adults</small></h2>
     <p>${t('圖卡同網上遊戲免費。我哋整嘅 L &amp; N app 有更多詞對，仲可以錄低自己把聲，再播返嚟聽。','图卡和网页游戏免费。我们做的 L &amp; N 应用提供更多词对，还能录下自己的声音再播放。')}</p>
-    <p lang="en">The cards and game are free. We make L &amp; N for practising more word pairs and listening back to your voice. Paid downloads below show US prices.</p>
+    <p lang="en">The cards and game are free. We make L &amp; N for practising more word pairs and listening back to your voice. ${t('Paid downloads below show US prices.', 'US prices for both stores, plus the mainland China App Store price. Checked January 1, 2027.')}</p>
     <div class="buy">
-      <a href="https://apps.apple.com/app/id6808872450">L &amp; N <small>App Store · US$0.99</small></a>
+      <a href="https://apps.apple.com/app/id6808872450">L &amp; N ${t('<small>App Store · US$0.99</small>', '<small>App Store</small><small>中国大陆 ¥8</small><small>US$0.99</small>')}</a>
       <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro <small>Google Play · US$0.99</small></a>
     </div>
     <a href="https://play.google.com/store/apps/details?id=art.lazying.landn">${t('Android 免費版，另可在 app 內解鎖','Android 免费版，可在应用内解锁')}<small lang="en">Free Android edition · Optional in-app unlock ↗</small></a>

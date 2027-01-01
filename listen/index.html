@@ -28,6 +28,8 @@
       <p class="setup">Play a word and tap what you hear. Three turns.</p>
       <div id="playground" hidden
          data-start="en"
+         data-compare="Tap either word to hear it. Can you say both?"
+         data-hear-word="Play"
          data-prompt="You can play the same word again."
          data-play="Play one word"
          data-choose="Which did you hear?"
@@ -56,6 +58,7 @@
           <button type="button" disabled><strong></strong><small></small></button>
         </div>
         <p id="result" role="status" aria-atomic="true"></p>
+        <p id="compare-cue" hidden></p>
         <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>Open the word pairs below for individual audio clips.</p></noscript>

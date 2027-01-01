@@ -57,7 +57,7 @@ test('word samples preserve the published L & N audio exactly and need no record
  assert.doesNotMatch(js,/navigator|localStorage|sessionStorage|cookie|fetch\(|new XMLHttpRequest|https?:|getUserMedia|innerHTML/);
 });
 
-function game(key){
+function game(key, withCompare=true){
  const events={};
  const el = () => ({
    dataset:{}, hidden:false, classList:new Set(),
@@ -65,7 +65,8 @@ function game(key){
    querySelector(k){return this[k]||={};}, querySelectorAll(){return this.nodes;}
  });
  const ids=Object.fromEntries(['playground','intro','sound','next','hear','result','track','action','answers','pairs'].map(n=>[n,el()]));
- ids.playground.dataset={start:'en',error:'error',score:'score'};
+ if(withCompare) ids['compare-cue']=el();
+ ids.playground.dataset={start:'en',error:'error',score:'score',compare:'compare',hearWord:'Hear',listening:'Playing',replay:'Replay'};
  ids.answers.nodes=[el(),el()];
  for (const a of ids.answers.nodes) a.classList.remove=a.classList.delete.bind(a.classList);
  ids.pairs.nodes=['en','zh','yue'].map(pair=>Object.assign(el(),{dataset:{pair}}));
@@ -118,3 +119,87 @@ for (const [side,noise] of [[0,.28],[1,.83]]) {
    assert.ok(v.answers.nodes.every(b=>!b.disabled));
  });
 }
+
+test('mainland prices apply only to verified App Store downloads in Simplified Chinese',()=>{
+  for(const slug of ['hans','odd-hans','sky-hans']){
+    const html=read('listen/'+slug+'.html');
+    const priced=[...html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+      .filter(([,url,label]) => label.includes('¥'));
+    const ids=slug==='hans'?['6808872450','6819458905']:['6808872450'];
+    assert.deepEqual(priced.map(m=>m[1]),ids.map(id=>'https://apps.apple.com/app/id'+id));
+    for (const [,,label] of priced) {
+      assert.ok(label.includes('中国大陆 ¥8') && label.includes('US$0.99'));
+    }
+  }
+});
+
+for(const [lang,page] of frames) {
+  test(lang+' gives both answer buttons an audible purpose after scoring',()=>{
+    const html=read('listen/'+(page||'index.html'));
+    assert.match(html,/data-hear-word="[^"]+"/);
+    assert.match(html,/data-compare="[^"]+"/);
+    assert.ok(html.includes('id="compare-cue" hidden'));
+  });
+}
+
+for(const [i,pair] of [['en-light','en-night'],['zh-lan','zh-nan'],['yue-lei','yue-nei']].entries()){
+  test(pair[0]+' can alternate, replay a missed question and recover from preview errors without changing the score',()=>{
+    const f=game(.81), cue=f['compare-cue'];
+    f.pairs.nodes[i].click();
+    const [left,right]=f.answers.nodes;
+    assert.ok(cue.hidden);
+    f.hear.click();f.sound.onended();left.click();
+    assert.ok(!cue.hidden && !left.disabled && !right.disabled);
+    assert.equal(cue.textContent,'compare');
+    assert.match(left['aria-label'],/^Hear /);
+    const answer=f.result.textContent;
+    left.click();
+    assert.equal(f.sound.src,'words/'+pair[0]+'.mp3');
+    assert.equal(left['data-playing'],'');
+    const stale=f.sound.onended, err=f.sound.onerror;
+    right.click();
+    stale();err();
+    assert.equal(f.sound.src,'words/'+pair[1]+'.mp3');
+    assert.equal(left['data-playing'],undefined);
+    assert.equal(right['data-playing'],'');
+    f.sound.onerror();
+    assert.equal(right['data-playing'],undefined);
+    assert.equal(cue.textContent,'error');
+    left.click(); f.sound.onended();
+    assert.equal(cue.textContent,'compare');
+    f.hear.click();
+    assert.equal(f.sound.src,'words/'+pair[1]+'.mp3');
+    f.sound.onended();
+    assert.equal(f.result.textContent,answer);
+    assert.ok(right.classList.has('key'));
+    left.click(); const lost=f.sound.onerror;
+    f.next.click(); lost();
+    assert.ok(cue.hidden && left.disabled && right.disabled);
+    assert.equal(left['aria-label'],undefined);
+    assert.equal(left['data-playing'],undefined);
+    assert.equal(left['data-audio'],undefined);
+    for(let j=0;j<2;j++){
+      f.hear.click(); f.sound.onended(); right.click();
+      left.click(); right.click(); f.sound.onended();
+      if(!j)f.next.click();
+    }
+    assert.match(f.result.textContent,/score 2\/3$/);
+    left.click(); const old=f.sound.onended;
+    f.events.pagehide(); old();
+    assert.equal(left['data-playing'],undefined);
+    assert.equal(cue.textContent,'compare');
+    right.click();const outdated=f.sound.onerror;
+    f.pairs.nodes[(i+1)%3].click();outdated();
+    assert.ok(cue.hidden && left.disabled && right.disabled);
+    assert.equal(f.track.textContent,'1 / 3');
+  });
+}
+test('cached markup with no comparison field still runs the three original questions',()=>{
+ const f=game(.10,false);
+ for(let j=1;j<=3;j++){
+  f.hear.click();f.sound.onended();f.answers.nodes[0].click();
+  assert.ok(f.answers.nodes.every(b=>b.disabled));
+  if(j===3)assert.match(f.result.textContent,/score 3\/3$/);
+  f.next.click();
+ }
+});

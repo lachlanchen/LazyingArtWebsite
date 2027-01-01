@@ -28,6 +28,8 @@
       <p class="setup">撳一下，聽到邊個字就揀邊個。試三次。</p>
       <div id="playground" hidden
          data-start="yue"
+         data-compare="撳兩邊聽吓，再跟住讀一次。"
+         data-hear-word="聽"
          data-prompt="可以重聽同一個字。"
          data-play="播一個字"
          data-choose="聽到邊個？"
@@ -56,6 +58,7 @@
           <button type="button" disabled><strong></strong><small></small></button>
         </div>
         <p id="result" role="status" aria-atomic="true"></p>
+        <p id="compare-cue" hidden></p>
         <button type="button" id="next" hidden></button>
       </div>
       <noscript><p>展開下面的詞對，逐個聽。</p></noscript>

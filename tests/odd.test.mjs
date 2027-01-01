@@ -9,7 +9,7 @@ const read = f => readFileSync(new URL(f, root), 'utf8');
 const editions = [
   ['en','index','odd','US$0.99','US$0.99'],
   ['zh-Hant','zh','odd-zh','HK$8 · NT$30','HK$8 · NT$34'],
-  ['zh-Hans','hans','odd-hans','US$0.99 · S$0.98','US$0.99 · S$1.48']
+  ['zh-Hans','hans','odd-hans','中国大陆 ¥8 · US$0.99 · S$0.98','US$0.99 · S$1.48']
 ];
 
 test('the travel puzzle has three letters even after three misses', () => {
