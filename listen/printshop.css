@@ -1,0 +1,65 @@
+:root{color-scheme:light;--paper:#fffbec;--ink:#143943;--dark:#124e4d;--brick:#963925;--lime:#f4d871;--rule:#b5b89d;font:100%/1.44 system-ui,-apple-system,sans-serif;color:var(--ink);background:#efe9d6}
+*{box-sizing:border-box}
+body{margin:0}
+header,nav,.bill,footer,.choices,.list{display:flex;align-items:center}
+header,footer,.bill{justify-content:space-between;gap:.3rem;flex-wrap:wrap}
+header,main,footer{width:min(100% - 1.4rem,610px);margin:auto}
+header{padding:.5rem .2rem}
+a{color:var(--dark);font-weight:680;text-underline-offset:.24em}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header>a{letter-spacing:-.05em;font-size:1.12rem;font-weight:810}
+nav{gap:.8rem;font-size:.91rem}
+nav a[aria-current]{text-decoration:underline 2px var(--brick)}
+[hidden],figure:is([data-scene="0"],[data-scene="2"]) .winter,
+figure:is([data-scene="1"],[data-scene="3"]) .summer,
+figure:is([data-scene="0"],[data-scene="1"]) .palace,
+figure:is([data-scene="2"],[data-scene="3"]) .ball{display:none!important}
+:focus-visible,summary:focus-visible{outline:3px solid #09659c;outline-offset:3px}
+h1,h2,h3,p,figure,fieldset,dl,dd{margin:0}
+h1,h2,h3{font-family:Georgia,"Noto Serif CJK TC",serif;text-wrap:balance;line-height:1.21}
+h1{font-size:clamp(1.59rem,6.7vw,2.68rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.33rem,5vw,1.94rem)}
+h3{font-size:1.22rem}
+aside,section{border:1px solid var(--rule);background:var(--paper);border-radius:15px;padding:clamp(.82rem,4vw,1.45rem);margin:1rem 0;box-shadow:0 3px 0 #65542912}
+.intro{padding:0 .26rem}
+.intro p{margin-top:.33rem}
+#press{margin-top:.86rem;border-top:6px solid var(--dark)}
+.bill,.mark,legend{color:var(--brick);font-weight:760;font-size:.84rem;letter-spacing:.07em;text-transform:uppercase}
+.bill{margin-bottom:.23rem}
+#press h2{scroll-margin-top:3rem}
+#press h2:focus{outline:0}
+figure{padding-top:.72rem;--cold:none}
+figure:is([data-scene="1"],[data-scene="3"]){--cold:inline}
+.print{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid #1738462b;outline-offset:-1px}
+figcaption{text-align:center;font-size:.93rem;padding-top:.39rem}
+fieldset{padding:0;border:0;min-width:0}
+.switches,.stores,dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,3.6vw,1.5rem)}
+.switches{margin:.76rem 0 .68rem}
+legend{padding:0 0 .36rem}
+.choices{gap:.27rem}
+button,.free,.stores a{font:inherit;color:var(--ink);font-weight:750;text-align:center;border:1px solid #42716f;background:#fffdf4;border-radius:.57rem;min-height:48px;cursor:pointer}
+button[data-key]{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25;padding:.33rem .03rem}
+button[data-key] b,dt{font:700 clamp(1.85rem,7.5vw,2.4rem)/1.24 "Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif}
+button[data-key] small{font-size:.86rem;font-weight:520}
+button[aria-pressed=true],.stores a{background:var(--dark);color:var(--paper)}
+button[aria-pressed=true] small{color:#ffea8f;text-decoration:underline 2px;text-underline-offset:.15rem}
+.hint,.quiet,aside p,.learn>p{font-size:.95rem;color:#385158}
+.hint{padding:.34rem .1rem 0;text-align:center;line-height:1.65}
+.advance,.reset,.free,.stores a{width:100%;padding:.7rem .4rem;display:block;text-decoration:none}
+.advance,.free{color:#132f35;background:var(--lime);margin-top:.6rem}
+.reset{margin-top:.45rem;background:transparent}
+#sound{scroll-margin-top:1rem}
+.learn>p,aside p{margin:.45rem 0}
+dl{gap:.6rem;margin:.87rem 0}
+.list{gap:.55rem;padding:.6rem;border-radius:.5rem;background:#f1efde}
+dd{display:grid;font-weight:725;overflow-wrap:anywhere}
+dd span{font-size:.81rem;font-weight:550}
+hr{border:0;border-bottom:1px dashed var(--rule);margin:1.25rem 0}
+.stores{gap:.52rem;margin:.68rem 0}
+.stores a{display:flex;flex-direction:column;justify-content:space-between;font-size:.94rem}
+.stores span{color:#ffeb93}
+footer a{display:flex;min-height:48px;align-items:center}
+footer{padding:0 .24rem 2rem}
+.hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+@media(max-width:370px){header,footer,main{width:calc(100% - 1rem)}nav{gap:.54rem}nav a{font-size:.85rem}.list{flex-direction:column;text-align:center;gap:.1rem}.stores{grid-template-columns:1fr}.bill,legend{font-size:.77rem}.choices{gap:.2rem}}
+@media(forced-colors:active){button[aria-pressed=true]{border:4px double ButtonText}}

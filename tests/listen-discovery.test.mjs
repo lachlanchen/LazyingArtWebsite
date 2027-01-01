@@ -10,7 +10,7 @@ const directory = read('products/index.html');
 test('a dedicated listening exercise offers only its own iOS app in Safari', () => {
   for (const [topics, id] of [
     [['odd', 'swap', 'sky'], '6808872450'],
-    [['door', 'kana', 'postcard'], '6819458905']
+    [['door', 'kana', 'postcard', 'printshop'], '6819458905']
   ]) {
     for (const topic of topics) {
       for (const suffix of topic === 'sky' ? ['', '-hans'] : ['', '-hans', '-zh']) {

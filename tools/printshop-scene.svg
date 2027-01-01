@@ -1,0 +1,80 @@
+<svg class="print" viewBox="0 0 560 264" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <pattern id="rice" width="31" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-20)">
+      <path d="M10 21l-6-9m6 9 6-13m-6 13V4" stroke="#3b7154" stroke-width="2.6" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="snow" width="82" height="62" patternUnits="userSpaceOnUse">
+      <g fill="#fffcef"><circle cx="8" cy="12" r="2"/><circle cx="41" cy="41" r="3.5"/><circle cx="64" cy="5" r="1.6"/><circle cx="80" cy="57" r="2"/></g>
+    </pattern>
+    <pattern id="tiles" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M4 0v9" stroke="#68958b" stroke-width="2"/></pattern>
+    <pattern id="screens" width="9" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h9v12H0z" fill="#ffe3a0" stroke="#9a492f" stroke-width="1.7"/></pattern>
+    <pattern id="ink" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="3" cy="3" r="1" fill="#112f37" opacity=".14"/></pattern>
+    <path id="eave" d="M-125 0 Q-79 12 -62 -24 L62 -24 Q79 12 125 0 L109 14 Q0 26 -109 14Z"/>
+    <g id="roof" stroke="#153a41" stroke-linejoin="round" stroke-width="3">
+      <use href="#eave" fill="#1c4852"/><use href="#eave" fill="url(#tiles)"/>
+      <path d="M-125 0 Q-79 12 -62 -24 L62 -24 Q79 12 125 0" fill="none" stroke="#ffedbf" stroke-width="3"/>
+      <path d="M-112 13Q0 24 112 13L103 21Q0 33 -103 21Z" fill="#26796c"/>
+      <path d="M-105 18 Q0 29 105 18" stroke="#ffd68b" stroke-width="4" stroke-dasharray="4 6" fill="none"/>
+      <path d="M-73 -31q73 9 146 0" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="pillar">
+      <path d="M-6 0h12v68H-6z" fill="#c64a26" stroke="#84332b" stroke-width="2"/>
+      <path d="M-3 0v67" stroke="#fa985b" stroke-width="2"/>
+      <path d="M-10 -3h20v12H-10z" fill="#135357"/><path d="M-9 64H9v7H-9Z" fill="#493c33"/>
+    </g>
+    <g id="pine" stroke="#20434a" stroke-width="5">
+      <path d="M0 192q-7 -35 -4 -69l-19 -9m20 47 20 -20" fill="none"/>
+      <path d="M-33 126q13 -26 22 -32q13 1 31 25q-27 10 -53 7M-12 149q10 -14 25 -24q16 3 28 22q-27 7 -53 2" fill="#267065"/>
+      <path style="display:var(--cold)" d="M-34 122q22 -24 26 -23q12 6 25 18m-20 27q20 -23 23 -15l14 12" fill="none" stroke="#f8fff7" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="560" height="264" fill="#f6d597"/>
+  <rect width="560" height="264" class="winter" fill="#87bac6"/>
+  <circle cx="437" cy="69" r="45" fill="#ed582d"/>
+  <g fill="none" stroke="#fff6d8" stroke-width="4" stroke-linecap="round">
+    <path d="M26 70h102M64 59h44M362 79h89M85 98h90M459 42h21"/>
+  </g>
+  <path d="M0 111L68 72L173 139L247 67L337 128L392 103L441 134L523 65L560 86V211H0Z" fill="#6c9690"/>
+  <path d="M0 163L98 115L168 144L251 102L377 150L436 132L508 99L560 126V223H0" fill="#346d67"/>
+  <path class="winter" fill="#f5f9ed" d="M30 94L68 72L104 95L72 86L68 91L55 86ZM475 104L523 65L560 86L530 81L520 89L513 83Z"/>
+  <path d="M0 192Q114 145 280 175Q443 135 560 178V212H0" fill="#204852"/>
+  <use href="#pine" transform="translate(48 0)"/><use href="#pine" transform="translate(514 2) scale(-1 1)"/>
+  <g class="summer">
+    <path d="M0 174Q144 158 294 177T560 166V264H0Z" fill="#dbd365"/>
+    <path d="M0 197L560 175M0 214L560 273M0 255L560 215" stroke="#386b4d" stroke-width="8"/>
+    <path d="M0 202L560 180M0 219L560 278M0 260L560 220" stroke="#ffedab" stroke-width="3"/>
+    <path d="M0 178Q140 164 277 184Q377 175 560 169V264H0Z" fill="url(#rice)"/>
+  </g>
+  <g class="winter">
+    <path d="M0 166Q105 168 231 184T560 162V264H0Z" fill="#bedfe0"/>
+    <path d="M0 204Q73 185 193 207T560 185V264H0" fill="#fffae7"/>
+    <path d="M0 249Q178 195 357 236T560 225" fill="none" stroke="#a6d2d8" stroke-width="6"/>
+  </g>
+  <g class="palace">
+    <path d="M147 186H413L428 204H132Z" fill="#2d454a"/>
+    <path d="M166 181H394L401 193H159Z" fill="#f8e2b0"/>
+    <path d="M175 116H385V185H175Z" fill="#9d4027"/>
+    <path d="M189 129H371V184H189Z" fill="url(#screens)"/>
+    <path d="M266 135H294V185H266Z" fill="#133b42"/>
+    <path d="M202 77H358V115H202Z" fill="#91332c"/>
+    <path d="M216 81H344V108H216Z" fill="url(#screens)"/>
+    <path d="M202 82h156v10H202z" fill="#286157"/>
+    <use href="#roof" transform="translate(280 67)scale(.82)"/>
+    <path d="M268 42L280 28L292 42" fill="#17424a"/>
+    <use href="#pillar" x="181" y="116"/><use href="#pillar" x="230" y="116"/><use href="#pillar" x="262" y="116"/>
+    <use href="#pillar" x="298" y="116"/><use href="#pillar" x="330" y="116"/><use href="#pillar" x="379" y="116"/>
+    <use href="#roof" transform="translate(280 104)scale(1.18 1.05)"/>
+    <path d="M260 185h40l22 25H238z" fill="#e5d2a9"/><path d="M253 190h54m-61 8h68m-75 9h82" stroke="#684d3e" stroke-width="4"/>
+  </g>
+  <g class="ball">
+    <ellipse cx="290" cy="211" rx="88" ry="12" fill="#102f3c" opacity=".35"/>
+    <g transform="translate(278 131)rotate(-18)">
+      <circle r="77" fill="#ed672f" stroke="#193e42" stroke-width="6"/>
+      <path d="M-67 33Q5 74 66 -40A77 77 0 0 1 -67 33Z" fill="#bd3a26"/>
+      <path d="M-61 -29Q-42 -61 0 -64" fill="none" stroke="#ffb34f" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0 -77V77M-77 0H77M-45 -62Q5 0 -45 62M45 -62Q-5 0 45 62" fill="none" stroke="#193e42" stroke-width="4.5"/>
+    </g>
+  </g>
+  <path class="winter" fill="url(#snow)" d="M0 0H560V264H0Z"/>
+  <path fill="url(#ink)" d="M0 0H560V264H0Z"/>
+</svg>
