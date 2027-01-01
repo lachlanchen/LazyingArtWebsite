@@ -6,7 +6,8 @@ export const en = {
   line:'Did the AI draft save time?',
   hook:'The draft says six mugs. The box holds two. Stop the clock when you’d put the listing in front of a buyer.',
   preview:'Example', toPairs:'View the four pairs', toMemo:'Use these totals in a note', sample:'Try four fictional pairs', back:'Back to my sheet', sampleNote:'Fictional example',
-  private:'Times and labels stay in this tab. Download your CSV before closing, reloading or changing languages.',
+  private:'This tab keeps your work until you reload or close it. Save a CSV to finish later. Reopen it here in a blank sheet. Your file stays on your device.',
+  resume:'Reopen a saved CSV', loaded:'Sheet restored. Save a new CSV after your next edit.', occupied:'Your entries are safe. Start on a blank sheet to reopen a CSV.', wrong:'Choose listing-times.csv from your own sheet. The example and other CSV formats won’t open here.',
   guide:'How to compare fairly',
   rules:[
     'Pair two different listings of similar difficulty. Flip a coin to assign one to AI. Write the other by hand. Alternate which method goes first.',
@@ -49,7 +50,8 @@ export const hant = {
   line:'用 AI 起稿，真的快了嗎？',
   hook:'文案寫一盒六個杯，打開卻只有兩個。等你敢把商品頁給客人看，再按停錶。',
   preview:'虛構例子', toPairs:'查看四組例子', toMemo:'把統計寫進筆記', sample:'試看四組虛構例子', back:'回到我的紀錄', sampleNote:'虛構數據',
-  private:'只填時間和分類。資料暫存在這個分頁，關閉、重新載入或切換語言前請先下載 CSV。',
+  private:'關閉或重新載入分頁前，請先下載 CSV。下次打開空白工作表，就可以讀取檔案繼續填寫。檔案只會在你的裝置上讀取。',
+  resume:'讀取已儲存的 CSV', loaded:'已載入紀錄。修改後請再下載一份 CSV。', occupied:'已保留目前的紀錄。請在空白工作表讀取 CSV。', wrong:'請選擇從自己的工作表下載的 listing-times.csv 原檔。範例和改過格式的檔案無法載入。',
   guide:'怎樣比才公平？',
   rules:[
     '挑兩件不同、難度相近的商品做一組。擲硬幣決定哪件由 AI 起稿，另一件自己寫。下一組換另一種方法先做。',
@@ -85,7 +87,8 @@ export const hans = {
   line:'用 AI 起稿，真的快了吗？',
   hook:'文案写一盒六个杯子，打开却只有两个。等你敢把商品页给顾客看，再停表。',
   preview:'虚构例子', toPairs:'查看四组例子', toMemo:'把统计写进笔记', sample:'看看四组虚构例子', back:'回到我的记录', sampleNote:'虚构数据',
-  private:'只填时间和分类。数据暂存在这个标签页里，关闭、刷新或切换语言前请先下载 CSV。',
+  private:'关闭或刷新标签页前，请先下载 CSV。下次打开空白工作表，就可以读取文件接着填。文件只在你的设备上读取。',
+  resume:'打开已保存的 CSV', loaded:'已载入记录。修改后请再下载一份 CSV。', occupied:'当前记录已保留。请在空白工作表打开 CSV。', wrong:'请选择从自己的工作表下载的 listing-times.csv 原文件。示例和改过格式的文件无法载入。',
   guide:'怎么比才公平？',
   rules:[
     '挑两件不同、难度相近的商品做一组。抛硬币决定哪件由 AI 起稿，另一件自己写。下一组换另一种方法先做。',

@@ -49,6 +49,9 @@ button[disabled]{opacity:.6;cursor:default}
 .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr);gap:32px;align-items:start}
 small{font-size:.86rem;color:var(--grey);display:block;line-height:1.46;margin-top:10px}
 .warning{max-width:62ch}
+#resume{font-size:.86rem;margin-top:3px;min-height:40px;border:0;padding:0 4px;text-decoration:underline;background:none}
+#resume:hover:not([disabled]){background:var(--amber)}
+#restored:empty{margin:0}
 .example #sheet-name{padding:7px;background:#ffedb6;border-radius:6px;font-size:1rem}
 .start{flex-wrap:nowrap}
 .paper{background:var(--chalk);border:1px solid var(--line);border-radius:14px;margin-top:15px}
@@ -139,7 +142,9 @@ footer{padding:25px 0 50px}
  <noscript><p>Print the blank worksheet and add up ready pairs by hand. Turn on JavaScript for totals and CSV.</p></noscript>
  <div class="work"><div class="sheet" id="sheet">
   <div class="start"><h2 id="sheet-name">Your sheet</h2><button id="sample" class="live">Try four fictional pairs</button></div>
-  <small class="warning">Times and labels stay in this tab. Download your CSV before closing, reloading or changing languages.</small>
+  <small class="warning">This tab keeps your work until you reload or close it. Save a CSV to finish later. Reopen it here in a blank sheet. Your file stays on your device.</small>
+  <button class="live" id="resume" type="button">Reopen a saved CSV</button>
+  <small id="restored" role="status" class="warning"></small>
   <div class="paper"><section tabindex="-1" data-pair="1"><h3>Pair 1 <span class="flag"></span></h3><div class="fields"><b>By hand</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="Pair 1 By hand minutes" placeholder="0"><span>min</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="Pair 1 By hand seconds" placeholder="0"><span>sec</span></label></div>
       <select autocomplete="off" aria-label="Pair 1 By hand Outcome"><option value="">Select an outcome</option><option value="clean">No edit</option><option value="wording">Wording</option><option value="removed">Claim removed</option><option value="corrected">Fact corrected</option><option value="open">Waiting for proof</option></select>
       <p class="invalid" id="err-1-0" hidden>Use 0–599 min and 0–59 sec. Enter at least one second.</p></div><div class="fields"><b>AI draft</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="Pair 1 AI draft minutes" placeholder="0"><span>min</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="Pair 1 AI draft seconds" placeholder="0"><span>sec</span></label></div>
@@ -218,10 +223,11 @@ footer{padding:25px 0 50px}
  </section>
  <footer><a target="_blank" rel="noopener noreferrer" href="https://lazying.art/check-the-draft/">Try five short email edits →</a></footer>
 </main>
+<input id="saved" type="file" accept=".csv,text/csv" hidden>
 <script>
 (()=>{
 'use strict';
-const words={"sample":"Try four fictional pairs","preview":"Example","back":"Back to my sheet","sampleNote":"Fictional example","current":"Your sheet","names":["By hand","AI draft"],"count":"Pairs ready","sums":"Total time across ready pairs","totals":"All logged listings","scope":"Time includes only pairs where both listings are ready. The table counts every listing with a time and outcome. Cut means you removed an unsupported claim. Fixed means the source gave you the right fact. Each listing gets one label.","checked":"Logged","removed":"Cut","corrections":"Fixed","pending":"Waiting","faster":"Less time with AI","slower":"More time with AI","parity":"Same total time","start":"Enter one pair to compare.","partial":"Finish both rows to compare.","wait":"Waiting for proof","counted":"Included","left":"Rows to finish","prompt":"For the next ten listings, what should I check before publishing? Give me a short checklist for quantities, included accessories and shipping promises. Leave unknowns as questions. Ask me for evidence before treating a claim as confirmed.","wall":"min/sec","copied":"Copied. Paste into a note you choose.","fallback":"Select the text below to copy it."};
+const words={"sample":"Try four fictional pairs","preview":"Example","back":"Back to my sheet","sampleNote":"Fictional example","current":"Your sheet","names":["By hand","AI draft"],"count":"Pairs ready","sums":"Total time across ready pairs","totals":"All logged listings","scope":"Time includes only pairs where both listings are ready. The table counts every listing with a time and outcome. Cut means you removed an unsupported claim. Fixed means the source gave you the right fact. Each listing gets one label.","checked":"Logged","removed":"Cut","corrections":"Fixed","pending":"Waiting","faster":"Less time with AI","slower":"More time with AI","parity":"Same total time","start":"Enter one pair to compare.","partial":"Finish both rows to compare.","wait":"Waiting for proof","counted":"Included","left":"Rows to finish","prompt":"For the next ten listings, what should I check before publishing? Give me a short checklist for quantities, included accessories and shipping promises. Leave unknowns as questions. Ask me for evidence before treating a claim as confirmed.","wall":"min/sec","copied":"Copied. Paste into a note you choose.","fallback":"Select the text below to copy it.","wrong":"Choose listing-times.csv from your own sheet. The example and other CSV formats won’t open here.","occupied":"Your entries are safe. Start on a blank sheet to reopen a CSV.","loaded":"Sheet restored. Save a new CSV after your next edit."};
 // Pairs are [manual, AI-assisted]. The outcome is the highest applicable
 // severity. Rows retain times for waiting listings even though they're not ready.
 const classes = ['clean', 'wording', 'removed', 'corrected', 'open'];
@@ -280,6 +286,28 @@ function csv(result, demo) {
   }));
   return rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
 }
+
+// Only reopen this worksheet's personal export. Rebuilding the CSV checks
+// order, duplicate rows, the header and every timed_comparison flag.
+function reopen(raw) {
+  if (typeof raw!=='string' || raw.length>2048) return null;
+  const text=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'');
+  const rows=text.split('\n');
+  if (rows.length<2 || rows.length>21) return null;
+  const pairs=Array.from({length:10},()=>[ ['','',''], ['','',''] ]);
+  let count=0;
+  for (const line of rows.slice(1)) {
+    const [type,no,method,secs,outcome]=line.split(',');
+    const index=['by hand','AI draft'].indexOf(method);
+    if (type!=='personal' || !/^(?:[1-9]|10)$/.test(no) || index<0 ||
+        !/^[1-9]\d{0,4}$/.test(secs) || Number(secs)>35999 ||
+        !classes.includes(outcome)) return null;
+    pairs[Number(no)-1][index]=[...clock(Number(secs)).split(':'),outcome];
+    count=Math.max(count,Number(no));
+  }
+  const restored=pairs.slice(0,count);
+  return csv(measure(restored),false).replace(/\r\n/g,'\n') === text+'\n' ? restored : null;
+}
 const $ = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const panels = all('[data-pair]');
@@ -287,6 +315,12 @@ const fields = panels.map(panel=>Array.from(panel.querySelectorAll('.fields'),ro
 let limit = 1, preview=false, backup=[];
 function values(){
   return fields.map(pair=>pair.map(row=>row.map(el=>el.value)));
+}
+function fillSheet(state){
+  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+}
+function emptySheet(){
+  return !preview && fields.every(pair=>pair.every(row=>row.every(el=>el.value==='')));
 }
 function render() {
   const active = preview?example.length:limit;
@@ -310,6 +344,7 @@ function render() {
   }
   $('#partial').textContent = incomplete?words.left+' · '+incomplete:'';
   $('#export').disabled = !logged || incomplete>0;
+  $('#resume').disabled = !emptySheet();
   $('#add').hidden = $('#more').hidden = preview || active===panels.length;
   for (const [i,panel] of panels.entries()) {
     panel.classList.toggle('later',i>=active);
@@ -360,15 +395,40 @@ $('#more').onclick=()=>{if(!preview&&limit<10)renderMore(10);};
 $('#sample').onclick=()=>{
   if (!preview) backup=values();
   preview=!preview;
-  const state=preview?example:backup;
-  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+  $('#restored').textContent='';
+  fillSheet(preview?example:backup);
   render();
   if(preview && window.matchMedia('(max-width:720px)').matches)jump($('#summary'));
   if(!preview)jump($('#sample'));
 };
 $('#return').onclick=()=>{ if(preview)$('#sample').click(); };
-$('#sheet').addEventListener('input',render);
-$('#sheet').addEventListener('change',render);
+function updateSheet(){
+  $('#restored').textContent='';
+  render();
+}
+$('#sheet').addEventListener('input',updateSheet);
+$('#sheet').addEventListener('change',updateSheet);
+const saved=$('#saved');
+$('#resume').onclick=()=>{if(emptySheet())saved.click();};
+saved.onchange=async()=>{
+  const file=saved.files[0];
+  saved.value='';
+  if(!file)return;
+  const status=$('#restored');
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  let rows=null;
+  try {
+    if(file.size<=2048)rows=reopen(await file.text());
+  } catch { /* Unreadable files leave the sheet untouched. */ }
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  if(!rows){status.textContent=words.wrong;return;}
+  limit=Math.max(limit,rows.length);
+  fillSheet(rows);
+  render();
+  status.textContent=words.loaded;
+  const pending=rows.findIndex(pair=>pair.some(row=>row[2]==='open'));
+  jump(panels[Math.max(0,pending)]);
+};
 $('#export').onclick=()=>{
   const result=render();
   if ($('#export').disabled)return;

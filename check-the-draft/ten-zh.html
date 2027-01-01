@@ -49,6 +49,9 @@ button[disabled]{opacity:.6;cursor:default}
 .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr);gap:32px;align-items:start}
 small{font-size:.86rem;color:var(--grey);display:block;line-height:1.46;margin-top:10px}
 .warning{max-width:62ch}
+#resume{font-size:.86rem;margin-top:3px;min-height:40px;border:0;padding:0 4px;text-decoration:underline;background:none}
+#resume:hover:not([disabled]){background:var(--amber)}
+#restored:empty{margin:0}
 .example #sheet-name{padding:7px;background:#ffedb6;border-radius:6px;font-size:1rem}
 .start{flex-wrap:nowrap}
 .paper{background:var(--chalk);border:1px solid var(--line);border-radius:14px;margin-top:15px}
@@ -139,7 +142,9 @@ footer{padding:25px 0 50px}
  <noscript><p>可列印空白工作表，手動加總可比較的組別。自動計算和 CSV 需啟用 JavaScript。</p></noscript>
  <div class="work"><div class="sheet" id="sheet">
   <div class="start"><h2 id="sheet-name">我的紀錄</h2><button id="sample" class="live">試看四組虛構例子</button></div>
-  <small class="warning">只填時間和分類。資料暫存在這個分頁，關閉、重新載入或切換語言前請先下載 CSV。</small>
+  <small class="warning">關閉或重新載入分頁前，請先下載 CSV。下次打開空白工作表，就可以讀取檔案繼續填寫。檔案只會在你的裝置上讀取。</small>
+  <button class="live" id="resume" type="button">讀取已儲存的 CSV</button>
+  <small id="restored" role="status" class="warning"></small>
   <div class="paper"><section tabindex="-1" data-pair="1"><h3>第 1 組 <span class="flag"></span></h3><div class="fields"><b>自己寫</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="第 1 組 自己寫 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-0" aria-label="第 1 組 自己寫 秒" placeholder="0"><span>秒</span></label></div>
       <select autocomplete="off" aria-label="第 1 組 自己寫 結果"><option value="">選擇結果</option><option value="clean">無修改</option><option value="wording">只改字句</option><option value="removed">刪去無據說法</option><option value="corrected">更正事實</option><option value="open">待核實</option></select>
       <p class="invalid" id="err-1-0" hidden>請填 0 至 599 分及 0 至 59 秒，合計至少一秒。</p></div><div class="fields"><b>AI 起稿</b><div class="clock"><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="第 1 組 AI 起稿 分" placeholder="0"><span>分</span></label><label><input inputmode="numeric" type="text" autocomplete="off" aria-describedby="err-1-1" aria-label="第 1 組 AI 起稿 秒" placeholder="0"><span>秒</span></label></div>
@@ -218,10 +223,11 @@ footer{padding:25px 0 50px}
  </section>
  <footer><a target="_blank" rel="noopener noreferrer" href="https://lazying.art/check-the-draft/zh.html">試改五封短電郵 →</a></footer>
 </main>
+<input id="saved" type="file" accept=".csv,text/csv" hidden>
 <script>
 (()=>{
 'use strict';
-const words={"sample":"試看四組虛構例子","preview":"虛構例子","back":"回到我的紀錄","sampleNote":"虛構數據","current":"我的紀錄","names":["自己寫","AI 起稿"],"count":"可比較的組數","sums":"雙方都可上架的組別 · 總用時","totals":"所有已記錄的商品","scope":"時間只計兩篇都可上架的組別。下表計入全部已記錄的商品。「刪除」指刪去無據說法，「更正」指按資料修正事實。每篇只選一類。","checked":"已記錄","removed":"刪除","corrections":"更正","pending":"待核實","faster":"用 AI 省下","slower":"用 AI 多花","parity":"總用時相同","start":"填完一組就能比較。","partial":"填妥兩行便可比較。","wait":"待核實","counted":"已計時","left":"未填妥的行數","prompt":"下一批有十篇商品介紹，上架前要查甚麼？請為數量、隨附配件及出貨承諾列一張簡短的核對清單。未確定的地方保留為問題，等我提供證據再確認。","wall":"分／秒","copied":"已複製，可以自行貼到筆記。","fallback":"選取下方文字即可複製。"};
+const words={"sample":"試看四組虛構例子","preview":"虛構例子","back":"回到我的紀錄","sampleNote":"虛構數據","current":"我的紀錄","names":["自己寫","AI 起稿"],"count":"可比較的組數","sums":"雙方都可上架的組別 · 總用時","totals":"所有已記錄的商品","scope":"時間只計兩篇都可上架的組別。下表計入全部已記錄的商品。「刪除」指刪去無據說法，「更正」指按資料修正事實。每篇只選一類。","checked":"已記錄","removed":"刪除","corrections":"更正","pending":"待核實","faster":"用 AI 省下","slower":"用 AI 多花","parity":"總用時相同","start":"填完一組就能比較。","partial":"填妥兩行便可比較。","wait":"待核實","counted":"已計時","left":"未填妥的行數","prompt":"下一批有十篇商品介紹，上架前要查甚麼？請為數量、隨附配件及出貨承諾列一張簡短的核對清單。未確定的地方保留為問題，等我提供證據再確認。","wall":"分／秒","copied":"已複製，可以自行貼到筆記。","fallback":"選取下方文字即可複製。","wrong":"請選擇從自己的工作表下載的 listing-times.csv 原檔。範例和改過格式的檔案無法載入。","occupied":"已保留目前的紀錄。請在空白工作表讀取 CSV。","loaded":"已載入紀錄。修改後請再下載一份 CSV。"};
 // Pairs are [manual, AI-assisted]. The outcome is the highest applicable
 // severity. Rows retain times for waiting listings even though they're not ready.
 const classes = ['clean', 'wording', 'removed', 'corrected', 'open'];
@@ -280,6 +286,28 @@ function csv(result, demo) {
   }));
   return rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
 }
+
+// Only reopen this worksheet's personal export. Rebuilding the CSV checks
+// order, duplicate rows, the header and every timed_comparison flag.
+function reopen(raw) {
+  if (typeof raw!=='string' || raw.length>2048) return null;
+  const text=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'');
+  const rows=text.split('\n');
+  if (rows.length<2 || rows.length>21) return null;
+  const pairs=Array.from({length:10},()=>[ ['','',''], ['','',''] ]);
+  let count=0;
+  for (const line of rows.slice(1)) {
+    const [type,no,method,secs,outcome]=line.split(',');
+    const index=['by hand','AI draft'].indexOf(method);
+    if (type!=='personal' || !/^(?:[1-9]|10)$/.test(no) || index<0 ||
+        !/^[1-9]\d{0,4}$/.test(secs) || Number(secs)>35999 ||
+        !classes.includes(outcome)) return null;
+    pairs[Number(no)-1][index]=[...clock(Number(secs)).split(':'),outcome];
+    count=Math.max(count,Number(no));
+  }
+  const restored=pairs.slice(0,count);
+  return csv(measure(restored),false).replace(/\r\n/g,'\n') === text+'\n' ? restored : null;
+}
 const $ = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const panels = all('[data-pair]');
@@ -287,6 +315,12 @@ const fields = panels.map(panel=>Array.from(panel.querySelectorAll('.fields'),ro
 let limit = 1, preview=false, backup=[];
 function values(){
   return fields.map(pair=>pair.map(row=>row.map(el=>el.value)));
+}
+function fillSheet(state){
+  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+}
+function emptySheet(){
+  return !preview && fields.every(pair=>pair.every(row=>row.every(el=>el.value==='')));
 }
 function render() {
   const active = preview?example.length:limit;
@@ -310,6 +344,7 @@ function render() {
   }
   $('#partial').textContent = incomplete?words.left+' · '+incomplete:'';
   $('#export').disabled = !logged || incomplete>0;
+  $('#resume').disabled = !emptySheet();
   $('#add').hidden = $('#more').hidden = preview || active===panels.length;
   for (const [i,panel] of panels.entries()) {
     panel.classList.toggle('later',i>=active);
@@ -360,15 +395,40 @@ $('#more').onclick=()=>{if(!preview&&limit<10)renderMore(10);};
 $('#sample').onclick=()=>{
   if (!preview) backup=values();
   preview=!preview;
-  const state=preview?example:backup;
-  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+  $('#restored').textContent='';
+  fillSheet(preview?example:backup);
   render();
   if(preview && window.matchMedia('(max-width:720px)').matches)jump($('#summary'));
   if(!preview)jump($('#sample'));
 };
 $('#return').onclick=()=>{ if(preview)$('#sample').click(); };
-$('#sheet').addEventListener('input',render);
-$('#sheet').addEventListener('change',render);
+function updateSheet(){
+  $('#restored').textContent='';
+  render();
+}
+$('#sheet').addEventListener('input',updateSheet);
+$('#sheet').addEventListener('change',updateSheet);
+const saved=$('#saved');
+$('#resume').onclick=()=>{if(emptySheet())saved.click();};
+saved.onchange=async()=>{
+  const file=saved.files[0];
+  saved.value='';
+  if(!file)return;
+  const status=$('#restored');
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  let rows=null;
+  try {
+    if(file.size<=2048)rows=reopen(await file.text());
+  } catch { /* Unreadable files leave the sheet untouched. */ }
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  if(!rows){status.textContent=words.wrong;return;}
+  limit=Math.max(limit,rows.length);
+  fillSheet(rows);
+  render();
+  status.textContent=words.loaded;
+  const pending=rows.findIndex(pair=>pair.some(row=>row[2]==='open'));
+  jump(panels[Math.max(0,pending)]);
+};
 $('#export').onclick=()=>{
   const result=render();
   if ($('#export').disabled)return;

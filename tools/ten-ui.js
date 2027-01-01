@@ -6,6 +6,12 @@ let limit = 1, preview=false, backup=[];
 function values(){
   return fields.map(pair=>pair.map(row=>row.map(el=>el.value)));
 }
+function fillSheet(state){
+  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+}
+function emptySheet(){
+  return !preview && fields.every(pair=>pair.every(row=>row.every(el=>el.value==='')));
+}
 function render() {
   const active = preview?example.length:limit;
   const result = measure(values());
@@ -28,6 +34,7 @@ function render() {
   }
   $('#partial').textContent = incomplete?words.left+' · '+incomplete:'';
   $('#export').disabled = !logged || incomplete>0;
+  $('#resume').disabled = !emptySheet();
   $('#add').hidden = $('#more').hidden = preview || active===panels.length;
   for (const [i,panel] of panels.entries()) {
     panel.classList.toggle('later',i>=active);
@@ -78,15 +85,40 @@ $('#more').onclick=()=>{if(!preview&&limit<10)renderMore(10);};
 $('#sample').onclick=()=>{
   if (!preview) backup=values();
   preview=!preview;
-  const state=preview?example:backup;
-  fields.forEach((pair,i)=>pair.forEach((row,j)=>row.forEach((el,k)=>{el.value=state[i]?.[j]?.[k]??'';})));
+  $('#restored').textContent='';
+  fillSheet(preview?example:backup);
   render();
   if(preview && window.matchMedia('(max-width:720px)').matches)jump($('#summary'));
   if(!preview)jump($('#sample'));
 };
 $('#return').onclick=()=>{ if(preview)$('#sample').click(); };
-$('#sheet').addEventListener('input',render);
-$('#sheet').addEventListener('change',render);
+function updateSheet(){
+  $('#restored').textContent='';
+  render();
+}
+$('#sheet').addEventListener('input',updateSheet);
+$('#sheet').addEventListener('change',updateSheet);
+const saved=$('#saved');
+$('#resume').onclick=()=>{if(emptySheet())saved.click();};
+saved.onchange=async()=>{
+  const file=saved.files[0];
+  saved.value='';
+  if(!file)return;
+  const status=$('#restored');
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  let rows=null;
+  try {
+    if(file.size<=2048)rows=reopen(await file.text());
+  } catch { /* Unreadable files leave the sheet untouched. */ }
+  if(!emptySheet()){status.textContent=words.occupied;return;}
+  if(!rows){status.textContent=words.wrong;return;}
+  limit=Math.max(limit,rows.length);
+  fillSheet(rows);
+  render();
+  status.textContent=words.loaded;
+  const pending=rows.findIndex(pair=>pair.some(row=>row[2]==='open'));
+  jump(panels[Math.max(0,pending)]);
+};
 $('#export').onclick=()=>{
   const result=render();
   if ($('#export').disabled)return;

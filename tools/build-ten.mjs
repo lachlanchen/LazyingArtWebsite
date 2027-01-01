@@ -25,7 +25,7 @@ function render(w){
  const graphic=(name,j)=>`<div class="bar"><span>${name}</span><i><s id="bar${j}"></s></i><b id="time${j}">—</b></div>`;
  const count=(name,j)=>`<tr><th scope="row">${name}</th><td id="logged${j}">—</td><td id="removed${j}">—</td><td id="facts${j}">—</td><td id="open${j}">—</td></tr>`;
  const uiKeys=['sample','preview','back','sampleNote','current','names','count','sums','totals','scope','checked','removed','corrections','pending','faster','slower','parity','start','partial','wait','counted','left','prompt','wall','copied','fallback'];
- const ui=Object.fromEntries(uiKeys.map(k=>[k,w[k]]));
+ const ui=Object.fromEntries([...uiKeys,'wrong','occupied','loaded'].map(k=>[k,w[k]]));
  return `<!doctype html>
 <html lang="${w.lang}">
 <head>
@@ -59,6 +59,8 @@ ${file('ten.css')}
  <div class="work"><div class="sheet" id="sheet">
   <div class="start"><h2 id="sheet-name">${w.current}</h2><button id="sample" class="live">${w.sample}</button></div>
   <small class="warning">${w.private}</small>
+  <button class="live" id="resume" type="button">${w.resume}</button>
+  <small id="restored" role="status" class="warning"></small>
   <div class="paper">${Array.from({length:10},(_,n)=>pair(n+1)).join('\n  ')}</div>
   <div class="tools live">
    <button class="solid" id="add">${w.next} +</button><button id="more">${w.more}</button><a href="#summary">${w.toSummary} ↓</a>
@@ -88,6 +90,7 @@ ${file('ten.css')}
  </section>
  <footer><a ${dest} href="https://lazying.art/check-the-draft/${w.quiz==='./'?'':w.quiz}">${w.lesson} →</a></footer>
 </main>
+<input id="saved" type="file" accept=".csv,text/csv" hidden>
 <script>
 (()=>{
 'use strict';

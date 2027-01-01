@@ -56,3 +56,25 @@ export function csv(result, demo) {
   }));
   return rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
 }
+
+// Only reopen this worksheet's personal export. Rebuilding the CSV checks
+// order, duplicate rows, the header and every timed_comparison flag.
+export function reopen(raw) {
+  if (typeof raw!=='string' || raw.length>2048) return null;
+  const text=raw.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'');
+  const rows=text.split('\n');
+  if (rows.length<2 || rows.length>21) return null;
+  const pairs=Array.from({length:10},()=>[ ['','',''], ['','',''] ]);
+  let count=0;
+  for (const line of rows.slice(1)) {
+    const [type,no,method,secs,outcome]=line.split(',');
+    const index=['by hand','AI draft'].indexOf(method);
+    if (type!=='personal' || !/^(?:[1-9]|10)$/.test(no) || index<0 ||
+        !/^[1-9]\d{0,4}$/.test(secs) || Number(secs)>35999 ||
+        !classes.includes(outcome)) return null;
+    pairs[Number(no)-1][index]=[...clock(Number(secs)).split(':'),outcome];
+    count=Math.max(count,Number(no));
+  }
+  const restored=pairs.slice(0,count);
+  return csv(measure(restored),false).replace(/\r\n/g,'\n') === text+'\n' ? restored : null;
+}

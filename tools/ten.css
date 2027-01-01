@@ -31,6 +31,9 @@ button[disabled]{opacity:.6;cursor:default}
 .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(342px,1fr);gap:32px;align-items:start}
 small{font-size:.86rem;color:var(--grey);display:block;line-height:1.46;margin-top:10px}
 .warning{max-width:62ch}
+#resume{font-size:.86rem;margin-top:3px;min-height:40px;border:0;padding:0 4px;text-decoration:underline;background:none}
+#resume:hover:not([disabled]){background:var(--amber)}
+#restored:empty{margin:0}
 .example #sheet-name{padding:7px;background:#ffedb6;border-radius:6px;font-size:1rem}
 .start{flex-wrap:nowrap}
 .paper{background:var(--chalk);border:1px solid var(--line);border-radius:14px;margin-top:15px}
