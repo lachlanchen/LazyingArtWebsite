@@ -6,7 +6,7 @@ import test from 'node:test';
 const load = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const home = load('index.html');
 
-test('both profile exercises work before JS, before the app shelf and in each menu language', () => {
+test('the listening trial and cart experiment work before JS, before the app shelf and in each menu language', () => {
   const block = home.split('<div class="quick-trials">')[1].split('</div>')[0];
   assert.ok(home.indexOf(block) < home.indexOf('<nav class="app-shelf"'));
   for (const [key, folder] of [['listen','listen'],['cart','rewind']]) {
@@ -21,6 +21,28 @@ test('both profile exercises work before JS, before the app shelf and in each me
   assert.doesNotMatch(block, /onclick|utm_|fbclid/);
 });
 
+
+test('kana and last train are reachable in one tap and track language changes in either direction', () => {
+  const block = home.split('<div class="quick-trials">')[1].split('</div>')[0];
+  for (const key of ['kana','odd']) {
+    assert.ok(block.includes('<a class="' + key + '-shortcut" href="listen/' + key + '.html" target="_blank" rel="noopener noreferrer">'));
+    assert.ok(block.includes('data-i18n="' + key + '_shortcut"'));
+    assert.equal((home.match(new RegExp(key + "_shortcut: '[^']+',", 'g')) || []).length, 13);
+  }
+  const setLinks = home.slice(home.indexOf("const locale = ", home.indexOf('function applyTranslations(lang)')),
+                              home.indexOf("document.querySelectorAll('[data-i18n]')", home.indexOf('function applyTranslations(lang)')));
+  const links = new Map();
+  for (const [lang,suffix,available] of [['en','','en'],['zh-Hans','-hans','zh-Hans'],['zh-Hant','-zh','zh-Hant'],['ja','','en']]) {
+    vm.runInNewContext(setLinks, {lang, document:{querySelector(selector) {
+      return {setAttribute(key, value) {assert.equal(key, 'href'); links.set(selector, value);}};
+    }}});
+    for (const key of ['kana','odd']) {
+      const file = links.get('.' + key + '-shortcut');
+      assert.equal(file, 'listen/' + key + suffix + '.html');
+      assert.ok(load(file).includes('lang="' + available + '"'));
+    }
+  }
+});
 
 function profile({cached = null, denied = false} = {}) {
   let resolveHint, hints = 0;
