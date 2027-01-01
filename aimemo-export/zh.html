@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; img-src data:; style-src 'sha256-1Qdiy/SvpR9obAuyrhSUcx4Mr1qEn2j2BWz2OuIi300='; script-src 'sha256-G2SXowxWGwhS0pa0mAOYDYZl3C9YztCKnGv91E48xlQ='">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把 AiMemo 筆記匯出成 TXT 或 Markdown · LazyingArt</title>
+<meta name="description" content="整本日記存成一個 TXT，或是每篇各存一個 Markdown 檔。用兩篇虛構的筆記，試試哪種讀起來更順手。 只有下載到電腦的版本才能選檔。這個網頁只使用虛構的範例。">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://lazying.art/aimemo-export/zh.html">
+<link rel="alternate" hreflang="en" href="https://lazying.art/aimemo-export/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/aimemo-export/hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/aimemo-export/zh.html">
+<style>
+*{box-sizing:border-box}
+:root{background:#f7f5eb;color:#152f39;font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+body{margin:0 auto;padding:20px clamp(16px,4vw,44px) 48px;max-width:1060px}
+[hidden]{display:none!important}
+header,nav,.bar,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar{justify-content:space-between}
+header{border-bottom:1px solid #b9c6bd;padding-bottom:13px;font-size:.9rem}
+header b{letter-spacing:.04em}
+a{color:#005e57;text-underline-offset:.18em}
+nav a{display:block;min-width:38px;text-align:center;padding:8px 4px}
+nav a[aria-current]{background:#e2eae3;border-radius:8px;text-decoration:none}
+h1,h2,h3,p{margin:0 0 .6em;text-wrap:pretty}
+h1{font:700 clamp(2rem,4.8vw,3.25rem)/1.14 Georgia,"Songti TC",serif;letter-spacing:-.025em;max-width:22ch;margin-top:1em;text-wrap:balance}
+h2{font-size:1.32rem;line-height:1.3}
+h3{font-size:1.12rem}
+p{max-width:67ch}
+main{display:grid;gap:32px;grid-template-columns:1.12fr 1fr;align-items:start}
+section,aside,.notes{min-width:0}
+aside{margin-top:48px}
+#sample{background:#fffef8;color:#163443;padding:16px 22px;border:1px solid #d1cabc;border-radius:4px 12px 12px 4px;box-shadow:0 5px #e5e2d1,inset 6px 0 #fabc72;font:1rem/1.6 Georgia,"Songti TC",serif}
+#sample h3{margin:.3em 0}
+#sample p{line-height:1.55}
+#sample article+article{border-top:1px dashed #b3bdb1;margin-top:16px;padding-top:14px}
+time{font:600 13px monospace;color:#785739;letter-spacing:.06em}
+.bar{margin:24px 0 12px;font-size:.95rem}
+button,.button{font:600 .92rem/1.35 system-ui;color:#fffefa;background:#006259;min-height:46px;border:1px solid #006259;border-radius:10px;text-align:center;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:11px 14px;text-decoration:none;max-width:100%}
+.buttons button,#clear{background:white;color:#005852;flex:1 auto}
+#clear{flex:none;font-size:.85rem}
+button:hover,.button:hover{filter:brightness(.91)}
+:focus-visible{outline:3px solid #ae4816;outline-offset:3px}
+button:disabled{opacity:.55;cursor:auto}
+aside,.box{background:#e3ede5;border-radius:18px;padding:clamp(17px,3vw,28px)}
+.box{margin-top:22px}
+ol{padding-left:1.6em;margin:1em 0}
+li::marker{color:#006259;font-weight:bold}
+li{padding-left:.25em;margin:.6em 0}
+small,.help,#state{display:block;color:#405852;font-size:.88rem;margin:.7em 0;line-height:1.55}
+#state:empty{margin:0}
+#state:not(:empty){color:#703a14;font-weight:600}
+#choose{position:relative;display:inline-flex;align-items:center;padding:10px 12px;min-height:46px;max-width:100%;border:1px solid #005852;border-radius:8px;background:white;color:#005852;cursor:pointer;font-weight:600}
+#choose:focus-within{outline:3px solid #ae4816;outline-offset:3px}
+#json{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#online{grid-column:1/-1;margin-top:2px;border-block:1px solid #b9c6bd;padding:26px 0}
+#online .buttons{margin-top:18px;gap:20px}
+footer{margin:24px 0;font-size:.93rem}
+footer p{max-width:80ch}
+@media(max-width:780px){
+  main{display:block}
+  section:has(#private){margin-top:22px}
+  aside{margin-top:28px}
+  #online{margin-top:24px}
+  h1{font-size:2.1rem}
+}
+@media(max-width:480px){
+  :root{font-size:16px}
+  header{gap:4px;font-size:.82rem}
+  nav{gap:3px}
+  nav a{min-width:32px}
+  button,.button{padding:10px}
+  #sample{padding:12px 18px}
+}
+</style>
+</head>
+<body>
+<header><b>AiMemo   /   帶著筆記走</b><nav id="langs"><a href="index.html" lang="en">EN</a><a href="hans.html" lang="zh-Hans">简</a><a href="zh.html" lang="zh-Hant" aria-current="page">繁</a></nav></header>
+<main>
+<section>
+<div id="public">
+<h1>十年之後，<br>翻開今天的日記。</h1>
+<p>整本日記存成一個 TXT，或是每篇各存一個 Markdown 檔。用兩篇虛構的筆記，試試哪種讀起來更順手。</p>
+</div>
+<div id="private" hidden>
+<h1>把筆記帶在身邊。</h1><p>在這裡選取從 AiMemo 匯出的檔案。可以離線使用，只顯示篇數，不顯示你的內文，也不上傳。</p>
+<div class="box"><h2>離線轉換工具</h2><label id="choose" for="json">選擇 aimemo-export.json</label></div>
+</div>
+<div class="bar"><strong id="where" aria-live="polite">兩篇範例，免登入。</strong><button id="clear" hidden>清除本次選擇</button></div>
+<div id="sample">
+<article><time datetime="2027-01-01">2027.01.01</time>
+<h3>第一班渡輪</h3><p>拍了十二張日出。最想記住的卻是，爸爸把我的手放進他的大衣口袋。</p></article>
+<article><time datetime="2027-01-02">2027.01.02</time>
+<h3>週日前想做的事</h3><p>☑ 收好船票<br>☐ 洗一張照片給爸爸</p></article>
+</div>
+<div class="buttons bar"><button id="txt">合成一個 TXT</button><button id="md">每篇一個 Markdown</button></div>
+<div id="state" role="status"></div>
+<a class="button" id="download-copy" hidden></a>
+</section>
+<aside>
+<div id="guide">
+<h2>怎麼帶走自己的筆記？</h2>
+<ol><li>在電腦下載下方的轉換工具。它是一個 HTML 檔。</li><li>登入 AiMemo 網頁版，依序點選「設定 → 資料 → 匯出我的資料」。請保管好這個 JSON 檔案，裡面可能有帳號、帳單、對話和附件。 <a href="https://aimemo.lazying.art/">開啟 AiMemo 網頁版 ↗</a></li><li>中斷網路，用電腦瀏覽器開啟下載的 HTML。選取 JSON 檔案，再儲存文字副本。</li></ol>
+<a class="button" id="save" href="zh.html" download="AiMemo-notes-zh-Hant.html">下載離線轉換工具 ↓</a>
+<small>只有下載到電腦的版本才能選檔。這個網頁只使用虛構的範例。</small>
+</div>
+<small>最多讀取 16 MiB 的 JSON 和 5,000 篇筆記。請保留原檔，挑幾篇核對日期和最近的修改。</small>
+<small><strong>請妥善保管。</strong> 副本沒有加密，筆記裡的私人內容也會保留。請存在私人資料夾。清除選擇只會清空本頁，已儲存的檔案仍在裝置上。</small>
+</aside>
+<section id="online">
+<h2>想從第一篇開始試？</h2>
+<p>在手機上寫一句話，改一個字。換台裝置確認一次，再開啟匯出的副本，看看那個字還在不在。登入 AiMemo 網頁版後，打字記筆記、同步和匯出都免費。AI 訂閱自選，從商店下載可能另計費。</p>
+<div class="buttons"><a class="button" href="https://aimemo.lazying.art/">開啟 AiMemo 網頁版 ↗</a><a href="/aimemo-plans/zh.html">比較 AI 方案</a></div>
+</section>
+</main>
+<footer>
+<h2>副本裡有什麼？</h2>
+<p>標題、內文、時間、類型、狀態、標籤和清單，連同每一項的勾選狀態。Markdown 檔用日期和編號命名，內文放在程式碼區塊裡，連結和排版符號會保留原樣。</p><p>不包含對話、生活紀錄、附件、帳號和帳單。附件請另外儲存。文字副本可以直接閱讀，能否匯入其他軟體取決於對方支援的格式。</p>
+<small>AiMemo · LazyingArt</small>
+</footer>
+<script>
+(() => {
+'use strict'
+const example = {"data":{"memos":[{"title":"第一班渡輪","content":"拍了十二張日出。最想記住的卻是，爸爸把我的手放進他的大衣口袋。","kind":"note","status":"open","tags":["渡輪"],"items":[],"created_at":"2027-01-01T07:10:00+08:00","updated_at":"2027-01-01T07:15:00+08:00","due_at":null},{"title":"週日前想做的事","content":"","kind":"task","status":"open","tags":[],"due_at":null,"items":[{"text":"收好船票","completed":true},{"text":"洗一張照片給爸爸","completed":false}],"created_at":"2027-01-02T08:00:00+08:00","updated_at":"2027-01-02T08:01:00+08:00"}]}}
+const labels = {"limit":"請選擇不超過 16 MiB、5,000 篇的檔案。標記太長或副本大於 32 MiB 也會超出限制。","empty":"檔案裡沒有筆記。","invalid":"無法讀取完整的 AiMemo 匯出檔案。請檢查原始 JSON。","loading":"正在本機讀取…","count":"共 {n} 篇筆記","failed":"未產生副本","txt":"儲存 TXT","zip":"儲存 ZIP","prepared":"可以儲存了 · {n} 篇","sample":"兩篇範例，免登入。"}
+// A portable reading copy of data.memos. Ignore all other account sections.
+const MAX_SOURCE = 16 * 1024 * 1024
+const MAX_COPY = 32 * 1024 * 1024
+const utf8 = new TextEncoder()
+const requireValue = (condition, code = 'shape') => {
+  if (!condition) throw new Error(code)
+}
+const record = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+const readable = value => {
+  requireValue(typeof value === 'string' && !/[\u0000\uD800-\uDFFF]/u.test(value))
+  return value
+}
+function stamp(value) {
+  const iso = readable(value)
+  requireValue(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)?$/.test(iso))
+  requireValue(Number.isFinite(Date.parse(iso)))
+  return iso
+}
+function readingCopy(memo) {
+  requireValue(record(memo) && Array.isArray(memo.tags) && memo.tags.length <= 12)
+  requireValue(memo.items === undefined || (Array.isArray(memo.items) && memo.items.length <= 200))
+  const created = stamp(memo.created_at)
+  const lines = [
+    readable(memo.title), '',
+    'Created   ' + created,
+    'Updated   ' + stamp(memo.updated_at),
+    'Type      ' + readable(memo.kind),
+    'Status    ' + readable(memo.status)
+  ]
+  if (memo.due_at != null) lines.push('Due       ' + stamp(memo.due_at))
+  if (memo.tags.length) lines.push('Tags      ' + memo.tags.map(readable).join(' · '))
+  lines.push('', readable(memo.content))
+  if (memo.items?.length) {
+    lines.push('')
+    for (const item of memo.items) {
+      requireValue(record(item) && typeof item.completed === 'boolean')
+      lines.push((item.completed ? '- [x] ' : '- [ ] ') + readable(item.text))
+    }
+  }
+  return { created, text: lines.join('\n') }
+}
+function readMemos(bytes) {
+  requireValue(bytes instanceof Uint8Array && bytes.byteLength <= MAX_SOURCE, 'limit')
+  let data
+  try {
+    data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  } catch {
+    throw new Error('shape')
+  }
+  const memos = data?.data?.memos
+  requireValue(Array.isArray(memos))
+  requireValue(memos.length, 'empty')
+  requireValue(memos.length <= 5000, 'limit')
+  return memos.map(readingCopy).sort((a,b) => Date.parse(a.created) - Date.parse(b.created))
+}
+function keyed(memo, index) {
+  const name = memo.created.slice(0,10) + '-' + String(index + 1).padStart(4,'0')
+  return { name, text: memo.text }
+}
+function textBytes(memos) {
+  const lines = memos.map(keyed).map(({ name, text }) => '—— ' + name + ' ——\n\n' + text + '\n')
+  const bytes = utf8.encode(lines.join('\n\n'))
+  requireValue(bytes.length <= MAX_COPY, 'limit')
+  return bytes
+}
+// Keep links, inline images and HTML in note text inert in ordinary Markdown readers.
+function documentBytes({ name, text }) {
+  let longest = 2
+  let run = 0
+  for (const ch of text) {
+    run = ch === '`' ? run + 1 : 0
+    longest = Math.max(longest, run)
+  }
+  requireValue(longest <= 2048, 'limit')
+  const fence = '`'.repeat(longest + 1)
+  return utf8.encode('# ' + name + '\n\n' + fence + '\n' + text + '\n' + fence + '\n')
+}
+// ZIP, stored entries only. No input filenames, paths, IDs, permissions or comments.
+const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
+  for (let bit = 0; bit < 8; bit++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1
+  return n >>> 0
+})
+function crc32(bytes) {
+  let crc = 0xffffffff
+  for (const b of bytes) crc = (crc >>> 8) ^ crcTable[(crc ^ b) & 255]
+  return (crc ^ 0xffffffff) >>> 0
+}
+function header(size) {
+  const bytes = new Uint8Array(size)
+  const view = new DataView(bytes.buffer)
+  return {
+    bytes,
+    word: (offset, n) => view.setUint16(offset, n, true),
+    dword: (offset, n) => view.setUint32(offset, n, true)
+  }
+}
+function markdownZip(memos) {
+  const payload = []
+  const directory = []
+  let offset = 0
+  let tableSize = 0
+  for (const [i, memo] of memos.entries()) {
+    const file = keyed(memo, i)
+    const name = utf8.encode(file.name + '.md')
+    const data = documentBytes(file)
+    const fileHeader = header(30)
+    fileHeader.dword(0, 0x04034b50)
+    fileHeader.word(4, 20)
+    fileHeader.word(6, 0x800)
+    fileHeader.word(12, 33) // 1980-01-01. Original timestamps are in the note.
+    fileHeader.dword(14, crc32(data))
+    fileHeader.dword(18, data.length)
+    fileHeader.dword(22, data.length)
+    fileHeader.word(26, name.length)
+    const entry = header(46)
+    entry.dword(0, 0x02014b50)
+    entry.word(4, 20)
+    entry.bytes.set(fileHeader.bytes.subarray(4), 6)
+    entry.dword(42, offset)
+    payload.push(fileHeader.bytes, name, data)
+    directory.push(entry.bytes, name)
+    offset += 30 + name.length + data.length
+    tableSize += 46 + name.length
+    requireValue(offset + tableSize + 22 <= MAX_COPY, 'limit')
+  }
+  const end = header(22)
+  end.dword(0, 0x06054b50)
+  end.word(8, memos.length)
+  end.word(10, memos.length)
+  end.dword(12, tableSize)
+  end.dword(16, offset)
+  return new Blob([...payload, ...directory, end.bytes], { type: 'application/zip' })
+}
+
+const node = id => document.getElementById(id)
+const offline = location.protocol === 'file:' && self === top
+const state = node('state')
+const sample = node('sample')
+const copy = node('download-copy')
+const clear = node('clear')
+let generation = 0
+let current = null
+let fileControl
+let link
+function discard() {
+  if (link) URL.revokeObjectURL(link)
+  link = null
+  copy.hidden = true
+  copy.removeAttribute('href')
+  copy.removeAttribute('download')
+  state.textContent = ''
+}
+function forget() {
+  generation++
+  discard()
+  current = null
+  if (fileControl) fileControl.value = ''
+  clear.hidden = true
+  sample.hidden = false
+  node('where').textContent = labels.sample
+  node('txt').disabled = node('md').disabled = false
+}
+function reportError(error) {
+  discard()
+  state.textContent = error.message === 'limit' ? labels.limit
+    : error.message === 'empty' ? labels.empty : labels.invalid
+}
+if (offline) {
+  node('public').remove()
+  node('guide').remove()
+  node('langs').remove()
+  node('online').remove()
+  node('private').hidden = false
+  fileControl = document.createElement('input')
+  fileControl.type = 'file'
+  fileControl.id = 'json'
+  fileControl.accept = '.json,application/json'
+  fileControl.autocomplete = 'off'
+  node('choose').append(fileControl)
+  fileControl.addEventListener('change', async () => {
+    const file = fileControl.files[0]
+    forget()
+    if (!file) return
+    const id = generation
+    clear.hidden = false
+    sample.hidden = true
+    node('txt').disabled = node('md').disabled = true
+    node('where').textContent = labels.loading
+    try {
+      requireValue(file.size <= MAX_SOURCE, 'limit')
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      if (id !== generation) return
+      current = readMemos(bytes)
+      node('where').textContent = labels.count.replace('{n}', current.length)
+      node('txt').disabled = node('md').disabled = false
+    } catch (error) {
+      if (id !== generation) return
+      node('where').textContent = labels.failed
+      reportError(error)
+    }
+  })
+} else {
+  node('private').remove()
+}
+function prepare(format) {
+  discard()
+  try {
+    const notes = current || readMemos(utf8.encode(JSON.stringify(example)))
+    const blob = format === 'txt'
+      ? new Blob([textBytes(notes)], { type: 'text/plain;charset=utf-8' })
+      : markdownZip(notes)
+    link = URL.createObjectURL(blob)
+    copy.href = link
+    copy.download = (current ? 'AiMemo' : 'AiMemo-demo') + (format === 'txt' ? '.txt' : '.zip')
+    copy.textContent = (format === 'txt' ? labels.txt : labels.zip) + ' ↓'
+    copy.hidden = false
+    state.textContent = labels.prepared.replace('{n}', notes.length)
+    copy.focus()
+  } catch (error) {
+    reportError(error)
+  }
+}
+node('txt').addEventListener('click', () => prepare('txt'))
+node('md').addEventListener('click', () => prepare('md'))
+clear.addEventListener('click', () => {
+  forget()
+  fileControl.focus()
+})
+window.addEventListener('pagehide', forget)
+forget()
+
+})()
+</script>
+</body>
+</html>
