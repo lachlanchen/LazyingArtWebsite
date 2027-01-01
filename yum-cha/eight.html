@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eight dumplings. Who gets five? · LazyingArt</title>
+  <meta name="description" content="Flip a fair coin for each dumpling. Heads, you eat it. Tails, I do. Each of the eight flips is independent.">
+  <link rel="canonical" href="https://lazying.art/yum-cha/eight.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/yum-cha/eight.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/yum-cha/eight-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/yum-cha/eight-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/yum-cha/eight.html">
+  <meta property="og:url" content="https://lazying.art/yum-cha/eight.html">
+  <meta property="og:title" content="Eight dumplings. Who gets five?">
+  <meta property="og:description" content="Flip a fair coin for each dumpling. Heads, you eat it. Tails, I do. Each of the eight flips is independent.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/eight.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two bamboo steamers with four dumplings each. A ticket asks whether four each is more likely than five for you and three for me.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <link rel="stylesheet" href="eight.css">
+  <script type="module" src="eight-ui.mjs"></script>
+  <script type="module" src="/media/puzzles/link.mjs"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" focusable="false" width="0" height="0">
+ <defs>
+  <radialGradient id="skin" cx="42%" cy="29%" r="72%">
+   <stop stop-color="#fffdf0"/><stop offset=".55" stop-color="#ffe6c7"/><stop offset="1" stop-color="#ed9770"/>
+  </radialGradient>
+  <linearGradient id="bamboo" x2=".3" y2="1">
+   <stop stop-color="#ffe3a2"/><stop offset="1" stop-color="#e49c48"/>
+  </linearGradient>
+  <pattern id="slats" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(39)">
+   <path d="M0 2H12M2 3v9" stroke="#92501f" stroke-width="2.6"/>
+  </pattern>
+  <symbol id="har" viewBox="0 0 76 61">
+   <ellipse fill="#452410" opacity=".18" cx="38" cy="50" rx="30" ry="8"/>
+   <path d="M4 37Q7 24 18 17L25 9 31 10Q35 2 43 8 51 4 54 13 67 13 65 24Q77 31 72 40Q67 56 41 55 11 57 4 37Z" fill="url(#skin)" stroke="#9e4d26" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M17 38Q20 23 42 22 60 24 61 34T41 47Q24 48 17 38Z" fill="#ff8b61" opacity=".46"/>
+   <path d="M13 28Q26 23 42 23 54 21 66 28" fill="none" stroke="#fffbea" opacity=".9" stroke-width="5.3"/>
+   <path d="M18 17Q13 25 16 33M30 11Q23 22 26 32M42 9Q33 18 38 30M54 14Q45 17 49 32M64 23Q59 22 60 31" stroke-width="2.8" fill="none" stroke="#e49563" stroke-linecap="round"/>
+   <path d="M16 41Q23 49 37 49" fill="none" stroke="#fff9e1" stroke-width="3.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="basket" viewBox="0 0 204 208">
+   <circle cx="102" cy="106" r="99" fill="#96511d"/>
+   <circle cx="102" cy="100" r="97" fill="url(#bamboo)" stroke="#643819" stroke-width="3"/>
+   <circle cx="102" cy="100" r="85" fill="#ab6728" stroke="#87491c" stroke-width="2"/>
+   <circle cx="102" cy="102" r="81" fill="url(#slats)"/>
+   <circle cx="102" cy="103" r="76" fill="#fbf0ce" stroke="#fee2a0" stroke-dasharray="5 7" stroke-width="5"/>
+   <g fill="none" stroke="#96571e" stroke-width="3">
+    <path d="M24 44l8 7m-5-13 9 8M170 149l10 7m-13-2 9 7"/>
+    <path d="M9 105a90 90 0 0 0 52 77" stroke="#fff1bb"/>
+   </g>
+   <use href="#har" x="34" y="42" width="73" height="59" transform="rotate(-34 70 72)"/>
+   <use href="#har" x="104" y="45" width="73" height="59" transform="rotate(47 139 76)"/>
+   <use href="#har" x="35" y="101" width="73" height="59" transform="rotate(17 71 132)"/>
+   <use href="#har" x="102" y="109" width="73" height="59" transform="rotate(-32 138 136)"/>
+  </symbol>
+ </defs>
+</svg>
+<header><a href="/">LazyingArt</a>
+  <nav><a href="eight.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="eight-zh.html" hreflang="zh-Hant" lang="zh-Hant">繁體</a><a href="eight-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体</a></nav>
+</header>
+<main>
+  <div class="ticket">
+    <div class="cover">
+      <div class="steamers"><svg class="basket" viewBox="0 0 204 208" aria-hidden="true" focusable="false"><use href="#basket"/></svg><svg class="basket" viewBox="0 0 204 208" aria-hidden="true" focusable="false"><use href="#basket"/></svg></div>
+      <div class="stamp">Dim sum for two</div>
+      <h1>Eight dumplings. Who gets five?</h1>
+      <p>Flip a fair coin for each dumpling. Heads, you eat it. Tails, I do. Each of the eight flips is independent.</p>
+    </div>
+    <div id="table" hidden data-right="You got it." data-miss="A little surprise.">
+    <section class="question" data-round="0">
+      <div class="count"><span>Question</span> 01 / 02</div>
+      <h2 tabindex="-1">Which is more likely?</h2>
+
+      <div class="picks">
+        <button type="button" class="pick" data-pick="0">
+          <b aria-hidden="true">4 · 4</b><span>Four each</span>
+          <span class="score" hidden><strong>70</strong> out of 256</span>
+        </button>
+        <button type="button" class="pick" data-pick="1">
+          <b aria-hidden="true">5 · 3</b><span>You get five</span>
+          <span class="score" hidden><strong>56</strong> out of 256</span>
+        </button>
+      </div>
+      <section class="result" hidden>
+        <h3 tabindex="-1"><span data-verdict></span> Four each wins.</h3>
+        <p>You can get four dumplings in 70 different ways. There are only 56 ways for you to get five.</p>
+        <button class="go" data-next type="button">Change the wording →</button>
+      </section>
+    </section>
+    <section class="question" data-round="1" hidden>
+      <div class="count"><span>Question</span> 02 / 02</div>
+      <h2 tabindex="-1">Now swap “you” for “someone”.</h2>
+      <p>Does that change your pick? It could be either of us.</p>
+      <div class="picks">
+        <button type="button" class="pick" data-pick="0">
+          <b aria-hidden="true">4 · 4</b><span>Four each</span>
+          <span class="score" hidden><strong>70</strong> out of 256</span>
+        </button>
+        <button type="button" class="pick" data-pick="1">
+          <b aria-hidden="true">5 · 3</b><span>Someone gets five</span>
+          <span class="score" hidden><strong>112</strong> out of 256</span>
+        </button>
+      </div>
+      <section class="result" hidden>
+        <h3 tabindex="-1"><span data-verdict></span> Now five and three wins.</h3>
+        <p>56 ways for you to get five, plus 56 ways for me. That makes 112. Swapping our names adds nothing to four each.</p>
+
+      </section>
+    </section>
+    </div>
+    <div id="paper">
+      <h2>Which is more likely?</h2>
+      <p>Four each / You get five</p>
+      <details><summary>Check the answer</summary>
+        <p>You can get four dumplings in 70 different ways. There are only 56 ways for you to get five.</p>
+        <p>Now swap “you” for “someone”. 56 ways for you to get five, plus 56 ways for me. That makes 112. Swapping our names adds nothing to four each.</p>
+        <p>If you know we split them 5 and 3, naming the person who got five cuts the possibilities in half. That’s one bit of information.</p>
+      </details>
+    </div>
+  </div>
+  <section id="count" hidden>
+    <div class="tag">Check the count</div>
+    <h2>What does one word cost?</h2>
+    <p>Tap a dumpling to switch its plate. One possible order of the eight flips is shown below.</p>
+    <div class="order" data-who="Dumpling" data-yours="You" data-mine="Me" data-me="Give to me" data-you="Give to you">
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+      <button type="button"><svg class="har" viewBox="0 0 76 61" aria-hidden="true" focusable="false"><use href="#har"/></svg><span></span></button>
+    </div>
+    <div class="figures" role="status" aria-atomic="true">
+      <div><span id="given" data-format="You get {you}, I get {me}"></span><b><span id="named"></span> / 256</b></div>
+      <div><span>Either way round</span><b><span id="either"></span> / 256</b></div>
+      <p id="bit" data-equal="At four each there’s only one split. Swapping our names tells you nothing new." data-five="If you know we split them 5 and 3, naming the person who got five cuts the possibilities in half. That’s one bit of information." data-other="Once we know the split, finding out who got more rules out half the possible orders. That’s one bit of information."></p>
+    </div>
+    <details class="matrix">
+      <summary>All 256 orders</summary>
+      <p>Read left to right. Each square stands for one order. They are all equally likely.</p>
+      <div class="squares" aria-hidden="true"></div>
+      <ul><li><i class="mark0"></i> Same totals for you and me<b></b></li><li><i class="mark1"></i> Totals swapped<b></b></li><li><i class="mark2"></i> Other splits<b></b></li></ul>
+    </details>
+    <button id="again" type="button">↺ Play again</button>
+  </section>
+  <div class="puzzle-link" hidden>
+    <button type="button" data-success="Link copied. Your answers stay here." data-manual="Select and copy this link.">Copy the puzzle link</button>
+    <span role="status"></span>
+    <input type="text" readonly hidden aria-label="Copy the puzzle link">
+  </div>
+  <div class="extras">
+    <details><summary>Where do the numbers come from?</summary><p>Each flip has two outcomes. Eight flips give 2⁸ = 256 orders. To give you five dumplings, choose five of the eight positions for heads. That gives 8! ÷ (5! × 3!) = 56. Choosing four instead gives 8! ÷ (4! × 4!) = 70.</p></details>
+    <details><summary>What about six and two?</summary><p>If you must get the six, there are 28 ways. If either of us can get six, there are 56. This time, four each beats both guesses.</p></details>
+  </div>
+  <section id="notes">
+    <div class="tag" lang="en">Bunko · Statistical Mechanics</div>
+    <h2>A physics lesson over tea</h2>
+    <p>Open Statistical Mechanics in Bunko. In chapter 1, look for “Coins, Bits, and Explicit Counting”. Try the example after it with only one tail.</p>
+    <a class="go" target="_blank" rel="noopener noreferrer" href="https://lachlan.lazying.art/Bunko/?book=physics-statistical-mechanics">Read the notes for free ↗</a>
+    <p class="fine">Our independent, AI-assisted notes and translations accompany Leonard Susskind’s public lectures. This puzzle is ours. Neither the lecturer nor Stanford endorses it.</p>
+    <p>Prefer an app? We make Bunko for reading books in parallel languages. Each store sells its own edition.</p>
+    <div class="shops">
+      <a href="https://apps.apple.com/app/id6815137919" target="_blank" rel="noopener noreferrer">App Store ↗<span>US$0.99</span></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.bunko" target="_blank" rel="noopener noreferrer">Google Play ↗<span>US$0.99</span></a>
+    </div>
+    <p class="fine">US prices checked 1 Jan 2027. Your local store sets the price.</p>
+  </section>
+</main>
+<footer><a href="/yum-cha/en.html">← When is dim sum?</a><a href="/spin/light.html">Another puzzle with light →</a></footer>
+</body>
+</html>

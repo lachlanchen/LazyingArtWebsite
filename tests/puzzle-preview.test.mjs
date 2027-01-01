@@ -4,13 +4,13 @@ import test from 'node:test';
 import {preview, puzzleLink} from '../tools/puzzle-preview.mjs';
 
 const file = p => readFileSync(new URL('../' + p, import.meta.url));
-for (const kind of ['light','kana','odd','postcard']) {
+for (const kind of ['light','kana','odd','postcard','eight']) {
   test(kind + ' can be sent as a question in each language', () => {
     const image = file('media/puzzles/' + kind + '.png');
     assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.equal(image.readUInt32BE(16),1200);
     assert.equal(image.readUInt32BE(20),630);
-    const directory = kind === 'light' ? 'spin' : 'listen';
+    const directory = kind === 'eight' ? 'yum-cha' : kind === 'light' ? 'spin' : 'listen';
     for (const [suffix,lang] of [['','en'],['-zh','zh-Hant'],['-hans','zh-Hans']]) {
       const path = directory + '/' + kind + suffix + '.html';
       const page = file(path).toString();
