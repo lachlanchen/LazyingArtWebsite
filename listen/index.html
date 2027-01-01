@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Light or night? · L &amp; N · LazyingArt</title>
+  <meta name="description" content="Try three listening rounds in English, Mandarin or Cantonese. Compare the L and N sounds and find the right app for your phone.">
+  <meta property="og:title" content="Light or night? · L &amp; N · LazyingArt">
+  <meta property="og:description" content="Try three listening rounds in English, Mandarin or Cantonese. Compare the L and N sounds and find the right app for your phone.">
+  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:url" content="https://lazying.art/listen/">
+  <link rel="canonical" href="https://lazying.art/listen/">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="ear.css">
+  <script defer src="ear.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LazyingArt</a>
+    <nav aria-label="Page language"><a lang="zh-Hant" hreflang="zh-Hant" href="zh.html">繁體</a><a lang="zh-Hans" hreflang="zh-Hans" href="hans.html">简体</a></nav>
+  </header>
+  <main>
+    <section id="game" aria-labelledby="intro">
+      <h1 id="intro">Light or night?</h1>
+      <p class="setup">Play a word and tap what you hear. Three turns.</p>
+      <div id="playground" hidden
+         data-start="en"
+         data-prompt="You can play the same word again."
+         data-play="Play one word"
+         data-choose="Which did you hear?"
+         data-error="Audio didn’t play. Try again or open the clips below."
+         data-retry="Retry audio"
+         data-listening="Playing…"
+         data-replay="Hear it again"
+         data-yes="Yes!"
+         data-was="This one was"
+         data-score="You got"
+         data-again="Play three more"
+         data-next="Next word">
+        <div id="pairs" role="group" aria-label="Practice language">
+          <button type="button" data-pair="en" data-title="Light or night?">English</button>
+          <button type="button" data-pair="zh" data-title="Blue or south?">Mandarin</button>
+          <button type="button" data-pair="yue" data-title="Lei or nei?">Cantonese</button>
+        </div>
+        <div class="topline"><b>L &amp; N</b><span id="track" aria-live="polite"></span></div>
+        <button id="hear" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M5 3L21 12L5 21Z"/></svg>
+          <span id="action"></span>
+        </button>
+        <audio id="sound" preload="none"></audio>
+        <div id="answers" role="group" aria-label="Which did you hear?">
+          <button type="button" disabled><strong></strong><small></small></button>
+          <button type="button" disabled><strong></strong><small></small></button>
+        </div>
+        <p id="result" role="status" aria-atomic="true"></p>
+        <button type="button" id="next" hidden></button>
+      </div>
+      <noscript><p>Open the word pairs below for individual audio clips.</p></noscript>
+      <div class="hint"><span>Synthetic voice · No mic</span><a href="#get">Get the app ↓</a></div>
+    </section>
+    <section class="offer" id="get" aria-labelledby="ln">
+      <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
+      <p>Hear more pairs, record a word and play it back beside the model. English, Mandarin and Cantonese in one app.</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>US$0.99</small></a>
+        <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>US$0.99</small></a>
+      </div>
+      <a class="trial" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android · Free starter pairs, optional in-app unlock ↗</a>
+      <p class="meta">Already unlocked the free edition? Keep using it. The Pro download is a separate way to buy.</p>
+      <a class="jump" href="#other">Another sound? Try ClearPair ↓</a>
+      <details id="compare">
+        <summary>Compare the two recordings</summary>
+        <div class="model" data-hint="en"><p>Listen to the start. The rest sounds the same in light and night.</p><a href="words/en-light.mp3">▷ light</a><a href="words/en-night.mp3">▷ night</a></div>
+        <div class="model" data-hint="zh"><p>藍 means blue. 南 means south. Both have a rising tone.</p><a href="words/zh-lan.mp3">▷ 藍 lán</a><a href="words/zh-nan.mp3">▷ 南 nán</a></div>
+        <div class="model" data-hint="yue"><p>理 and 你 share tone 5. Many Cantonese speakers merge the initials. The clips keep them distinct.</p><a href="words/yue-lei.mp3">▷ 理 lei5</a><a href="words/yue-nei.mp3">▷ 你 nei5</a></div>
+        <p>Try holding the first sound. For N, hum through the nose. For L, keep the tip of the tongue up and let air move around its sides.</p>
+        <a href="https://l-and-n.lazying.art/lessons/light-vs-night/">Watch the mouth demo (English) ↗</a>
+      </details>
+    </section>
+    <section class="offer" id="other" aria-labelledby="cp">
+      <h2 id="cp"><img src="/logos/apps/clearpair-cantonese.webp" loading="lazy" alt="" width="42" height="42">ClearPair</h2>
+      <p>Switch to a different contrast, such as L and R or Cantonese tones. Listen side by side, then replay your own take.</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6819458905">App Store · All 8 courses<small>US$0.99</small></a>
+      </div>
+      <h3>Google Play · One course per app</h3>
+      <p class="meta">Price per course US$0.99</p>
+      <div class="courses">
+        <a id="cp-handf" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.handf"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-handf.webp">H &amp; F</a>
+        <a id="cp-landr" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.landr"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-landr.webp">L &amp; R</a>
+        <a id="cp-english" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.english"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-english.webp">English</a>
+        <a id="cp-chinese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.chinese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-chinese.webp">Mandarin</a>
+        <a id="cp-cantonese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.cantonese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-cantonese.webp">Cantonese</a>
+        <a id="cp-korean" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.korean"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-korean.webp">Korean</a>
+        <a id="cp-japanese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-japanese.webp">Japanese</a>
+        <a id="cp-arabic" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.arabic"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-arabic.webp">Arabic letters</a>
+      </div>
+      <p class="meta">ClearPair uses the voices on your device. The Cantonese course needs a Cantonese voice.</p>
+    </section>
+    <p id="prices">US download prices checked <time datetime="2027-01-01">2027-01-01</time>. Local store prices and availability apply. This listening exercise uses synthetic samples from our L &amp; N app. Scores stay on this page.</p>
+  </main>
+  <footer><a href="/try/">Pocket book club</a><a href="#game">Listen again ↑</a></footer>
+</body>
+</html>

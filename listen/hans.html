@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>你听到蓝，还是南？ · L &amp; N · LazyingArt</title>
+  <meta name="description" content="免费试听三题。分辨英语、普通话和粤语的 L 和 N，再看看哪款发音练习适合你。">
+  <meta property="og:title" content="你听到蓝，还是南？ · L &amp; N · LazyingArt">
+  <meta property="og:description" content="免费试听三题。分辨英语、普通话和粤语的 L 和 N，再看看哪款发音练习适合你。">
+  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:url" content="https://lazying.art/listen/hans.html">
+  <link rel="canonical" href="https://lazying.art/listen/hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="ear.css">
+  <script defer src="ear.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LazyingArt</a>
+    <nav aria-label="页面语言"><a lang="en" hreflang="en" href="./">English</a><a lang="zh-Hant" hreflang="zh-Hant" href="zh.html">繁體</a></nav>
+  </header>
+  <main>
+    <section id="game" aria-labelledby="intro">
+      <h1 id="intro">你听到蓝，还是南？</h1>
+      <p class="setup">听一个字，选你听到的那个。试三次。</p>
+      <div id="playground" hidden
+         data-start="zh"
+         data-prompt="可以重听同一个字。"
+         data-play="播放一个词"
+         data-choose="听到哪个？"
+         data-error="播放失败。请重试，或打开下方的音频。"
+         data-retry="重新播放"
+         data-listening="播放中…"
+         data-replay="再听一次"
+         data-yes="对！"
+         data-was="刚才是"
+         data-score="听对"
+         data-again="再试三题"
+         data-next="下一题">
+        <div id="pairs" role="group" aria-label="练习语言">
+          <button type="button" data-pair="en" data-title="Light 还是 night？">英语</button>
+          <button type="button" data-pair="zh" data-title="你听到蓝，还是南？">普通话</button>
+          <button type="button" data-pair="yue" data-title="“理”还是“你”？">粤语</button>
+        </div>
+        <div class="topline"><b>L &amp; N</b><span id="track" aria-live="polite"></span></div>
+        <button id="hear" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M5 3L21 12L5 21Z"/></svg>
+          <span id="action"></span>
+        </button>
+        <audio id="sound" preload="none"></audio>
+        <div id="answers" role="group" aria-label="听到哪个？">
+          <button type="button" disabled><strong></strong><small></small></button>
+          <button type="button" disabled><strong></strong><small></small></button>
+        </div>
+        <p id="result" role="status" aria-atomic="true"></p>
+        <button type="button" id="next" hidden></button>
+      </div>
+      <noscript><p>展开下面的词对，逐个听。</p></noscript>
+      <div class="hint"><span>合成语音 · 不用麦克风</span><a href="#get">下载与价格 ↓</a></div>
+    </section>
+    <section class="offer" id="get" aria-labelledby="ln">
+      <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
+      <p>录下自己说的一个字，和示范交替听。一个应用就能练英语、普通话和粤语。</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>US$0.99 · S$0.98</small></a>
+        <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>US$0.99 · S$1.48</small></a>
+      </div>
+      <a class="trial" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 可免费练部分词对，其余词对可在应用内解锁 ↗</a>
+      <p class="meta">已经在免费版解锁？继续用就好，无需再买 Pro。</p>
+      <a class="jump" href="#other">想练其他发音？试试 ClearPair ↓</a>
+      <details id="compare">
+        <summary>对照两个读音</summary>
+        <div class="model" data-hint="en"><p>light 和 night 的后半截一样，只听开头。</p><a href="words/en-light.mp3">▷ light</a><a href="words/en-night.mp3">▷ night</a></div>
+        <div class="model" data-hint="zh"><p>“蓝”和“南”都是第二声。先听开头，别急着读完。</p><a href="words/zh-lan.mp3">▷ 蓝 lán</a><a href="words/zh-nan.mp3">▷ 南 nán</a></div>
+        <div class="model" data-hint="yue"><p>“理”和“你”都是粤语第五声。有些人日常说话时会把 n 和 l 读成同一个音，这里分开读。</p><a href="words/yue-lei.mp3">▷ 理 lei5</a><a href="words/yue-nei.mp3">▷ 你 nei5</a></div>
+        <p>试试把开头的音拉长。N 用鼻子轻轻哼，L 舌尖向上，让气从舌头两侧出来。</p>
+        <a href="https://l-and-n.lazying.art/lessons/light-vs-night/">看口形示范（英语） ↗</a>
+      </details>
+    </section>
+    <section class="offer" id="other" aria-labelledby="cp">
+      <h2 id="cp"><img src="/logos/apps/clearpair-cantonese.webp" loading="lazy" alt="" width="42" height="42">ClearPair</h2>
+      <p>想练 L 和 R，或者分辨粤语声调？可以连续听两个示范音，再回放自己的录音。</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6819458905">App Store · 八门课合一<small>US$0.99 · S$0.98</small></a>
+      </div>
+      <h3>Google Play · 每门课独立下载</h3>
+      <p class="meta">每门课 US$0.99 · S$1.48</p>
+      <div class="courses">
+        <a id="cp-handf" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.handf"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-handf.webp">H 和 F</a>
+        <a id="cp-landr" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.landr"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-landr.webp">L 和 R</a>
+        <a id="cp-english" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.english"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-english.webp">英语</a>
+        <a id="cp-chinese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.chinese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-chinese.webp">普通话</a>
+        <a id="cp-cantonese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.cantonese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-cantonese.webp">粤语</a>
+        <a id="cp-korean" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.korean"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-korean.webp">韩语</a>
+        <a id="cp-japanese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-japanese.webp">日语</a>
+        <a id="cp-arabic" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.arabic"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-arabic.webp">阿拉伯字母</a>
+      </div>
+      <p class="meta">ClearPair 使用设备的语音，粤语课程需要支持粤语的语音。</p>
+    </section>
+    <p id="prices">美国、新加坡下载价格核对日期 <time datetime="2027-01-01">2027-01-01</time>。以当地商店为准。本页使用我们的 L &amp; N 合成语音，分数只在本页显示。</p>
+  </main>
+  <footer><a href="/try/hans.html">口袋读书会</a><a href="#game">再听一次 ↑</a></footer>
+</body>
+</html>

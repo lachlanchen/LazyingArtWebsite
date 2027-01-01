@@ -83,10 +83,13 @@ footer p{margin:.9rem 0}
 .editions a{min-width:44px}
 .quick{margin:1rem 0 1.15rem;border-radius:1rem;padding:.62rem .44rem .46rem;color:var(--paper);background:var(--ink)}
 .shelf-label{margin:0 .3rem .46rem;font-size:.84rem;font-weight:640;text-align:center}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.33rem}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.33rem}
 .shelf a{display:flex;flex-direction:column;align-items:center;padding:.7rem .1rem .5rem;font-size:.91rem;text-align:center;color:var(--ink);background:#f9e2c5;border-radius:.68rem;text-decoration:none}
-.shelf a:nth-child(2){background:#d4e8f9}
-.shelf a:nth-child(3){background:#ece0f6}
+.shelf a:first-child{background:#aff5df}
+.shelf a:nth-child(3){background:#d4e8f9}
+.shelf a:nth-child(4){background:#ece0f6}
+@media(max-width:389px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:390px) and (max-width:430px){.shelf span{font-size:.72rem}.shelf a{font-size:.86rem}}
 .shelf a:hover strong,.shelf a:focus-visible strong{text-decoration:underline}
 .shelf a:focus-visible{outline:3px solid var(--paper);outline-offset:0}
 .shelf img{border-radius:.55rem;margin-bottom:.29rem}

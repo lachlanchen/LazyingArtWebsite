@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>「理」定「你」？ · L &amp; N · LazyingArt</title>
+  <meta name="description" content="免費試聽三題。分辨英語、普通話和粵語的 L 和 N，也可以查看 L &amp; N 和 ClearPair 的商店售價。">
+  <meta property="og:title" content="「理」定「你」？ · L &amp; N · LazyingArt">
+  <meta property="og:description" content="免費試聽三題。分辨英語、普通話和粵語的 L 和 N，也可以查看 L &amp; N 和 ClearPair 的商店售價。">
+  <meta property="og:image" content="https://lazying.art/logos/apps/landn.png">
+  <meta property="og:url" content="https://lazying.art/listen/zh.html">
+  <link rel="canonical" href="https://lazying.art/listen/zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="ear.css">
+  <script defer src="ear.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LazyingArt</a>
+    <nav aria-label="頁面語言"><a lang="en" hreflang="en" href="./">English</a><a lang="zh-Hans" hreflang="zh-Hans" href="hans.html">简体</a></nav>
+  </header>
+  <main>
+    <section id="game" aria-labelledby="intro">
+      <h1 id="intro">「理」定「你」？</h1>
+      <p class="setup">撳一下，聽到邊個字就揀邊個。試三次。</p>
+      <div id="playground" hidden
+         data-start="yue"
+         data-prompt="可以重聽同一個字。"
+         data-play="播一個字"
+         data-choose="聽到邊個？"
+         data-error="暫時播唔到，試多次或者開下面嘅錄音。"
+         data-retry="再試一次"
+         data-listening="播放中…"
+         data-replay="再聽一次"
+         data-yes="啱！"
+         data-was="今次係"
+         data-score="聽中"
+         data-again="再試三題"
+         data-next="下一題">
+        <div id="pairs" role="group" aria-label="練習語言">
+          <button type="button" data-pair="en" data-title="Light 定 night？">英語</button>
+          <button type="button" data-pair="zh" data-title="「藍」還是「南」？">普通話</button>
+          <button type="button" data-pair="yue" data-title="「理」定「你」？">粵語</button>
+        </div>
+        <div class="topline"><b>L &amp; N</b><span id="track" aria-live="polite"></span></div>
+        <button id="hear" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M5 3L21 12L5 21Z"/></svg>
+          <span id="action"></span>
+        </button>
+        <audio id="sound" preload="none"></audio>
+        <div id="answers" role="group" aria-label="聽到邊個？">
+          <button type="button" disabled><strong></strong><small></small></button>
+          <button type="button" disabled><strong></strong><small></small></button>
+        </div>
+        <p id="result" role="status" aria-atomic="true"></p>
+        <button type="button" id="next" hidden></button>
+      </div>
+      <noscript><p>展開下面的詞對，逐個聽。</p></noscript>
+      <div class="hint"><span>合成語音 · 無需咪高峰</span><a href="#get">下載及售價 ↓</a></div>
+    </section>
+    <section class="offer" id="get" aria-labelledby="ln">
+      <h2 id="ln"><img alt="" width="42" height="42" src="ln.png">L &amp; N</h2>
+      <p>想聽清楚自己點讀？錄低一個字，再同示範對住聽。一個 app 練英語、普通話同粵語。</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6808872450"><span>L &amp; N</span><small>App Store</small><small>HK$8 · NT$30</small></a>
+        <a class="buy" href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro"><span>L &amp; N Pro</span><small>Google Play</small><small>HK$8 · NT$34</small></a>
+      </div>
+      <a class="trial" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 免費試練部分詞對，可在 app 內解鎖其餘詞對 ↗</a>
+      <p class="meta">已經在免費版解鎖？繼續用就可以，無需再買 Pro。</p>
+      <a class="jump" href="#other">想練其他發音？試試 ClearPair ↓</a>
+      <details id="compare">
+        <summary>對照兩個讀音</summary>
+        <div class="model" data-hint="en"><p>Light 同 night 後半截一樣，留意一開始嗰個音。</p><a href="words/en-light.mp3">▷ light</a><a href="words/en-night.mp3">▷ night</a></div>
+        <div class="model" data-hint="zh"><p>藍 lán、南 nán 都係普通話第二聲。留意開頭。</p><a href="words/zh-lan.mp3">▷ 藍 lán</a><a href="words/zh-nan.mp3">▷ 南 nán</a></div>
+        <div class="model" data-hint="yue"><p>「理」同「你」都係第五聲。日常粵語有人會將 n 同 l 讀成同一個音，呢度試聽分開讀嘅版本。</p><a href="words/yue-lei.mp3">▷ 理 lei5</a><a href="words/yue-nei.mp3">▷ 你 nei5</a></div>
+        <p>試吓拖長開頭嗰個音。N 用鼻輕輕哼出聲。L 舌尖向上，畀氣從舌頭兩邊流出。</p>
+        <a href="https://l-and-n.lazying.art/lessons/light-vs-night/">看口形示範（英語） ↗</a>
+      </details>
+    </section>
+    <section class="offer" id="other" aria-labelledby="cp">
+      <h2 id="cp"><img src="/logos/apps/clearpair-cantonese.webp" loading="lazy" alt="" width="42" height="42">ClearPair</h2>
+      <p>想練 L 和 R，或者分辨粵語聲調？可以連續聽兩個示範音，再重播自己的錄音。</p>
+      <div class="row">
+        <a class="buy" href="https://apps.apple.com/app/id6819458905">App Store · 八個課程合一<small>HK$8 · NT$30</small></a>
+      </div>
+      <h3>Google Play · 每個課程獨立下載</h3>
+      <p class="meta">每個課程 HK$8 · NT$34</p>
+      <div class="courses">
+        <a id="cp-handf" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.handf"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-handf.webp">H 和 F</a>
+        <a id="cp-landr" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.landr"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-landr.webp">L 和 R</a>
+        <a id="cp-english" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.english"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-english.webp">英語</a>
+        <a id="cp-chinese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.chinese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-chinese.webp">普通話</a>
+        <a id="cp-cantonese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.cantonese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-cantonese.webp">粵語</a>
+        <a id="cp-korean" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.korean"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-korean.webp">韓語</a>
+        <a id="cp-japanese" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-japanese.webp">日語</a>
+        <a id="cp-arabic" href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.arabic"><img alt="" width="31" height="31" loading="lazy" src="/logos/apps/clearpair-arabic.webp">阿拉伯字母</a>
+      </div>
+      <p class="meta">ClearPair 使用裝置的語音，粵語課程需要粵語語音支援。</p>
+    </section>
+    <p id="prices">香港及台灣下載售價查核日期 <time datetime="2027-01-01">2027-01-01</time>。以當地商店為準。本頁選用我們的 L &amp; N 合成語音，分數只留在本頁。</p>
+  </main>
+  <footer><a href="/try/zh.html">口袋讀書會</a><a href="#game">再聽一次 ↑</a></footer>
+</body>
+</html>
