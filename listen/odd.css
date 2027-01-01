@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --ink: #142b34;
+  --royal: #24316b;
+  --sky: #b3e8ec;
+  --cream: #fffbec;
+  --gold: #ffcf49;
+  --mint: #a3edb7;
+  font: 1rem/1.4 system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+[hidden] {display:none !important}
+body {max-width: 36rem; padding: 0 clamp(.7rem,3vw,1.3rem) 1.5rem; margin: 0 auto; overflow-wrap:anywhere}
+button,a {display: inline-flex; min-height: 44px; justify-content:center; align-items:center; text-underline-offset:.18em; touch-action:manipulation; color:var(--royal); font:inherit; font-weight:700}
+button {cursor: pointer; border: none; border-radius:.65rem; padding:.55rem .68rem}
+button:disabled {cursor: default; opacity:1}
+button:active:enabled {translate: 0 2px}
+:focus-visible {outline: 3px solid #ab3516; outline-offset: 3px}
+#deck :focus-visible {outline-color:white}
+header,nav,footer,.line,.ticket,.icon,.invite,.actions,.languages {display:flex; align-items:center; flex-wrap:wrap; gap:.7rem}
+header,footer,.invite,.line {justify-content:space-between}
+header {padding:.42rem 0 .68rem}
+header a {font-size:.92rem}
+.brand {font: bold 1.4rem Georgia,serif; text-decoration:none; color:var(--ink); letter-spacing:-.05em}
+h1,h2,p {margin:0; text-wrap:pretty}
+h1 {font: bold clamp(1.9rem,8.4vw,3rem)/1.08 Georgia,serif; letter-spacing:-.046em}
+:lang(zh) h1 {font-family:inherit; letter-spacing:.01em}
+h1::before {
+  content: ""; background: repeating-conic-gradient(var(--ink) 0 25%, var(--gold) 0 50%) 0 0 / .52em .52em;
+  display:inline-block; width:1.04em; height:.52em; margin-right:.25em; border-radius:.04em
+}
+@media (max-width: 22rem) { h1::before {width:.52em} }
+#story {margin:.55rem 0 1rem; line-height:1.54}
+#deck {background:var(--ink); color:white; border-radius:1.32rem; padding:clamp(.84rem,4.6vw,1.35rem); box-shadow:0 .3rem 0 #a2ada1}
+.line {color:var(--sky); font-size:.9rem; font-weight:700; letter-spacing:.05em}
+.ticket {gap:.2em; color:var(--ink)}
+.ticket b {display:grid; place-items:center; width:1.6em; height:1.85em; border-radius:.2em; font:700 1.1em ui-monospace,monospace; background:#c5d5d5}
+.ticket .punched {background:var(--gold)}
+h2 {font-weight:820; font-size:clamp(1.33rem,5.4vw,1.75rem); line-height:1.14; letter-spacing:-.028em}
+#question {margin-top:.65rem}
+.languages {margin:.74rem auto .95rem; gap:.36rem}
+.languages span {font-size:clamp(.82rem,3.6vw,.94rem); font-weight:650; border:1px solid #63828a; color:#c7d9db; padding:.22em .56em; border-radius:1rem}
+.languages [aria-current] {border-color:var(--sky); color:var(--ink); background:var(--sky)}
+.players {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.41rem,1.9vw,.78rem)}
+.pad {
+  display:grid; justify-items:center; justify-content:stretch;
+  grid-template-rows:.56rem 1fr minmax(1.45rem,auto) minmax(1.32rem,auto);
+  padding:.68rem .2rem .56rem; gap:.09rem;
+  min-height:clamp(8rem,32vw,10rem);
+  color:var(--ink); background:var(--cream); box-shadow:0 .32rem 0 #889594;
+}
+.pad strong {font: 850 clamp(2.33rem,9vw,3.34rem)/1 system-ui,sans-serif; margin:.1em auto}
+.led {width:2.3rem; height:.45rem; background:#bec9c3; border-radius:2rem}
+.pad .word {font-weight:750; font-size:clamp(1.04rem,4.5vw,1.33rem)}
+.pad small {font-weight:610; font-size:.94rem}
+.pad small:empty::after {content:'•  •  •'; white-space:pre; color:#56706c}
+.pad.correct {background:var(--mint)}
+.pad.correct .led {background:#095e47}
+.pad.miss {background:#ffd4c8}
+.pad.miss .led {background:#b74826}
+.pad.now {background:var(--gold);box-shadow:0 .15rem 0 #cd7f1b}
+.pad.now .led {background:#842b15}
+.pad:enabled:hover {background:#b3e8ec}
+.actions {margin-top:1.23rem; flex-wrap:nowrap}
+.actions button,#mix {flex:1 1 0; background:var(--gold); color:var(--ink); font-size:1.02rem; min-height:48px}
+.actions #next {background:var(--sky)}
+#live {margin-top:.9rem; min-height:3.9rem}
+#status {font-weight:750; color:white}
+#hint {color:var(--sky); font-size:.96rem; margin-top:.28rem}
+#mix {width:100%; margin-top:.9rem}
+.invite {gap:.08rem .64rem; margin-top:.8rem; font-size:.9rem}
+.invite span {font:700 .79rem/1.5 ui-monospace,monospace}
+#copy {color:var(--royal); background:none; text-decoration:underline; padding:0}
+#share {width:100%; font:inherit; padding:.6rem}
+#copied {font-size:.9rem}
+.app {background:#f2ecd7; border-radius:1.2rem; padding:1.1rem; margin-top:.75rem}
+.app img {border-radius:.63rem}
+.app p {margin:.8rem 0; line-height:1.54}
+.stores {display:grid; gap:.52rem}
+.stores a {background:var(--royal); color:#fff; border-radius:.6rem; padding:.74rem; justify-content:space-between; flex-wrap:wrap; gap:.24rem .5rem; text-decoration:none}
+.stores a span {font-size:.9rem}
+.app small {display:block; color:#405862; margin-top:.48rem}
+.free {margin-top:.55rem}
+.free+small {margin-top:0}
+footer {margin-top:.56rem; font-size:.87rem}
+@media (max-width:22rem) {
+  .languages {gap:.28rem}
+  .languages span {padding:.24em .32em}
+  .ticket b {font-size:.93rem}
+  .actions {gap:.4rem}
+  .actions button {padding:.5rem .32rem}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pad {transition:transform .1s ease}
+  .pad.now {transform:translateY(.21rem)}
+}

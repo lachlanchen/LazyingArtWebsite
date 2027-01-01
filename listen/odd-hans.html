@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>听听哪个词不同 · L &amp; N · LazyingArt</title>
+  <meta name="description" content="每轮听三个词，其中两个相同。挑出读音不同的那个。">
+  <meta property="og:title" content="听听哪个词不同 · L &amp; N">
+  <meta property="og:description" content="每轮听三个词，其中两个相同。挑出读音不同的那个。">
+  <meta property="og:image" content="https://lazying.art/listen/ln.png">
+  <meta property="og:url" content="https://lazying.art/listen/odd-hans.html">
+  <link rel="canonical" href="https://lazying.art/listen/odd-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/odd.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/odd-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/odd-hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="odd.css">
+</head>
+<body>
+  <header><a href="/" class="brand">LazyingArt</a>
+    <nav><a href="odd.html" lang="en" hreflang="en">EN</a><a href="odd-zh.html" lang="zh-Hant" hreflang="zh-Hant">繁體</a></nav>
+  </header>
+  <main>
+    <h1>没赶上末班车？</h1>
+    <p id="story">每轮听三个词，挑出读音不同的那个。把三轮答案的英文字母拼起来，就知道怎么回家了。</p>
+    <noscript>游戏需要 JavaScript。也可以在下方逐个听。</noscript>
+    <section id="deck" hidden data-game="听听哪个词不同" data-intro="每轮听三个词，其中两个相同。挑出读音不同的那个。" data-play="听三个词" data-replay="再听一次" data-listen="仔细听…" data-yes="答对了！" data-wait="加载音频…" data-stop="停止" data-choose="选 A、B 还是 C？" data-fail="播放中断。请再试一次，或在下方逐个播放。" data-answer="答案" data-yours="你的选择" data-correct="答对" data-summary="三轮答案" data-reveal="CAB！打车回家。" data-copied="链接已复制。" aria-labelledby="question">
+      <div class="line"><span id="round">轮次 <b id="num"></b> / 3</span>
+      <div class="ticket" role="group" aria-label="三轮答案"><b>·</b><b>·</b><b>·</b></div></div>
+      <h2 id="question">哪个词听起来不同？</h2>
+      <p class="languages"><span data-lang="0">英语</span><span data-lang="1">普通话</span><span data-lang="2">粤语</span></p>
+      <div class="players">
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>A</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>B</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>C</strong><span class="word"></span><small></small>
+        </button>
+      </div>
+      <div class="actions"><button id="play" type="button">听三个词</button><button id="next" type="button" hidden>下一轮</button></div>
+      <div id="live" role="status" aria-atomic="true">
+        <p id="status">合成语音 · 不用麦克风</p><p id="hint"></p>
+      </div>
+      <button id="mix" type="button" hidden>换一组</button>
+      <div hidden><p class="tip">听 light 和 night 的开头。</p><p class="tip">蓝 lán 和南 nán 都是第二声，听开头的声母。</p><p class="tip">两个字都是第五声。日常交谈中，不少人会把这两个声母读得一样。</p></div>
+    </section>
+    <div class="invite">
+      <button id="copy" type="button" hidden>复制这组题目的链接</button>
+      <span>题组 <b id="mix-id">060</b></span>
+      <a href="hans.html">逐个词练习 ↗</a>
+    </div>
+    <div id="copied" role="status"></div>
+    <input id="share" type="text" aria-label="复制这组题目的链接" hidden readonly>
+    <section class="app" aria-labelledby="app">
+      <div class="icon"><img src="ln.png" width="48" height="48" alt=""><h2 id="app">L &amp; N</h2></div>
+      <p>这六段示范音频来自我们做的 L & N。想多练几组，还可以在应用里录下自己的声音，回放对照。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6808872450">L &amp; N · App Store <span>US$0.99 · S$0.98</span></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro · Google Play <span>US$0.99 · S$1.48</span></a>
+      </div>
+      <small>付费下载 · 美国和新加坡价格</small>
+      <a class="free" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 可以先试免费版 ↗</a>
+      <small>可选应用内解锁。已经解锁的话，继续用原来的版本就好。</small>
+    </section>
+  </main>
+  <footer><a href="/try/hans.html">口袋读书会</a><a href="hans.html">单词练习</a><span>合成语音 · 不用麦克风</span></footer>
+  <script type="module" src="odd-player.mjs"></script>
+</body>
+</html>

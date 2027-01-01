@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find the odd word · L &amp; N · LazyingArt</title>
+  <meta name="description" content="You’ll hear one word twice and another word once. Pick the one that sounds different.">
+  <meta property="og:title" content="Find the odd word · L &amp; N">
+  <meta property="og:description" content="You’ll hear one word twice and another word once. Pick the one that sounds different.">
+  <meta property="og:image" content="https://lazying.art/listen/ln.png">
+  <meta property="og:url" content="https://lazying.art/listen/odd.html">
+  <link rel="canonical" href="https://lazying.art/listen/odd.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/odd.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/odd-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/odd-hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="odd.css">
+</head>
+<body>
+  <header><a href="/" class="brand">LazyingArt</a>
+    <nav><a href="odd-zh.html" lang="zh-Hant" hreflang="zh-Hant">繁體</a><a href="odd-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体</a></nav>
+  </header>
+  <main>
+    <h1>Missed the last train?</h1>
+    <p id="story">Three letters get you home. Each round plays one word twice and another just once. Pick the one you hear once.</p>
+    <noscript>For the quiz, turn on JavaScript. Or listen to the individual clips below.</noscript>
+    <section id="deck" hidden data-game="Find the odd word" data-intro="You’ll hear one word twice and another word once. Pick the one that sounds different." data-play="Play all three" data-replay="Hear them again" data-listen="Listen…" data-yes="Right!" data-wait="Loading audio…" data-stop="Stop" data-choose="Choose A, B or C." data-fail="Audio stopped. Tap play to try again or choose “Try one word at a time” below." data-answer="Answer" data-yours="You picked" data-correct="Correct" data-summary="Answer key" data-reveal="CAB! Your ride home." data-copied="Link copied." aria-labelledby="question">
+      <div class="line"><span id="round">Round <b id="num"></b> / 3</span>
+      <div class="ticket" role="group" aria-label="Answer key"><b>·</b><b>·</b><b>·</b></div></div>
+      <h2 id="question">Which one sounds different?</h2>
+      <p class="languages"><span data-lang="0">English</span><span data-lang="1">Mandarin</span><span data-lang="2">Cantonese</span></p>
+      <div class="players">
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>A</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>B</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>C</strong><span class="word"></span><small></small>
+        </button>
+      </div>
+      <div class="actions"><button id="play" type="button">Play all three</button><button id="next" type="button" hidden>Next round</button></div>
+      <div id="live" role="status" aria-atomic="true">
+        <p id="status">Synthetic voice · No mic</p><p id="hint"></p>
+      </div>
+      <button id="mix" type="button" hidden>New mix</button>
+      <div hidden><p class="tip">Listen for the first sound in light and night.</p><p class="tip">Both lán and nán rise. Listen to how they start.</p><p class="tip">Both clips use tone 5. Many speakers pronounce these initials alike.</p></div>
+    </section>
+    <div class="invite">
+      <button id="copy" type="button" hidden>Copy this puzzle</button>
+      <span>Mix <b id="mix-id">060</b></span>
+      <a href="./">Try one word at a time ↗</a>
+    </div>
+    <div id="copied" role="status"></div>
+    <input id="share" type="text" aria-label="Copy this puzzle" hidden readonly>
+    <section class="app" aria-labelledby="app">
+      <div class="icon"><img src="ln.png" width="48" height="48" alt=""><h2 id="app">L &amp; N</h2></div>
+      <p>We make L & N. These six clips come from the app. Try more word pairs there and play back your own voice.</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6808872450">L &amp; N · App Store <span>US$0.99</span></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro · Google Play <span>US$0.99</span></a>
+      </div>
+      <small>Paid downloads · US prices</small>
+      <a class="free" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Try the free Android edition first ↗</a>
+      <small>Optional in-app unlock. If you already unlocked it, keep that edition.</small>
+    </section>
+  </main>
+  <footer><a href="/try/">Pocket Book Club</a><a href="./">Single words</a><span>Synthetic voice · No mic</span></footer>
+  <script type="module" src="odd-player.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>邊個讀音唔同？ · L &amp; N · LazyingArt</title>
+  <meta name="description" content="每輪聽三個詞，其中兩個一樣。揀出讀音唔同嗰個。">
+  <meta property="og:title" content="邊個讀音唔同？ · L &amp; N">
+  <meta property="og:description" content="每輪聽三個詞，其中兩個一樣。揀出讀音唔同嗰個。">
+  <meta property="og:image" content="https://lazying.art/listen/ln.png">
+  <meta property="og:url" content="https://lazying.art/listen/odd-zh.html">
+  <link rel="canonical" href="https://lazying.art/listen/odd-zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/odd.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/odd-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/odd-hans.html">
+  <link rel="icon" href="ln.png">
+  <link rel="stylesheet" href="odd.css">
+</head>
+<body>
+  <header><a href="/" class="brand">LazyingArt</a>
+    <nav><a href="odd.html" lang="en" hreflang="en">EN</a><a href="odd-hans.html" lang="zh-Hans" hreflang="zh-Hans">简体</a></nav>
+  </header>
+  <main>
+    <h1>趕唔切尾班車？</h1>
+    <p id="story">每輪聽三個詞，揀出讀音唔同嗰個。將三個字母拼埋，就知點返屋企。</p>
+    <noscript>遊戲需要 JavaScript。亦可以去下面逐個詞聽。</noscript>
+    <section id="deck" hidden data-game="邊個讀音唔同？" data-intro="每輪聽三個詞，其中兩個一樣。揀出讀音唔同嗰個。" data-play="聽三個詞" data-replay="再聽一次" data-listen="留心聽…" data-yes="啱呀！" data-wait="載入緊…" data-stop="停止" data-choose="揀 A、B 定 C？" data-fail="播放中斷。再撳一次，或者去下面逐個聽。" data-answer="答案" data-yours="你揀咗" data-correct="答啱" data-summary="三題答案" data-reveal="CAB！搭的士返屋企。" data-copied="複製咗連結。" aria-labelledby="question">
+      <div class="line"><span id="round">回合 <b id="num"></b> / 3</span>
+      <div class="ticket" role="group" aria-label="三題答案"><b>·</b><b>·</b><b>·</b></div></div>
+      <h2 id="question">邊個讀音唔同？</h2>
+      <p class="languages"><span data-lang="0">英文</span><span data-lang="1">普通話</span><span data-lang="2">粵語</span></p>
+      <div class="players">
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>A</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>B</strong><span class="word"></span><small></small>
+        </button>
+        <button type="button" class="pad" disabled>
+          <span class="led" aria-hidden="true"></span>
+          <strong>C</strong><span class="word"></span><small></small>
+        </button>
+      </div>
+      <div class="actions"><button id="play" type="button">聽三個詞</button><button id="next" type="button" hidden>下一題</button></div>
+      <div id="live" role="status" aria-atomic="true">
+        <p id="status">合成語音 · 唔使用咪</p><p id="hint"></p>
+      </div>
+      <button id="mix" type="button" hidden>重新洗牌</button>
+      <div hidden><p class="tip">留意 light 同 night 嘅開頭。</p><p class="tip">藍 lán 同南 nán 都係第二聲，分別喺開頭。</p><p class="tip">兩個字都係第五聲。好多人平時會將兩個聲母讀成一樣。</p></div>
+    </section>
+    <div class="invite">
+      <button id="copy" type="button" hidden>複製呢組題目嘅連結</button>
+      <span>題組 <b id="mix-id">060</b></span>
+      <a href="zh.html">逐個詞練習 ↗</a>
+    </div>
+    <div id="copied" role="status"></div>
+    <input id="share" type="text" aria-label="複製呢組題目嘅連結" hidden readonly>
+    <section class="app" aria-labelledby="app">
+      <div class="icon"><img src="ln.png" width="48" height="48" alt=""><h2 id="app">L &amp; N</h2></div>
+      <p>我哋做嘅 L & N 有呢六段示範錄音。想試多幾組？用 App 仲可以錄低自己把聲，播返嚟聽。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6808872450">L &amp; N · App Store <span>HK$8 · NT$30</span></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro · Google Play <span>HK$8 · NT$34</span></a>
+      </div>
+      <small>付費下載 · 香港及台灣價格</small>
+      <a class="free" href="https://play.google.com/store/apps/details?id=art.lazying.landn">Android 可以先試免費版 ↗</a>
+      <small>可選擇喺 App 內解鎖。已經解鎖就繼續用原本嗰個版本。</small>
+    </section>
+  </main>
+  <footer><a href="/try/zh.html">口袋讀書會</a><a href="zh.html">單字練習</a><span>合成語音 · 唔使用咪</span></footer>
+  <script type="module" src="odd-player.mjs"></script>
+</body>
+</html>
