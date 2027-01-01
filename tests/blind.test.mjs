@@ -61,3 +61,14 @@ for(const [lang,ext,hub] of languages) {
     assert.ok(card.readUInt32BE(20)>600)
   })
 }
+test('new book and snow games have localized direct links on the profile destination', () => {
+  const profile = html('index.html')
+  const puzzles = profile.split('<div class="quick-trials">')[1].split('</div>')[0]
+  for (const [shortcut, path] of [['snow','listen/printshop'],['blind','try/blind']]) {
+    assert.ok(puzzles.includes('class="'+shortcut+'-shortcut" href="'+path+'.html" target="_blank" rel="noopener noreferrer"'))
+    assert.ok(puzzles.includes('data-i18n="'+shortcut+'_shortcut"'))
+    assert.equal((profile.match(new RegExp(shortcut + "_shortcut: '[^']+',", 'g')) || []).length,13)
+    assert.ok(profile.includes("querySelector('."+shortcut+"-shortcut')?.setAttribute('href', '"+path+"' + quizSuffix)"))
+    for(const [lang,suffix] of languages) assert.ok(html(path+suffix+'.html').includes('<html lang="'+lang+'">'))
+  }
+})
