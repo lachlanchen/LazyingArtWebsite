@@ -24,7 +24,7 @@
   <main>
     <h1>Let one book choose the next</h1>
     <p class="lead">Choose six books. Let the people in them pick the other six. Here’s a year of pairs to try, starting with a girl who wants her favourite book back.</p>
-    <p class="actions"><a class="primary" href="pairs.pdf" download>Save checklist · PDF</a><a href="#offline">Read offline</a></p>
+    <p class="actions"><a class="primary" href="pairs.pdf" download>Save checklist · PDF</a><a href="#log">Reading log</a><a href="#offline">Read offline</a></p>
     <p class="hint">Tap a title to read free in Bunko. The scene numbers refer to the first book in each pair.</p>
     <ol>
     <li>
@@ -71,6 +71,29 @@
     </li>
     </ol>
     <p class="print"><strong>Your own pair</strong> <span></span> → <span></span></p>
+    <section id="log" aria-labelledby="log-title">
+      <h2 id="log-title">Who put this book on your list?</h2>
+      <p>Leave room for a name and a sentence to send them when you finish. If the name happens to be Jane Eyre, you can keep the letter.</p>
+      <div class="slip">
+        <strong>Gulliver’s Travels</strong>
+        <span>From Jane Eyre, chapter 3</span>
+        <p>Dear Jane, I think I’d have shut the book at the picture of the giants too.</p>
+      </div>
+      <p>Save the log with all twelve titles, or copy a blank entry for your next book.</p>
+      <div class="actions">
+        <a class="primary" href="reading-log.txt" download>Notes · TXT</a>
+        <a href="reading-log.csv" download>Spreadsheet · CSV</a>
+      </div>
+      <details>
+        <summary>One blank entry</summary>
+        <label for="entry">Select the text and copy it into your notes.</label>
+        <textarea id="entry" readonly rows="5">☐ ___
+Who put it on my list?  ___
+Finished  ___
+What I’d tell them  ___</textarea>
+      </details>
+      <p class="hint">Any notes app works. We also make <a href="https://aimemo.lazying.art/">AiMemo</a>. Sign in to write a note for free on the web. AI plans are optional.</p>
+    </section>
     <aside id="offline">
       <h2>Take a pair on the train</h2>
       <p>We make Bunko. To read on your phone without a signal, download both books in our paid app before you leave.</p>

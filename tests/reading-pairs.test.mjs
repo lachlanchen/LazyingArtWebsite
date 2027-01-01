@@ -49,4 +49,37 @@ for (const [lang, home, page, other] of [
     assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, 1);
     for (const id of ids.flat()) assert.ok(pdf.includes(reader + id));
   });
+  test(lang + ' reading log travels with the reader in notes or a spreadsheet', () => {
+    const name = page.replace('pairs', 'reading-log');
+    for (const ext of ['csv', 'txt']) {
+      assert.ok(html.includes('href="' + name + '.' + ext + '" download'));
+    }
+    const csv = read('try/' + name + '.csv');
+    assert.ok(csv.startsWith('\uFEFF'));
+    const [labels, ...rows] = csv.slice(1).trimEnd().split('\n').map(line => line.split(','));
+    assert.equal(labels.length, 4);
+    assert.equal(rows.length, 12);
+    const titles = [...html.matchAll(/<h2><a.*?>([^<]+)<\/a>.*?<a [^>]+>([^<]+)<\/a><\/h2>/g)]
+      .flatMap(m => m.slice(1, 3));
+    assert.deepEqual(rows.map(row => row[0]), titles);
+    const blank = html.match(/<textarea id="entry" readonly[^>]*>([^<]*)<\/textarea>/)[1];
+    const [first, source, date, thought] = blank.split('\n');
+    const cards = read('try/' + name + '.txt').trimEnd().split('\n\n');
+    assert.equal(cards.length, 13);
+    assert.equal(cards.pop(), blank);
+    rows.forEach((row, i) => {
+      assert.equal(row.length, 4);
+      for (const cell of row) assert.doesNotMatch(cell, /^\s*[=+\-@]|["\t\r]/);
+      const [title, from, ...empty] = row;
+      assert.deepEqual(empty, ['', '']);
+      if (i % 2) {
+        assert.ok(from.includes(titles[i - 1]));
+        assert.ok(from.includes(['3', '23', '4', '3', '31', lang === 'en' ? 'Reading' : '閱讀'][(i - 1) / 2]));
+      } else assert.equal(from, '');
+      assert.equal(cards[i], [first.replace('___', title), source.replace('___', from || '___'), date, thought].join('\n'));
+    });
+    assert.ok(html.includes('href="#log"'));
+    assert.ok(html.includes('href="https://aimemo.lazying.art/"'));
+    assert.match(html, /Sign in to write a note for free|登入.*免費寫筆記/);
+  });
 }

@@ -18,6 +18,14 @@ li h2 a:first-child{grid-column:1/-1}
 li h2 span{color:#8a3a24;font-size:1.45rem}
 .ask{margin:1rem 0 0;padding-top:.9rem;border-top:1px dashed var(--line);color:#774022;font-weight:600}
 .print{display:none}
+#log h2{margin-top:0}
+#log .slip{display:grid;gap:.15rem;max-width:33rem;padding:.9rem 1.1rem;border-left:.3rem solid #ae512d;background:#f9eddb}
+#log .slip strong{font:700 1.16rem var(--book)}
+#log .slip span{font-size:.92rem;color:#774022}
+#log .slip p{margin:.35rem 0 0;font-family:var(--book)}
+#log textarea{display:block;width:100%;max-width:32rem;margin-top:.55rem;padding:.75rem;color:var(--ink);font:inherit;background:#fff;border:1px solid #498173;border-radius:.45rem;resize:vertical;user-select:all}
+#log textarea:focus-visible{outline:3px solid #c14916;outline-offset:4px}
+#log .hint{margin-bottom:0}
 #offline{scroll-margin-top:1rem}
 @page{size:A4;margin:14mm 15mm}
 @media print{
@@ -26,7 +34,7 @@ li h2 span{color:#8a3a24;font-size:1.45rem}
   header{padding:.2em 0 .6em;border-color:#134940}
   header .brand{font:700 11pt "Liberation Sans","Noto Sans CJK TC",sans-serif;text-transform:uppercase;letter-spacing:.1em;min-height:0}
   a{text-decoration:none}
-  header .switch,.actions,#offline{display:none}
+  header .switch,.actions,#log,#offline{display:none}
   h1,li h2{font-family:"Liberation Serif","Noto Serif CJK TC",serif}
   h1{font-size:25pt;margin:11pt 0 5pt;letter-spacing:-.02em}
   p.lead,.hint{max-width:none;line-height:1.3;margin:.3em 0}

@@ -24,7 +24,7 @@
   <main>
     <h1>下一本，<wbr><span>讓書裡的人來選</span></h1>
     <p class="lead">一年讀十二本，自己只挑六本，另外六本交給書裡的人。先從一個想重讀舊書的女孩開始。</p>
-    <p class="actions"><a class="primary" href="pairs-zh.pdf" download>下載單頁書單 · PDF</a><a href="#offline">離線閱讀</a></p>
+    <p class="actions"><a class="primary" href="pairs-zh.pdf" download>下載單頁書單 · PDF</a><a href="#log">閱讀紀錄</a><a href="#offline">離線閱讀</a></p>
     <p class="hint">點書名就能在 Bunko 免費讀。段落位置都在每組的第一本書。</p>
     <ol>
     <li>
@@ -71,6 +71,29 @@
     </li>
     </ol>
     <p class="print"><strong>你的第七組</strong> <span></span> → <span></span></p>
+    <section id="log" aria-labelledby="log-title">
+      <h2 id="log-title">是誰讓你想讀這本書？</h2>
+      <p>記下那個人的名字。讀完時，寫一句想回給對方的話。如果那個人是林黛玉，這封信就留給自己吧。</p>
+      <div class="slip">
+        <strong>《西廂記》</strong>
+        <span>讀到《紅樓夢》第 23 回，跟著黛玉讀</span>
+        <p>黛玉，妳一頓飯的工夫就讀完十六齣，我的飯都涼了，還在讀第一齣。</p>
+      </div>
+      <p>下載填好十二本書名的紀錄表，或複製一張空白書卡，留給下一本書。</p>
+      <div class="actions">
+        <a class="primary" href="reading-log-zh.txt" download>筆記 · TXT</a>
+        <a href="reading-log-zh.csv" download>試算表 · CSV</a>
+      </div>
+      <details>
+        <summary>空白書卡</summary>
+        <label for="entry">選取下方文字，複製到筆記裡。</label>
+        <textarea id="entry" readonly rows="5">☐ ___
+是誰讓我想讀？　___
+讀完日期　___
+想回給對方的一句話　___</textarea>
+      </details>
+      <p class="hint">用你慣用的筆記工具就好。也可以登入我們做的 <a href="https://aimemo.lazying.art/">AiMemo</a>，在網頁上免費寫筆記。AI 付費方案自由選用。</p>
+    </section>
     <aside id="offline">
       <h2>帶兩本書上車</h2>
       <p>Bunko 是我們做的閱讀軟體。搭車前可以先用付費版 App 下載兩本書，沒訊號時也能讀。</p>
