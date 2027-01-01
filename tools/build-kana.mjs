@@ -1,3 +1,4 @@
+import {copy as postcards} from '../listen/postcard-copy.mjs';
 import { preview, puzzleLink } from './puzzle-preview.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { versions } from '../listen/kana-copy.mjs';
@@ -102,6 +103,7 @@ ${refs}
         <a href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese">Google Play ↗<span>${c.play}</span><b>${c.prices[1]}</b></a>
       </div>
       <small>${c.priceNote} <time datetime="2027-01-01">2027-01-01</time>. ${c.terms}</small>
+      <a class="reading" href="${c.file.replace('kana','postcard')}">${postcards[c.lang].link}</a>
       <a class="reading" href="/try/${c.file.replace('kana','train')}">${c.train} →</a>
       <a href="${c.home}">${c.other} →</a>
     </section>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>一个小小的「っ」，四种请求 · ClearPair · LazyingArt</title>
+  <meta name="description" content="去邮局、餐桌、试衣间和理发店走一圈。手里只有两张日语纸条，哪一张该递给谁？">
+  <link rel="canonical" href="https://lazying.art/listen/postcard-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/listen/postcard.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/listen/postcard-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/listen/postcard-hans.html">
+  <meta property="og:url" content="https://lazying.art/listen/postcard-hans.html">
+  <meta property="og:title" content="一个小小的「っ」，四种请求">
+  <meta property="og:description" content="去邮局、餐桌、试衣间和理发店走一圈。手里只有两张日语纸条，哪一张该递给谁？">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/media/puzzles/postcard.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="信封上方有两张纸条，分别写着「きてください」和「きってください」。第二张在「き」和「て」之间多了一个小「っ」。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/logos/apps/clearpair-japanese.webp">
+  <link rel="stylesheet" href="postcard.css">
+  <link rel="stylesheet" href="/media/puzzles/link.css">
+  <script type="module" src="postcard.mjs"></script>
+  <script type="module" src="/media/puzzles/link.mjs"></script>
+</head>
+<body>
+  <header><a href="/">LazyingArt</a><nav aria-label="页面语言"><a lang="en" href="postcard.html">English</a><a lang="zh-Hant" href="postcard-zh.html">繁體</a></nav></header>
+  <main>
+    <h1>一个小小的「っ」，四种请求</h1>
+    <p>手里有两张纸条，每张各用两次。这一站该递出哪一张？</p>
+    <section id="game" aria-labelledby="scene-title" hidden>
+      <div class="stamp">
+        <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use id="scene" href="#pic-post"/></svg>
+        <h2 id="scene-title"></h2>
+        <span id="counter"></span>
+      </div>
+      <p id="question"></p>
+      <div id="slips" role="group" aria-labelledby="scene-title question">
+        <button type="button" lang="ja" aria-describedby="question">きてください</button>
+        <button type="button" lang="ja" aria-describedby="question">きってください</button>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div id="response" hidden>
+          <span id="feedback"></span>
+          <span id="reading" lang="ja"></span> →
+          <strong id="written" lang="ja"></strong>
+          <p id="explanation"></p>
+        </div>
+      </div>
+      <button id="next" type="button" hidden></button>
+    </section>
+    <div id="done" hidden>
+      <h2 id="summary" tabindex="-1"></h2>
+      <button type="button" id="again">再玩一次 ↻</button>
+    </div>
+    <section id="paper">
+      <h2>两张纸条</h2>
+      <p>沿虚线剪下两张纸条，在四个地方各用一次，再核对下方的答案。</p>
+      <div class="cut" lang="ja"><span>きてください</span><span>きってください</span></div>
+      <ol>
+        <li><strong>邮局</strong> · 明信片写好了，想在柜台买一张邮票。</li>
+        <li><strong>晚餐邀请</strong> · 餐桌还有一个空位。邀请新邻居来吃饭。</li>
+        <li><strong>试衣间</strong> · 你正准备修改大衣，想请客人穿上给你看。</li>
+        <li><strong>理发店</strong> · 指着发梢，请理发师剪一下。</li>
+      </ol>
+      <div class="answer-strip">
+        <h2>为什么有四个答案？</h2>
+        <ol>
+          <li>邮局 · <strong class="word" lang="ja">きってください → 切手ください。</strong><br>请给我邮票。口语里，切手后面的「を」可以省略。</li>
+          <li>晚餐邀请 · <strong class="word" lang="ja">きてください → 来てください。</strong><br>请过来。这里的「きて」来自「来る」，意思是来。</li>
+          <li>试衣间 · <strong class="word" lang="ja">きてください → 着てください。</strong><br>请穿上。这里的「きて」来自「着る」，意思是穿。</li>
+          <li>理发店 · <strong class="word" lang="ja">きってください → 切ってください。</strong><br>请帮我剪。这里的「きって」来自「切る」，意思是剪。</li>
+        </ol>
+        <strong lang="ja">き・て　　き・っ・て</strong>
+        <p>每格拍一下。读到小「っ」时，舌尖摆好要发 t 音的位置，停一拍，等到「て」才放开。小「っ」占一拍，不用念出「tsu」。</p>
+        <small>ClearPair · https://lazying.art/listen/postcard-hans.html</small>
+      </div>
+    </section>
+    <details id="key">
+      <summary>为什么有四个答案？</summary>
+      <p>有没有小「っ」，决定你读哪一行。站在谁面前，才知道这句话在说什么。</p>
+      <ol>
+          <li>邮局 · <strong class="word" lang="ja">きってください → 切手ください。</strong><br>请给我邮票。口语里，切手后面的「を」可以省略。</li>
+          <li>晚餐邀请 · <strong class="word" lang="ja">きてください → 来てください。</strong><br>请过来。这里的「きて」来自「来る」，意思是来。</li>
+          <li>试衣间 · <strong class="word" lang="ja">きてください → 着てください。</strong><br>请穿上。这里的「きて」来自「着る」，意思是穿。</li>
+          <li>理发店 · <strong class="word" lang="ja">きってください → 切ってください。</strong><br>请帮我剪。这里的「きって」来自「切る」，意思是剪。</li>
+      </ol>
+      <h2>跟着节拍读</h2>
+      <p>每格拍一下。读到小「っ」时，舌尖摆好要发 t 音的位置，停一拍，等到「て」才放开。小「っ」占一拍，不用念出「tsu」。</p>
+      <div class="row"><span class="taps" lang="ja"><b>き</b><b>て</b></span><span>请过来，或请穿上</span></div>
+      <div class="row"><span class="taps" lang="ja"><b>き</b><b class="small">っ</b><b>て</b></span><span>买邮票，或请人剪</span></div>
+      <p><a href="https://ryugakuat.jp/article/20250307_en/">再练一组促音 ↗</a></p>
+      <h2>两个人怎么玩？</h2><p>抄好两张纸条。一个人用动作演出情境，另一个人选一张纸条读给对方听。交换角色再玩一轮。</p>
+      <button type="button" id="print" hidden>打印两张纸条和答案</button>
+    </details>
+    <div class="puzzle-link" hidden>
+    <button type="button" data-success="已复制链接，答案留在这里。" data-manual="请选择并复制下方链接。">复制题目链接</button>
+    <span role="status"></span>
+    <input type="text" readonly hidden aria-label="复制题目链接">
+  </div>
+    <aside aria-labelledby="course">
+      <h2 id="course"><img src="/logos/apps/clearpair-japanese.webp" width="40" height="40" alt="">把这对词装进口袋</h2>
+      <p>我们做的 ClearPair 日语课里，有「来て／切手」，也有「坂」（坡道）和「作家」。这里的四站游戏是免费延伸练习，不用登录，也不会开启麦克风。</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/app/id6819458905">App Store ↗<span>全部 8 门课</span><b>中国 ¥8 · 新加坡 S$0.98</b></a>
+        <a href="https://play.google.com/store/apps/details?id=art.lazying.clearpair.japanese">Google Play ↗<span>日语单科</span><b>新加坡 S$1.48</b></a>
+      </div>
+      <small>付费下载 · 价格核对于 <time datetime="2027-01-01">2027-01-01</time>. 实际售价与供应地区以当地商店为准。</small>
+    </aside>
+  </main>
+  <footer>
+    <a href="kana-hans.html">再试四个片假名 →</a>
+    <a href="/try/hans.html">口袋读书会 →</a>
+  </footer>
+  <svg width="0" height="0" aria-hidden="true"><defs>
+    <symbol viewBox="0 0 48 48" id="pic-post"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="m6 12 18 14 18-14M7 36l12-13m22 13L29 23"/></symbol>
+    <symbol viewBox="0 0 48 48" id="pic-party"><path d="M7 37h34M9 37V20h30v17M9 26q5 7 10 0 5 7 10 0 5 7 10 0M16 20v-7m8 7v-7m8 7v-7M16 8v-2m8 2V6m8 2V6"/></symbol>
+    <symbol viewBox="0 0 48 48" id="pic-coat"><path d="M17 7 9 12 4 30l6 2 4-10-2 20h24l-2-20 4 10 6-2-5-18-8-5M17 7h14l-7 13-7-13m7 13v21"/></symbol>
+    <symbol viewBox="0 0 48 48" id="pic-salon"><circle cx="13" cy="35" r="6"/><circle cx="35" cy="35" r="6"/><path d="m17 30 22-24M31 30 9 6"/></symbol>
+  </defs></svg>
+</body>
+</html>

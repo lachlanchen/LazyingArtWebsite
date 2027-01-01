@@ -4,7 +4,7 @@ import test from 'node:test';
 import {preview, puzzleLink} from '../tools/puzzle-preview.mjs';
 
 const file = p => readFileSync(new URL('../' + p, import.meta.url));
-for (const kind of ['light','kana','odd']) {
+for (const kind of ['light','kana','odd','postcard']) {
   test(kind + ' can be sent as a question in each language', () => {
     const image = file('media/puzzles/' + kind + '.png');
     assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');

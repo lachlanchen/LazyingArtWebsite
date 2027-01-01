@@ -1,3 +1,4 @@
+import {copy as postcards} from '../listen/postcard-copy.mjs';
 const text = {
   en: {
     kana: 'シ, ン, ツ and ソ above four blank spaces in the Japanese words for Lawson and T-shirt.',
@@ -21,8 +22,8 @@ const text = {
 };
 
 export function preview(kind, lang) {
-  const alt = text[lang][kind];
-  if (!['light','kana','odd'].includes(kind) || !alt) throw new Error('Missing puzzle description');
+  const alt = kind==='postcard' ? postcards[lang].art : text[lang][kind];
+  if (!['light','kana','odd','postcard'].includes(kind) || !alt) throw new Error('Missing puzzle description');
   return `<meta property="og:type" content="website">
   <meta property="og:image" content="https://lazying.art/media/puzzles/${kind}.png">
   <meta property="og:image:type" content="image/png">
