@@ -44,6 +44,30 @@ test('kana, last train and the paper leaf are reachable in one tap and track lan
   }
 });
 
+test('dim sum and two against three have direct links in every menu language', () => {
+  const row = home.split('<div class="quick-trials">')[1].split('</div>')[0];
+  for (const [key, target] of [['duet','first-pulse/duet.html'],['dimsum','yum-cha/en.html']]) {
+    assert.ok(row.includes('class="'+key+'-shortcut" href="'+target+'"'));
+    assert.ok(row.includes('data-i18n="'+key+'_shortcut"'));
+    assert.equal((home.match(new RegExp(key + "_shortcut: '[^']+',", 'g')) || []).length, 13);
+  }
+  const start = home.indexOf('function applyTranslations(lang)');
+  const change = home.slice(home.indexOf('const locale = ', start),home.indexOf("document.querySelectorAll('[data-i18n]')", start));
+  const links = new Map();
+  for (const lang of ['en','zh-Hant','zh-Hans','ja','ko','ar','vi','fr','es','pt','de','ru','tr','zh-Hans','en']) {
+    vm.runInNewContext(change, {lang, document:{querySelector(selector) {
+      return {setAttribute(key, value) {assert.equal(key, 'href'); links.set(selector, value);}};
+    }}});
+    const rhythm = links.get('.duet-shortcut');
+    const clock = links.get('.dimsum-shortcut');
+    const zh = ['zh-Hant','zh-Hans'].includes(lang);
+    assert.equal(rhythm, 'first-pulse/duet' + ({'zh-Hant':'-zh','zh-Hans':'-hans'}[lang] || '') + '.html');
+    assert.equal(clock, zh ? 'yum-cha/' : lang==='ja' ? 'yum-cha/ja.html' : 'yum-cha/en.html');
+    assert.ok(load(rhythm).includes('<html lang="'+(zh ? lang : 'en')+'">'));
+    assert.ok(load(clock+(zh?'index.html':'')).includes('<html lang="'+(zh?'zh-Hant':lang==='ja'?'ja':'en')+'">'));
+  }
+});
+
 function profile({cached = null, denied = false} = {}) {
   let resolveHint, hints = 0;
   const lang = {addEventListener(name, fn) {this[name] = fn;}};
