@@ -116,3 +116,16 @@ footer { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .4re
 @media(forced-colors:active) {
   .peek-tabs [aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-4px }
 }
+
+.menu-example { margin-top:.85rem; border:1px solid var(--line); background:#f7f7fd; border-radius:.85rem; padding:0 .78rem }
+.menu-example summary { color:var(--royal); text-wrap:pretty; line-height:1.4 }
+.menu-example summary:focus-visible { outline-offset:0; border-radius:.38rem }
+.menu-example .example-body { display:grid; grid-template-columns:min(34%,8.75rem) minmax(0,1fr); align-items:center; gap:clamp(.7rem,3.5vw,1.4rem); padding:.56rem 0 .9rem }
+.menu-example .screen { cursor:zoom-in }
+.menu-example img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.6rem }
+.menu-example small { color:#525276; font-size:.83rem; display:block }
+.menu-example p { line-height:1.52; text-wrap:pretty; margin:.5rem 0 }
+@media(max-width:360px) {
+  .menu-example .example-body { grid-template-columns:minmax(0,1fr); gap:.5rem }
+  .menu-example .screen { justify-self:center; width:7.2rem }
+}
