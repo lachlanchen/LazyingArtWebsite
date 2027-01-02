@@ -132,7 +132,12 @@ for (const [suffix,base] of [['','index'],['-zh','zh'],['-hans','hans']]) {
       assert.equal((bar.match(/aria-current="page"/g)||[]).length,1);
       const links=[...bar.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
       const duet='duet'+suffix+'.html';
-      assert.deepEqual(links,detail?[home,home+'#bass',duet,'#apps']:['#bass',next,duet,'#apps']);
+      const ear='one'+suffix+'.html';
+      assert.deepEqual(links,detail?[home,ear,home+'#bass',duet,'#apps']:[ear,'#bass',next,duet,'#apps']);
+      assert.ok(bar.includes('href="'+ear+'" target="_blank" rel="noopener noreferrer">Em vs E</a>'));
+      const lesson=read('first-pulse/'+ear);
+      assert.ok(lesson.includes('id="quiz"'));
+      assert.equal(lesson.match(/<html lang="([^"]+)"/)[1],page.match(/<html lang="([^"]+)"/)[1]);
       assert.equal((page.match(/id="apps"/g)||[]).length,1);
       if(!detail)assert.equal((page.match(/id="bass"/g)||[]).length,1);
       const buy=page.split('id="apps"')[1].split('</section>')[0];

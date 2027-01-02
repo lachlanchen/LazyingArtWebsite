@@ -37,10 +37,10 @@ nav a[aria-current], nav a:hover { background:var(--ink); color:white; }
 .practice-menu a:last-child { margin-left:auto; border:1px solid var(--green); }
 .practice-menu a:hover { color:white; }
 #apps, #bass { scroll-margin-top:.65rem; }
-@media (max-width:32rem) {
-  .practice-menu { gap:.2rem; justify-content:space-between; }
-  .practice-menu > * { padding:.1rem clamp(.2rem,1vw,.4rem); font-size:clamp(.81rem,3.68vw,.95rem); }
-  .practice-menu a:last-child { margin-left:0; padding-inline:.55rem; }
+@media (max-width:48rem) {
+  .practice-menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.2rem; }
+  .practice-menu > * { padding:.1rem .2rem; font-size:clamp(.875rem,3.96vw,.96rem); }
+  .practice-menu a:last-child { margin-left:0; }
 }
 main, .buy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(1.75rem,6vw,4rem); }
 main { align-items:center; padding:2.3rem 0; row-gap:1.3rem; }

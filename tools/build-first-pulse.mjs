@@ -391,6 +391,7 @@ function practiceMenu(e, isRing) {
     : `<span aria-current="page">${title}</span>`;
   return `<nav class="practice-menu" aria-label="${label}">
   ${entry(start, 'Em → Am')}
+  ${entry(ring[e.lang].file.replace('ring', 'one'), 'Em vs E')}
   ${entry(start + '#bass', bass)}
   ${entry(isRing ? '' : ring[e.lang].file, chord)}
   ${entry(ring[e.lang].file.replace('ring', 'duet'), rhythm)}
