@@ -65,6 +65,8 @@ h2 img,.courses img { border-radius: 25% }
 .row { gap: .57rem; align-items: stretch }
 .buy { background: var(--royal); color: white; flex: 1 1 7.5rem; padding: .82rem .44rem; border-radius: .91rem; text-decoration: none; justify-content: center; flex-direction: column; text-align: center; line-height: 1.35; gap: .19rem }
 .buy small { font-size: .91rem; color: #fff; font-weight: 500 }
+.mini-games { display:flex; gap:0 1rem; flex-wrap:wrap; justify-content:space-between; border-top:1px solid #65668d; margin-top:.25rem }
+.mini-games img { margin-right:.35em }
 .trial { padding: .6rem 0; font-size: .95rem; text-wrap: balance }
 .offer .meta { font-size: .89rem; color: #484469; margin-bottom: 0; text-wrap: balance }
 .offer .jump { margin-top: .3rem }

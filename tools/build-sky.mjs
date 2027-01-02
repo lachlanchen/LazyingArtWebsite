@@ -113,6 +113,7 @@ function render(simple) {
     <p class="fine">${t('合成語音 · 唔使開咪','合成语音 · 无需麦克风')}<small lang="en">Synthetic voices · No mic or login</small></p>
   </div>
   <a id="sheet" href="${file}.pdf">${pdf}<small lang="en">Six cut-out cards · Free PDF</small></a>
+  <a class="preview-jump" href="#adults">${t("家長睇示範同價錢","家长看演示和价格")} · <span lang="en">L &amp; N app preview &amp; prices ↓</span></a>
   <section class="teach">
     <h2>${role} <small lang="en">For families</small></h2>
     <p>${how}</p>
@@ -120,6 +121,8 @@ function render(simple) {
     <p>${writing}</p>
     <p>${tops}</p>
     <p lang="en">Match the words to the pictures, read them aloud and copy one character. Cover the tops of the two L characters with a finger. Which one has bamboo on top?</p>
+    <p>${t('對住鏡講兩次「南」，普通話 nán，廣東話 naam4。邊次讀到尾會合埋嘴唇？再試「藍」字。','对着镜子念两次“南”，普通话 nán，粤语 naam4。哪一次收尾时双唇会合上？再试试“蓝”字。')}</p>
+    <p lang="en">Try 南 in a mirror. Say nán in Mandarin and naam4 in Cantonese. Watch your lips meet for the final m. Now try ${t('藍','蓝')}.</p>
     <details id="key">
       <summary>${t('答案同讀音','答案和读音')} · Answer key</summary>
       <p>${explain}</p>
@@ -136,15 +139,24 @@ function render(simple) {
       <p class="refs"><a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/pho-rel.php?s1=l&amp;s2=aam&amp;s3=4">${t('藍、籃','蓝、篮')} ↗</a> · <a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-can/pho-rel.php?s1=n&amp;s2=aam&amp;s3=4">南、男 ↗</a> · ${t('中大《粵語審音配詞字庫》','中大《粤语审音配词字库》')}</p>
     </details>
   </section>
-  <aside>
-    <h2>L &amp; N <small lang="en">For adults</small></h2>
-    <p>${t('圖卡同網上遊戲免費。我哋整嘅 L &amp; N app 有更多詞對，仲可以錄低自己把聲，再播返嚟聽。','图卡和网页游戏免费。我们做的 L &amp; N 应用提供更多词对，还能录下自己的声音再播放。')}</p>
-    <p lang="en">The cards and game are free. We make L &amp; N for practising more word pairs and listening back to your voice. ${t('Paid downloads below show US prices.', 'US prices for both stores, plus the mainland China App Store price. Checked January 1, 2027.')}</p>
+  <aside id="adults" aria-labelledby="preview-name">
+    <h2 id="preview-name">L &amp; N <small lang="en">For adults</small></h2>
+    <p>${t('圖卡同遊戲免費。想練多幾對字？我哋整嘅 L &amp; N app 可以錄低自己把聲，再播返嚟聽。','图卡和网页游戏免费。我们做的 L &amp; N 应用提供更多词对，还能录下自己的声音再播放。')}</p>
+    <p lang="en">The cards and game are free. Our L &amp; N app adds more word pairs and voice recording. ${t('Prices checked January 2, 2027. Your store shows the local price.', 'US prices for both stores, plus the mainland China App Store price. Checked January 1, 2027.')}</p>
     <div class="buy">
-      <a href="https://apps.apple.com/app/id6808872450">L &amp; N ${t('<small>App Store · US$0.99</small>', '<small>App Store</small><small>中国大陆 ¥8</small><small>US$0.99</small>')}</a>
-      <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro <small>Google Play · US$0.99</small></a>
+      <a href="https://apps.apple.com/app/id6808872450">L &amp; N ${t('<small>App Store</small><small>HK$8 · NT$30</small><small>US$0.99</small>', '<small>App Store</small><small>中国大陆 ¥8</small><small>US$0.99</small>')}</a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.landn.pro">L &amp; N Pro <small>Google Play</small>${t('<small>HK$8 · NT$34</small>', '')}<small>US$0.99</small></a>
     </div>
-    <a href="https://play.google.com/store/apps/details?id=art.lazying.landn">${t('Android 免費版，另可在 app 內解鎖','Android 免费版，可在应用内解锁')}<small lang="en">Free Android edition · Optional in-app unlock ↗</small></a>
+    <a href="https://play.google.com/store/apps/details?id=art.lazying.landn">${t('Android 免費版 · 可另購解鎖','Android 免费版 · 可另购解锁')}<small lang="en">Free Android edition · Optional in-app unlock</small></a>
+    <figure class="recording">
+      <img loading="lazy" width="222" height="480" src="sample-voice.jpg" alt="${t('粵語練習畫面有「你」nei5、示範音同錄音掣。','粤语练习页面显示「你」nei5、示范音和录音键。')}">
+      <figcaption>
+        <b>${t('你點讀「你」？','“你”怎么读？')}</b>
+        <p>${t('用 app 錄低「你」字，同示範音輪住播。聽吓開頭個音係咪一樣。','在应用里录下“你”字，和示范音交替播放。听听开头是否一样。')}</p>
+        <p lang="en">In the app, record 你. Play the example, then your voice. How does the first sound compare?</p>
+        <small lang="en">App Store preview · AI-assisted background</small>
+      </figcaption>
+    </figure>
   </aside>
   <footer><a href="/">LazyingArt</a><a href="${home}">L &amp; N</a></footer>
 </main>
@@ -179,3 +191,7 @@ for (const simple of [false,true]) {
   if (process.argv.includes('--check')) assert.equal(readFileSync(path,'utf8'),render(simple));
   else writeFileSync(path,render(simple));
 }
+const buttonArt = art[1].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ') + '\n';
+const pumpkin = new URL('../listen/sky-pumpkin.svg', import.meta.url);
+if (process.argv.includes('--check')) assert.equal(readFileSync(pumpkin, 'utf8'), buttonArt);
+else writeFileSync(pumpkin, buttonArt);

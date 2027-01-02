@@ -108,3 +108,38 @@ test('interrupted, replayed and failed audio cannot unlock a new question', () =
   assert.equal(next.textContent,'next');
   assert.ok(cards.every(c=>c.disabled));
 });
+
+test('reach the matching picture round from each language before the extended practice menu', () => {
+  for (const [name, kind, end] of [['index', 'sky', ''], ['zh', 'sky', '-zh'], ['hans', 'sky-hans', '-hans']]) {
+    const home=load('listen/'+name+'.html');
+    const trail=home.split('class="mini-games"')[1].split('</div>')[0];
+    assert.ok(home.indexOf(trail)<home.indexOf('id="get"'));
+    assert.match(trail, /<img src="sky-pumpkin.svg" width="35" height="28" alt="">/);
+    assert.ok(trail.includes('href="'+kind+'.html"'));
+    assert.ok(trail.includes('href="odd'+end+'.html"'));
+    assert.match(trail, /南瓜|Pumpkin/);
+  }
+  const icon=load('listen/sky-pumpkin.svg').trim().replace(' xmlns="http://www.w3.org/2000/svg"', '');
+  assert.ok(load('listen/sky.html').includes(icon));
+});
+
+test('keep recording in the optional app and the free printable cards independent of the preview', () => {
+  for(const suffix of ['', '-hans']){
+    const [screen, paper]=load('listen/sky'+suffix+'.html').split('<article class="paper">');
+    assert.ok(screen.indexOf('id="sheet"')<screen.indexOf('href="#adults"'));
+    assert.match(screen, /href="#adults"[\s\S]+<aside id="adults" aria-labelledby="preview-name">[\s\S]+id="preview-name"[\s\S]+For adults/);
+    assert.match(screen, /nán in Mandarin and naam4 in Cantonese/);
+    assert.match(screen, /<img loading="lazy" width="222" height="480" src="sample-voice.jpg" alt="[^"]+nei5[^"]+">/);
+    assert.match(screen, /App Store preview · AI-assisted background/);
+    assert.doesNotMatch(paper, /sample-voice|#adults|app preview/i);
+    assert.ok(screen.indexOf('class="buy"')<screen.indexOf('class="recording"'));
+    if (!suffix) {
+      const prices=screen.split('class="buy"')[1].split('</div>')[0];
+      assert.match(prices, /App Store<\/small><small>HK\$8 · NT\$30<\/small><small>US\$0\.99/);
+      assert.match(prices, /Google Play<\/small><small>HK\$8 · NT\$34<\/small><small>US\$0\.99/);
+    }
+    assert.doesNotMatch(screen, /getUserMedia|navigator\.mediaDevices/);
+  }
+  assert.equal(createHash('sha256').update(bytes('listen/sample-voice.jpg')).digest('hex'),
+    '79dad216abc918b5afa7e214089e61459afa6705fc8091006986f5217dc5f150');
+});
