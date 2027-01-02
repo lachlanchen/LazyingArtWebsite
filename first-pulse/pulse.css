@@ -162,3 +162,4 @@ footer { padding:1.3rem 0 2rem; border-top:1px solid var(--rule); font-size:.94r
   #neck .pair, #neck .index { transition:none; }
   .buttons button:not(:disabled):active { transform:none; }
 }
+.more-drill { display:inline-flex; align-items:center; min-height:48px; margin-bottom:.64rem; color:var(--green); font-weight:700; }

@@ -89,7 +89,6 @@ const shapes = {
 };
 const x = i => 48 + 52*i;
 const path = ed => ed.file === 'index.html' ? './' : ed.file;
-const external = ed => new URL(path(ed),base).href;
 
 const listening = {
   en: {
@@ -178,35 +177,158 @@ function diagram() {
 </svg>`;
 }
 
-function render(e) {
-  const nav = editions.map(other => `<a hreflang="${other.lang}" lang="${other.lang}" href="${path(other)}"${other===e?' aria-current="page"':''}>${other.label}</a>`).join('');
+const ring = {
+  'en': {
+    file: "ring.html",
+    headline: "Why does the G string go quiet?",
+    title: "Muted G string in a C chord? Try the open-string test | Musia",
+    desc: "Pluck the open G before you put your middle finger on the D string. Compare two sounds and try this C chord check on your guitar.",
+    label: "Guitar · Open C",
+    lead: "Try playing the note before you put your finger next to it.",
+    pick: "Pick an open string",
+    keys: ["3 · G string","1 · Thin E"],
+    lessons: ["Pluck G. Then put your middle finger on D at fret 2.","Pluck the thin E. Then put your index finger on B at fret 1."],
+    caption: "From thick E on the left to thin E on the right. The dot shows which finger to add.",
+    cut: "Cuts out",
+    long: "Rings on",
+    state: ["That finger brushed the next string.","Still ringing. The finger landed clear.","Open G alone.","Open high E alone.","Audio unavailable. Try this on your guitar."],
+    start: "Listen as the finger lands.",
+    synth: "Synthesized examples · No mic",
+    now: "Now try it on your guitar.",
+    hands: [
+      "Leave all six strings open. Count from the thinnest string. Pluck the <b>third string</b> and let it ring. Put just your middle finger on the next thicker string at fret 2.",
+      "If G stops right then, the side of your middle finger may be touching it. Lift that finger and try again with a little more arch. Listen for the note to carry on.",
+      "<b>Same trick on the thin E.</b> Pluck it first. Add your index finger on B at fret 1. Does that E keep ringing?",
+      "Hold D at fret 2 and B at fret 1 together. Add your ring finger on A at fret 3 for C. In standard tuning it’s <code>x32010</code>, thick to thin. Skip the thick E. Pick the other five strings one at a time."
+    ],
+    follow: "Next exercise · Switch Em to Am →",
+    mainLink: "Does your G string go quiet in C? Hear why →",
+    buy: "Look up a chord shape, slow down a phrase and loop the change. Tap mode checks your timing. You listen for muted strings yourself."
+  },
+  'zh-Hant': {
+    file: "ring-zh.html",
+    headline: "按 C 和弦，怎麼 G 弦就不響了？",
+    title: "按 C 和弦時 G 弦不響？先撥空弦試試｜Musia 吉他練習",
+    desc: "先撥第 3 弦，再用中指按第 4 弦的第 2 格。聽聽兩個例子，拿起吉他試試看，哪根手指碰到了隔壁的弦？",
+    label: "吉他練習 · C 和弦",
+    lead: "把順序倒過來。先撥空弦，再按隔壁那條弦。",
+    pick: "選一條空弦",
+    keys: ["第 3 弦 · G","第 1 弦 · 高音 E"],
+    lessons: ["先撥 G 弦，中指再按 D 弦第 2 格。","先撥最細的 E 弦，食指再按 B 弦第 1 格。"],
+    caption: "從左到右，由最粗的 E 弦排到最細的 E 弦。圓點裡的數字是指法。",
+    cut: "聲音斷了",
+    long: "還在響",
+    state: ["手指碰到隔壁的弦，聲音就斷了。","手指按下去，空弦還在響。","先聽 G 空弦。","先聽高音 E 空弦。","暫時無法播放。拿起吉他試試。"],
+    start: "聽聽手指按下去的那一刻。",
+    synth: "合成音示範 · 不用麥克風",
+    now: "換你拿吉他試試。",
+    hands: [
+      "手先放開，從最細的弦數起。撥一下<b>第 3 弦</b>，趁它還在響，只用中指按住第 4 弦的第 2 格。",
+      "如果中指一按，G 弦就沒聲了，可能是指腹碰到了它。放開中指，稍微彎一點再按。這次聽得到尾音嗎？",
+      "<b>最細的 E 弦也能這樣試。</b>先撥它，食指再按 B 弦第 1 格。E 弦還有聲音嗎？",
+      "中指和食指一起按好，再用無名指按 A 弦第 3 格，C 和弦就按好了。標準調弦下，從粗到細是 <code>x32010</code>。略過最粗的 E 弦，其他五條弦逐條撥一次。"
+    ],
+    follow: "下一題 · 怎麼從 Em 換到 Am？ →",
+    mainLink: "按 C 和弦，G 弦卻沒聲了？來聽聽 →",
+    buy: "在 Musia 裡看和弦指法，放慢速度，反覆練換和弦的那一小段。Tap 模式只看點按的時間，哪條弦沒響要自己聽。"
+  },
+  'zh-Hans': {
+    file: "ring-hans.html",
+    headline: "一按 C 和弦，G 弦就哑了？",
+    title: "按 C 和弦时 G 弦不响？先拨空弦试试｜Musia 吉他练习",
+    desc: "先拨第 3 弦，再用中指按第 4 弦的第 2 品。对比两段声音，拿起吉他找找，是哪根手指碰到了旁边的弦？",
+    label: "吉他练习 · C 和弦",
+    lead: "把顺序倒过来。先拨空弦，再按旁边那根弦。",
+    pick: "选一根空弦",
+    keys: ["第 3 弦 · G","第 1 弦 · 高音 E"],
+    lessons: ["先拨 G 弦，中指再按 D 弦第 2 品。","先拨最细的 E 弦，食指再按 B 弦第 1 品。"],
+    caption: "从左到右，由最粗的 E 弦排到最细的 E 弦。圆点里的数字是指法。",
+    cut: "声音断了",
+    long: "还在响",
+    state: ["手指碰到了旁边的弦，声音就断了。","手指按下去，空弦还在响。","先听 G 空弦。","先听高音 E 空弦。","暂时无法播放。拿起吉他试试。"],
+    start: "听听手指按下去的那一刻。",
+    synth: "合成音示范 · 不用麦克风",
+    now: "换你拿吉他试试。",
+    hands: [
+      "先松开按弦的手，从最细的弦数起。拨一下<b>第 3 弦</b>，趁它还在响，只用中指按住第 4 弦的第 2 品。",
+      "如果中指一按，G 弦就哑了，可能是指腹碰到了它。松开中指，稍微弯一点再按。这次能听见尾音吗？",
+      "<b>最细的 E 弦也能这样试。</b>先拨它，食指再按 B 弦第 1 品。E 弦还在响吗？",
+      "中指和食指一起按好，再用无名指按 A 弦第 3 品，C 和弦就按好了。标准调弦下，从粗到细是 <code>x32010</code>。跳过最粗的 E 弦，剩下五根弦逐根拨一遍。"
+    ],
+    follow: "下一题 · 怎么从 Em 换到 Am？ →",
+    mainLink: "按 C 和弦时 G 弦不响？来听听 →",
+    buy: "在 Musia 里查和弦指法，放慢速度，反复练换和弦的那一小段。Tap 模式只看点按的时间，哪根弦没响要自己听。"
+  }
+};
+
+function openStrings(e) {
+  const x = ring[e.lang];
+  return `<main>
+  <section id="lead">
+    <div class="label">${x.label}</div>
+    <h1>${x.headline}</h1>
+    <p>${x.lead}</p>
+  </section>
+  <section id="ring" data-drill="G" aria-label="${x.pick}">
+    <div class="picks">
+      <button type="button" data-string="G" aria-pressed="true">${x.keys[0]}</button>
+      <button type="button" data-string="e" aria-pressed="false">${x.keys[1]}</button>
+    </div>
+    <figure>
+      <svg viewBox="0 0 332 218" role="img" aria-label="${x.caption}">
+        <rect class="fretted" x="31" y="50" width="270" height="159" rx="7"/>
+        <g stroke="#988e79" stroke-width="2.5"><path d="M31 105H301 M31 157H301 M31 209H301"/></g>
+        <g class="string">
+          <line x1="51" y1="50" x2="51" y2="209" stroke-width="3.00"/>
+          <line x1="97" y1="50" x2="97" y2="209" stroke-width="2.65"/>
+          <line x1="143" y1="50" x2="143" y2="209" stroke-width="2.30"/>
+          <line x1="189" y1="50" x2="189" y2="209" stroke-width="1.95"/>
+          <line x1="235" y1="50" x2="235" y2="209" stroke-width="1.60"/>
+          <line x1="281" y1="50" x2="281" y2="209" stroke-width="1.25"/>
+        </g>
+        <g class="wanted">
+          <rect x="-17" y="3" width="34" height="207" rx="15"/>
+          <path d="M0 52V209"/>
+        </g>
+        <path stroke="#192f31" stroke-width="7" d="M31 51H301"/>
+        <text x="51" y="30">E</text><text x="97" y="30">A</text><text x="143" y="30">D</text><text x="189" y="30">G</text><text x="235" y="30">B</text><text x="281" y="30">e</text>
+        <text class="fret" x="15" y="86">1</text><text class="fret" x="15" y="138">2</text><text class="fret" x="15" y="190">3</text>
+        <g id="tip" transform="translate(143 132)">
+          <g class="touch">
+            <path d="M10 0H46" stroke="#a63920" stroke-width="12"/>
+            <circle cx="46" r="14"/>
+            <path d="M39 -7L53 7M39 7L53 -7" stroke="#90311b" stroke-width="4"/>
+          </g>
+          <circle r="18"/><text y="6">2</text>
+        </g>
+      </svg>
+      <figcaption>
+        <p data-lesson="G">${x.lessons[0]}</p>
+        <p data-lesson="e" hidden>${x.lessons[1]}</p>
+      </figcaption>
+    </figure>
+    <div class="track" aria-hidden="true"><i id="elapsed"></i></div>
+    <div id="play" class="picks">
+      <button type="button" disabled data-result="cut">${x.cut}</button>
+      <button type="button" disabled data-result="long">${x.long}</button>
+    </div>
+    <p role="status" data-cut="${x.state[0]}" data-long="${x.state[1]}" data-g="${x.state[2]}" data-e="${x.state[3]}" data-blocked="${x.state[4]}">${x.start}</p>
+    <small>${x.synth}</small>
+  </section>
+  <section id="hands">
+    <h2>${x.now}</h2>
+    <p>${x.hands[0]}</p>
+    <p>${x.hands[1]}</p>
+    <p>${x.hands[2]}</p>
+    <p>${x.hands[3]}</p>
+    <a href="${path(e)}">${x.follow}</a>
+  </section>
+</main>`;
+}
+
+function lesson(e) {
   const fretText = chord => shapes[chord].frets.map(f => f === -1 ? '×' : f).join(' ');
-  return openPageLinksInNewTabs(`<!doctype html>
-<html lang="${e.lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${e.title} · First Pulse · Musia</title>
-  <meta name="description" content="${e.tip}">
-  <link rel="canonical" href="${external(e)}">
-  ${editions.map(other => `<link rel="alternate" hreflang="${other.lang}" href="${external(other)}">`).join('\n  ')}
-  <link rel="alternate" hreflang="x-default" href="${base}">
-  <meta property="og:title" content="${e.title} · Musia">
-  <meta property="og:description" content="${e.tip}">
-  <meta property="og:url" content="${external(e)}">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://lazying.art/logos/apps/musia.png?v=ribbon-20261006">
-  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
-  <link rel="stylesheet" href="pulse.css">
-  <script type="module" src="beat.mjs"></script>
-  <script type="module" src="compare.mjs"></script>
-</head>
-<body>
-<header>
-  <a class="brand" href="../#musia-download-title"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="38" height="38" alt="">Musia</a>
-  <nav aria-label="${e.language}">${nav}</nav>
-</header>
-<main>
+  return `<main>
   <section class="intro">
     <div class="label">${e.kicker} · Em → Am</div>
     <h1>${e.heading}</h1>
@@ -248,6 +370,43 @@ function render(e) {
   </section>
 </main>
 ${ear(e)}
+<aside><a class="more-drill" href="${ring[e.lang].file}">${ring[e.lang].mainLink}</a></aside>`;
+}
+
+function render(e, isRing) {
+  const route = ed => isRing ? ring[ed.lang].file : path(ed);
+  const absolute = ed => new URL(route(ed),base).href;
+  const title = isRing ? ring[e.lang].title : e.title + ' · First Pulse · Musia';
+  const description = isRing ? ring[e.lang].desc : e.tip;
+  const scripts = isRing
+    ? '<link rel="stylesheet" href="ring.css">\n  <script type="module" src="ring.mjs"></script>'
+    : '<script type="module" src="beat.mjs"></script>\n  <script type="module" src="compare.mjs"></script>';
+  const nav = editions.map(other => `<a hreflang="${other.lang}" lang="${other.lang}" href="${route(other)}"${other===e?' aria-current="page"':''}>${other.label}</a>`).join('');
+  return openPageLinksInNewTabs(`<!doctype html>
+<html lang="${e.lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${absolute(e)}">
+  ${editions.map(other => `<link rel="alternate" hreflang="${other.lang}" href="${absolute(other)}">`).join('\n  ')}
+  <link rel="alternate" hreflang="x-default" href="${absolute(editions[0])}">
+  <meta property="og:title" content="${isRing ? title : e.title + ' · Musia'}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${absolute(e)}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="pulse.css">
+  ${scripts}
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="38" height="38" alt="">Musia</a>
+  <nav aria-label="${e.language}">${nav}</nav>
+</header>
+${isRing ? openStrings(e) : lesson(e)}
 <section class="buy" aria-labelledby="apps">
   <div class="practice">
     <div class="label">Musia · Mac</div>
@@ -259,7 +418,7 @@ ${ear(e)}
     </a>
   </div>
   <div class="shops">
-    <h2 id="apps">${e.apps}</h2><p>${e.product}</p>
+    <h2 id="apps">${e.apps}</h2><p>${isRing ? ring[e.lang].buy : e.product}</p>
     <a href="https://apps.apple.com/app/id6816265930?mt=12"><b>Mac App Store ↗</b><span>${e.price[0]}</span></a>
     <a href="https://play.google.com/store/apps/details?id=art.lazying.musia"><b>Google Play ↗</b><span>${e.price[1]}</span></a>
     <small>${e.note}</small>
@@ -272,7 +431,10 @@ ${ear(e)}
 }
 
 for (const ed of editions) {
-  const file = new URL(ed.file,out);
-  if (process.argv.includes('--check')) assert.equal(readFileSync(file,'utf8'),render(ed));
-  else writeFileSync(file,render(ed));
+  for (const isRing of [false, true]) {
+    const file = new URL(isRing ? ring[ed.lang].file : ed.file, out);
+    const page = render(ed, isRing);
+    if (process.argv.includes('--check')) assert.equal(readFileSync(file,'utf8'),page);
+    else writeFileSync(file,page);
+  }
 }

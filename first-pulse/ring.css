@@ -1,0 +1,82 @@
+header a, header nav a { min-height:44px; }
+main { gap:1.6rem clamp(2rem,6vw,4rem); }
+#lead { align-self:end; }
+#lead p { max-width:36ch; font-size:1.1rem; }
+#lead h1 { line-height:1.12; letter-spacing:-.035em; }
+:lang(zh) #lead h1, :lang(zh) h2 { letter-spacing:0; line-height:1.26; }
+#ring {
+  grid-area:1 / 2 / 3 / 3;
+  align-self:center;
+  background:var(--flat);
+  padding:.8rem clamp(.6rem,1.6vw,1rem);
+  border:2px solid; border-radius:1.25rem;
+  box-shadow:.25rem .25rem var(--ink);
+  text-align:center;
+}
+#hands { align-self:start; }
+#hands h2 { margin-bottom:.9rem; }
+#hands p + p { margin-top:.8rem; }
+#hands b { color:var(--green); }
+#hands code { font:700 1.12em ui-monospace, monospace; letter-spacing:.085em; }
+#hands a { display:inline-flex; align-items:center; min-height:48px; color:var(--green); font-weight:690; }
+#ring .picks { display:none; gap:.5rem; }
+#ring.enhanced .picks { display:flex; }
+#ring:not(.enhanced) .track, #ring:not(.enhanced) #play, #ring:not(.enhanced) [role=status] { display:none; }
+#ring button {
+  flex:1 1 0;
+  font:700 1rem/1.2 system-ui,sans-serif;
+  background:transparent;
+  border:1.5px solid;
+  border-radius:.65rem;
+  padding:.52rem .25rem;
+  color:var(--ink);
+  min-height:46px;
+}
+#ring button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink); }
+#ring button[aria-pressed=false] { border-color:#c0c8c0; }
+#ring #play { margin:.68rem 0 .12rem; }
+#play button::before { content:"▶"; font-size:.82em; margin-right:.38em; }
+#play [data-result=cut] { color:#933822; background:#fff0dc; }
+#play [data-result=long] { color:white; background:var(--green); border-color:var(--green); }
+#play button[data-playing] { box-shadow:0 0 0 2px var(--flat),0 0 0 4px var(--ink); }
+#ring button:hover:not(:disabled) { text-decoration:underline; text-underline-offset:.2em; }
+#ring button:disabled { opacity:.58; }
+#ring figure { margin:.58rem 0; }
+#ring svg { width:100%; max-width:24rem; display:block; margin:auto; }
+#ring svg text { fill:var(--ink); text-anchor:middle; font-weight:730; font-size:18px; }
+#ring svg text.fret { font:700 15px ui-monospace,monospace; fill:#70644f; }
+#ring .fretted { fill:#f3ecdc; }
+#ring .wanted { transform:translateX(189px); }
+#ring[data-drill=e] .wanted { transform:translateX(281px); }
+#ring .wanted rect { fill:#b9ebcd; }
+#ring .wanted path { stroke:var(--green); stroke-width:3.6; }
+#ring .string { stroke:#495248; }
+#tip circle { stroke:var(--ink); stroke-width:2.5; fill:var(--peach); }
+#ring .touch { display:none; }
+#ring[data-phase=cut] .touch { display:block; }
+#ring[data-phase=cut] .wanted rect { fill:#f5d1c6; }
+#ring[data-phase=cut] .wanted path { stroke:var(--orange); }
+#ring[data-phase=open] #tip { opacity:.32; }
+#ring [role=status] { margin:.65rem 0 .25rem; font-size:.97rem; font-weight:700; line-height:1.34; text-wrap:balance; }
+#ring[data-phase=cut] [role=status] { color:#922d1a; }
+#ring[data-phase=long] [role=status] { color:var(--green); }
+#ring figcaption { font-size:1.01rem; font-weight:690; margin:.4rem .1rem .8rem; line-height:1.38; text-wrap:balance; }
+#ring small { display:block; color:#465952; font-size:.82rem; }
+.track { height:4px; background:#e5e5db; position:relative; }
+.track::before { content:""; position:absolute; top:-4px; left:29.787%; background:var(--ink); width:2px; height:12px; }
+#elapsed { display:block; height:100%; background:var(--green); transform-origin:left; transform:scaleX(0); }
+[data-phase=cut] #elapsed { background:var(--orange); }
+#ring[data-phase=cut] .track { clip-path:inset(-6px 70% -6px 0); }
+@media (max-width:48rem) {
+  main { gap:1rem; padding:1.25rem 0; }
+  #lead,#hands { align-self:stretch; }
+  #lead h1 { margin-bottom:.5rem; font-size:clamp(1.85rem,7.4vw,2.5rem); }
+  #lead p { font-size:1.02rem; }
+  #ring { max-width:32rem; width:100%; margin:0 auto; }
+  #hands { margin-top:.66rem; }
+  #ring button { font-size:.95rem; }
+  #ring figcaption { font-size:1rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #elapsed { visibility:hidden; }
+}

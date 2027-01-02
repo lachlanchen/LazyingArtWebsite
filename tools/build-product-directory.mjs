@@ -263,6 +263,7 @@ const exercises = [
   'try/', 'listen/', 'listen/zh.html', 'listen/hans.html',
   'try/pairs.html', 'try/pairs-zh.html',
   'try/marks.html', 'try/marks-zh.html', 'try/marks-hans.html',
+  'try/blind.html', 'try/blind-zh.html', 'try/blind-hans.html',
   'try/train.html', 'try/train-zh.html', 'try/train-hans.html',
   'try/leaf.html', 'try/leaf-zh.html', 'try/leaf-hans.html',
   'try/threshold.html', 'try/threshold-zh.html', 'try/threshold-hans.html',
@@ -285,6 +286,7 @@ const exercises = [
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',
   'first-pulse/', 'first-pulse/zh.html', 'first-pulse/hans.html',
+  'first-pulse/ring.html', 'first-pulse/ring-zh.html', 'first-pulse/ring-hans.html',
   'spin/light.html', 'spin/light-zh.html', 'spin/light-hans.html',
   'spin/', 'spin/zh.html', 'try/zh.html', 'try/hans.html',
 ].map(path => new URL(path, 'https://lazying.art/').href);

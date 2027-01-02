@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按 C 和弦時 G 弦不響？先撥空弦試試｜Musia 吉他練習</title>
+  <meta name="description" content="先撥第 3 弦，再用中指按第 4 弦的第 2 格。聽聽兩個例子，拿起吉他試試看，哪根手指碰到了隔壁的弦？">
+  <link rel="canonical" href="https://lazying.art/first-pulse/ring-zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/ring.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/ring-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/ring-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/ring.html">
+  <meta property="og:title" content="按 C 和弦時 G 弦不響？先撥空弦試試｜Musia 吉他練習">
+  <meta property="og:description" content="先撥第 3 弦，再用中指按第 4 弦的第 2 格。聽聽兩個例子，拿起吉他試試看，哪根手指碰到了隔壁的弦？">
+  <meta property="og:url" content="https://lazying.art/first-pulse/ring-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lazying.art/logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="pulse.css">
+  <link rel="stylesheet" href="ring.css">
+  <script type="module" src="ring.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="38" height="38" alt="">Musia</a>
+  <nav aria-label="語言"><a hreflang="en" lang="en" href="ring.html" target="_blank" rel="noopener noreferrer">EN</a><a hreflang="zh-Hant" lang="zh-Hant" href="ring-zh.html" aria-current="page" target="_blank" rel="noopener noreferrer">繁體</a><a hreflang="zh-Hans" lang="zh-Hans" href="ring-hans.html" target="_blank" rel="noopener noreferrer">简体</a></nav>
+</header>
+<main>
+  <section id="lead">
+    <div class="label">吉他練習 · C 和弦</div>
+    <h1>按 C 和弦，怎麼 G 弦就不響了？</h1>
+    <p>把順序倒過來。先撥空弦，再按隔壁那條弦。</p>
+  </section>
+  <section id="ring" data-drill="G" aria-label="選一條空弦">
+    <div class="picks">
+      <button type="button" data-string="G" aria-pressed="true">第 3 弦 · G</button>
+      <button type="button" data-string="e" aria-pressed="false">第 1 弦 · 高音 E</button>
+    </div>
+    <figure>
+      <svg viewBox="0 0 332 218" role="img" aria-label="從左到右，由最粗的 E 弦排到最細的 E 弦。圓點裡的數字是指法。">
+        <rect class="fretted" x="31" y="50" width="270" height="159" rx="7"/>
+        <g stroke="#988e79" stroke-width="2.5"><path d="M31 105H301 M31 157H301 M31 209H301"/></g>
+        <g class="string">
+          <line x1="51" y1="50" x2="51" y2="209" stroke-width="3.00"/>
+          <line x1="97" y1="50" x2="97" y2="209" stroke-width="2.65"/>
+          <line x1="143" y1="50" x2="143" y2="209" stroke-width="2.30"/>
+          <line x1="189" y1="50" x2="189" y2="209" stroke-width="1.95"/>
+          <line x1="235" y1="50" x2="235" y2="209" stroke-width="1.60"/>
+          <line x1="281" y1="50" x2="281" y2="209" stroke-width="1.25"/>
+        </g>
+        <g class="wanted">
+          <rect x="-17" y="3" width="34" height="207" rx="15"/>
+          <path d="M0 52V209"/>
+        </g>
+        <path stroke="#192f31" stroke-width="7" d="M31 51H301"/>
+        <text x="51" y="30">E</text><text x="97" y="30">A</text><text x="143" y="30">D</text><text x="189" y="30">G</text><text x="235" y="30">B</text><text x="281" y="30">e</text>
+        <text class="fret" x="15" y="86">1</text><text class="fret" x="15" y="138">2</text><text class="fret" x="15" y="190">3</text>
+        <g id="tip" transform="translate(143 132)">
+          <g class="touch">
+            <path d="M10 0H46" stroke="#a63920" stroke-width="12"/>
+            <circle cx="46" r="14"/>
+            <path d="M39 -7L53 7M39 7L53 -7" stroke="#90311b" stroke-width="4"/>
+          </g>
+          <circle r="18"/><text y="6">2</text>
+        </g>
+      </svg>
+      <figcaption>
+        <p data-lesson="G">先撥 G 弦，中指再按 D 弦第 2 格。</p>
+        <p data-lesson="e" hidden>先撥最細的 E 弦，食指再按 B 弦第 1 格。</p>
+      </figcaption>
+    </figure>
+    <div class="track" aria-hidden="true"><i id="elapsed"></i></div>
+    <div id="play" class="picks">
+      <button type="button" disabled data-result="cut">聲音斷了</button>
+      <button type="button" disabled data-result="long">還在響</button>
+    </div>
+    <p role="status" data-cut="手指碰到隔壁的弦，聲音就斷了。" data-long="手指按下去，空弦還在響。" data-g="先聽 G 空弦。" data-e="先聽高音 E 空弦。" data-blocked="暫時無法播放。拿起吉他試試。">聽聽手指按下去的那一刻。</p>
+    <small>合成音示範 · 不用麥克風</small>
+  </section>
+  <section id="hands">
+    <h2>換你拿吉他試試。</h2>
+    <p>手先放開，從最細的弦數起。撥一下<b>第 3 弦</b>，趁它還在響，只用中指按住第 4 弦的第 2 格。</p>
+    <p>如果中指一按，G 弦就沒聲了，可能是指腹碰到了它。放開中指，稍微彎一點再按。這次聽得到尾音嗎？</p>
+    <p><b>最細的 E 弦也能這樣試。</b>先撥它，食指再按 B 弦第 1 格。E 弦還有聲音嗎？</p>
+    <p>中指和食指一起按好，再用無名指按 A 弦第 3 格，C 和弦就按好了。標準調弦下，從粗到細是 <code>x32010</code>。略過最粗的 E 弦，其他五條弦逐條撥一次。</p>
+    <a href="zh.html" target="_blank" rel="noopener noreferrer">下一題 · 怎麼從 Em 換到 Am？ →</a>
+  </section>
+</main>
+<section class="buy" aria-labelledby="apps">
+  <div class="practice">
+    <div class="label">Musia · Mac</div>
+    <h2 id="loop">只練換和弦前後的四秒。</h2>
+    <p>在 Mac 版打開 First Pulse，<b>0:06</b> 按 <b>Set A</b>，<b>0:10</b> 按 <b>Set B</b>。</p><p>按著 Em 數「三、四」，數到「一」就刷 Am。原速播放，每四秒就能再試一次。</p>
+    <a class="mac-preview" href="musia-mac.png" target="_blank" rel="noopener noreferrer">
+      <img src="musia-mac.png" width="1280" height="800" loading="lazy" alt="Mac 版 Musia 停在 0:06，畫面顯示 Em 指法與下一個和弦 Am，左邊可以按 Set A。">
+      <span>Mac 版 First Pulse · 查看大圖 ↗</span>
+    </a>
+  </div>
+  <div class="shops">
+    <h2 id="apps">下載 Musia</h2><p>在 Musia 裡看和弦指法，放慢速度，反覆練換和弦的那一小段。Tap 模式只看點按的時間，哪條弦沒響要自己聽。</p>
+    <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer"><b>Mac App Store ↗</b><span>HK$22 · NT$90</span></a>
+    <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer"><b>Google Play ↗</b><span>HK$23 · NT$100</span></a>
+    <small>香港及台灣價格查於 2027 年 1 月 1 日。各平台分開買斷，以當地商店為準。串流歌曲需要網路。</small>
+  </div>
+</section>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">更多 LazyingArt 作品 ↗</a></footer>
+</body>
+</html>
