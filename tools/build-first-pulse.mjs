@@ -374,13 +374,13 @@ ${ear(e)}
 }
 
 const practiceLinks = {
-  en: ['Guitar practice and apps', 'Low E', 'C chord', 'App prices'],
-  'zh-Hant': ['吉他練習和下載', '低音 E', 'C 和弦', 'App 價格'],
-  'zh-Hans': ['吉他练习和下载', '低音 E', 'C 和弦', '应用价格']
+  en: ['Guitar practice and apps', 'Low E', 'C chord', '2 vs 3', 'Prices'],
+  'zh-Hant': ['吉他練習和下載', '低音 E', 'C 和弦', '二對三', 'App 價格'],
+  'zh-Hans': ['吉他练习和下载', '低音 E', 'C 和弦', '二对三', '应用价格']
 };
 
 function practiceMenu(e, isRing) {
-  const [label, bass, chord, prices] = practiceLinks[e.lang];
+  const [label, bass, chord, rhythm, prices] = practiceLinks[e.lang];
   const start = isRing ? path(e) : '';
   const entry = (href, title) => href
     ? `<a href="${href}">${title}</a>`
@@ -389,6 +389,7 @@ function practiceMenu(e, isRing) {
   ${entry(start, 'Em → Am')}
   ${entry(start + '#bass', bass)}
   ${entry(isRing ? '' : ring[e.lang].file, chord)}
+  ${entry(ring[e.lang].file.replace('ring', 'duet'), rhythm)}
   ${entry('#apps', prices)}
 </nav>`;
 }

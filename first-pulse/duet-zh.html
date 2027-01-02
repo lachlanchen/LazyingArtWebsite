@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>兩個包，三啖茶 · 左二右三節奏遊戲 · Musia</title>
+  <meta name="description" content="左手敲兩下包，右手要在同一段時間敲三下茶。兩隻拇指或鍵盤 F 和 J 都能玩，看看你能否跟完四輪。">
+  <link rel="canonical" href="https://lazying.art/first-pulse/duet-zh.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/duet.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/duet-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/duet-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/duet.html">
+  <meta property="og:url" content="https://lazying.art/first-pulse/duet-zh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="兩個包，三啖茶 · 左二右三節奏遊戲">
+  <meta property="og:description" content="左手敲兩下包，右手要在同一段時間敲三下茶。兩隻拇指或鍵盤 F 和 J 都能玩，看看你能否跟完四輪。">
+  <meta property="og:image" content="https://lazying.art/first-pulse/duet-preview.png">
+  <meta property="og:image:alt" content="左手兩下，右手三下。">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="duet.css">
+  <script type="module" src="duet.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="29" height="29" alt="">Musia</a>
+  <nav aria-label="語言"><a href="duet.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer">EN</a><a href="duet-zh.html" lang="zh-Hant" hreflang="zh-Hant" aria-current="page" target="_blank" rel="noopener noreferrer">繁</a><a href="duet-hans.html" lang="zh-Hans" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer">简</a></nav>
+</header>
+<main>
+  <article id="duet" data-phase="idle"
+  data-instruction="先看兩輪，再跟著敲四輪。"
+  data-join="回到第一格時，雙手一起敲。"
+  data-ready="準備好…"
+  data-play="開始"
+  data-stop="停止"
+  data-stopped="已停止"
+  data-watch="先看 {n} / 2"
+  data-go="跟著敲 {n} / 4"
+  data-end="{score} / 20"
+  data-details="包 {bun}/8 · 茶 {tea}/12 · 多敲 {extra} 下"
+  data-silent="聲音無法播放，可以看亮起的圖案練習。"
+  data-retry="再來"
+  data-drum="一起・茶・包・茶"
+  data-won="二十下全中！這次試試不用看雙手。"
+  data-fewer="空拍記得留白。先在桌面上敲一輪試試。"
+  data-left="讓左手穩穩地敲。第二個包的前後，各敲一次茶。"
+  data-right="先試試右手只敲茶，穩了再加上包。">
+    <div class="eyebrow"><span>兩個包，三啖茶 · 免費節奏遊戲</span><a href="#apps">下載 Musia ↓</a></div>
+    <h1>左手兩下，右手三下。</h1>
+    <p class="task">一起、茶、包、茶，再來一次。</p>
+    <fieldset disabled>
+      <legend>免費節奏遊戲</legend>
+      <div class="route" role="img" aria-label="六格一樣長。第一、四格敲包，第一、三、五格敲茶。">
+        <div class="grid" aria-hidden="true"><div data-step="0"><i class="bun"></i><i class="tea"></i></div><div data-step="1"><i class="rest"></i><i class="rest"></i></div><div data-step="2"><i class="rest"></i><i class="tea"></i></div><div data-step="3"><i class="bun"></i><i class="rest"></i></div><div data-step="4"><i class="rest"></i><i class="tea"></i></div><div data-step="5"><i class="rest"></i><i class="rest"></i></div></div>
+        <div class="track" aria-hidden="true"><b id="marker"></b></div>
+      </div>
+      <div class="pads">
+        <button class="pad" data-lane="bun" type="button" aria-disabled="true" aria-keyshortcuts="F">
+    <span class="pad-title">包 × 2</span>
+    <img src="duet-bun.svg" alt="" width="160" height="124" draggable="false">
+    <span class="key">左手 · <kbd>F</kbd></span>
+  </button>
+        <button class="pad" data-lane="tea" type="button" aria-disabled="true" aria-keyshortcuts="J">
+    <span class="pad-title">茶 × 3</span>
+    <img src="duet-tea.svg" alt="" width="160" height="124" draggable="false">
+    <span class="key">右手 · <kbd>J</kbd></span>
+  </button>
+      </div>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="phase">準備好…</strong><span id="tally"></span></div>
+      <div class="controls">
+        <button id="play" type="button">開始</button>
+        <label><select aria-label="速度"><option value="2400">慢</option><option value="2000" selected>中</option><option value="1600">快</option></select></label>
+        <label class="sound"><input id="sound" type="checkbox" checked>聲音</label>
+      </div>
+    </fieldset>
+    <div class="summary">
+      <p id="tip">先看兩輪，再跟著敲四輪。</p>
+      <p>每輪開始時同時按兩張圖。用電腦可以按 F 和 J。</p>
+      <noscript><p>在桌面也能試。平均數六拍，第 1 拍雙手一起，第 3 拍右手，第 4 拍左手，第 5 拍右手。</p></noscript>
+    </div>
+    <a id="next" href="#apps">換和弦，拍子也跟得上嗎？ ↓</a>
+    <div class="tools"><a href="#tips">怎麼玩 ↓</a><button type="button" id="copy" hidden data-success="已複製遊戲連結">傳給朋友一起敲</button><a id="share-url" hidden href="duet-zh.html" target="_blank" rel="noopener noreferrer">https://lazying.art/first-pulse/duet-zh.html</a></div>
+  </article>
+  <section id="tips">
+    <h2>等點心的時候就能練。</h2>
+    <p>左手穩穩地敲兩下，右手要在同一段時間平均敲三下。每一輪的第一拍，雙手都會碰頭。</p><p>在桌面也能試。平均數六拍，第 1 拍雙手一起，第 3 拍右手，第 4 拍左手，第 5 拍右手。</p><p>跟上一次加一分，多敲一下扣一分。頭兩輪只供練習。想減少聲音延遲，可以用手機喇叭，或是關掉聲音看圖案。</p>
+  </section>
+  <section id="apps">
+    <h2>換和弦，拍子也跟得上嗎？</h2>
+    <p>在 Mac 版 Musia 打開 First Pulse，把 0:06 到 0:10 設成循環。Em 刷兩下，Am 刷兩下，再回到 Em。試試 Tap 模式，看看有沒有踩準拍子。</p>
+    <a class="appshot" href="musia-mac.png" target="_blank" rel="noopener noreferrer"><img src="musia-mac.png" loading="lazy" width="1280" height="800" alt="Mac 版 Musia 停在第六秒，顯示 Em 和弦、下一個和弦 Am 和循環按鈕。"></a>
+    <p>包和茶的小遊戲在這個網頁玩。Musia 可以查吉他指法、練節奏和設定 A–B 循環。它不會收聽你的演奏。</p>
+    <a class="change" href="zh.html" target="_blank" rel="noopener noreferrer">免費試練 Em → Am →</a>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store ↗<b>HK$22 · NT$90</b></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer">Google Play ↗<b>HK$23 · NT$100</b></a>
+    </div>
+    <small>香港及台灣價格查於 2027 年 1 月 2 日。各平台分開買斷，以當地商店為準。串流歌曲需要網路。</small>
+  </section>
+</main>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">Musia · LazyingArt ↗</a></footer>
+</body>
+</html>

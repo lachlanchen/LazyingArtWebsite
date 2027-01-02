@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tea & buns · Play two against three · Musia</title>
+  <meta name="description" content="Can you keep two taps on a bun and three on a cup in the same time? Try this free two-against-three rhythm game with both thumbs or the F and J keys.">
+  <link rel="canonical" href="https://lazying.art/first-pulse/duet.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/duet.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/duet-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/duet-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/duet.html">
+  <meta property="og:url" content="https://lazying.art/first-pulse/duet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tea & buns · Play two against three">
+  <meta property="og:description" content="Can you keep two taps on a bun and three on a cup in the same time? Try this free two-against-three rhythm game with both thumbs or the F and J keys.">
+  <meta property="og:image" content="https://lazying.art/first-pulse/duet-preview.png">
+  <meta property="og:image:alt" content="Two buns. Three sips.">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="duet.css">
+  <script type="module" src="duet.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="29" height="29" alt="">Musia</a>
+  <nav aria-label="Language"><a href="duet.html" lang="en" hreflang="en" aria-current="page" target="_blank" rel="noopener noreferrer">EN</a><a href="duet-zh.html" lang="zh-Hant" hreflang="zh-Hant" target="_blank" rel="noopener noreferrer">繁</a><a href="duet-hans.html" lang="zh-Hans" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer">简</a></nav>
+</header>
+<main>
+  <article id="duet" data-phase="idle"
+  data-instruction="Watch twice, then tap for four rounds."
+  data-join="Your turn when the dots return to the left."
+  data-ready="Get ready…"
+  data-play="Start"
+  data-stop="Stop"
+  data-stopped="Stopped"
+  data-watch="Watch {n} / 2"
+  data-go="Tap {n} / 4"
+  data-end="{score} / 20"
+  data-details="Bun {bun}/8 · Tea {tea}/12 · Extra {extra}"
+  data-silent="Sound unavailable. Watch the pads."
+  data-retry="Again"
+  data-drum="Together · tea · bun · tea"
+  data-won="All twenty! Now try it without looking at your hands."
+  data-fewer="Let the gaps stay quiet. Try tapping on the table first."
+  data-left="Keep the bun steady. Put one tea tap on either side of the second bun."
+  data-right="Try the teacup on its own, then add the bun.">
+    <div class="eyebrow"><span>Tea & buns · Free rhythm game</span><a href="#apps">Get Musia ↓</a></div>
+    <h1>Two buns. Three sips.</h1>
+    <p class="task">Both thumbs, then tea, bun, tea.</p>
+    <fieldset disabled>
+      <legend>Free rhythm game</legend>
+      <div class="route" role="img" aria-label="Six equal spaces. Tap the bun on one and four, the cup on one, three and five.">
+        <div class="grid" aria-hidden="true"><div data-step="0"><i class="bun"></i><i class="tea"></i></div><div data-step="1"><i class="rest"></i><i class="rest"></i></div><div data-step="2"><i class="rest"></i><i class="tea"></i></div><div data-step="3"><i class="bun"></i><i class="rest"></i></div><div data-step="4"><i class="rest"></i><i class="tea"></i></div><div data-step="5"><i class="rest"></i><i class="rest"></i></div></div>
+        <div class="track" aria-hidden="true"><b id="marker"></b></div>
+      </div>
+      <div class="pads">
+        <button class="pad" data-lane="bun" type="button" aria-disabled="true" aria-keyshortcuts="F">
+    <span class="pad-title">Bun × 2</span>
+    <img src="duet-bun.svg" alt="" width="160" height="124" draggable="false">
+    <span class="key">Left · <kbd>F</kbd></span>
+  </button>
+        <button class="pad" data-lane="tea" type="button" aria-disabled="true" aria-keyshortcuts="J">
+    <span class="pad-title">Tea × 3</span>
+    <img src="duet-tea.svg" alt="" width="160" height="124" draggable="false">
+    <span class="key">Right · <kbd>J</kbd></span>
+  </button>
+      </div>
+      <div class="result" role="status" aria-live="polite" aria-atomic="true"><strong id="phase">Get ready…</strong><span id="tally"></span></div>
+      <div class="controls">
+        <button id="play" type="button">Start</button>
+        <label><select aria-label="Pace"><option value="2400">Slow</option><option value="2000" selected>Steady</option><option value="1600">Fast</option></select></label>
+        <label class="sound"><input id="sound" type="checkbox" checked>Sound</label>
+      </div>
+    </fieldset>
+    <div class="summary">
+      <p id="tip">Watch twice, then tap for four rounds.</p>
+      <p>Use both thumbs, or F and J on a keyboard. Start each round together.</p>
+      <noscript><p>Try this on a table. Count six even beats. Tap both hands on 1, right on 3, left on 4 and right on 5.</p></noscript>
+    </div>
+    <a id="next" href="#apps">Keep the beat through a chord change. ↓</a>
+    <div class="tools"><a href="#tips">How to play ↓</a><button type="button" id="copy" hidden data-success="Game link copied">Send the rhythm to a friend</button><a id="share-url" hidden href="duet.html" target="_blank" rel="noopener noreferrer">https://lazying.art/first-pulse/duet.html</a></div>
+  </article>
+  <section id="tips">
+    <h2>How to play two against three</h2>
+    <p>Keep two slow taps going with your left hand. Now fit three even taps into the same time with your right. The two hands meet on the first beat of every round.</p><p>Try this on a table. Count six even beats. Tap both hands on 1, right on 3, left on 4 and right on 5.</p><p>A good tap adds one. Each extra tap takes one away. The first two rounds are for practice. For the closest timing, use your phone speaker or watch in silence.</p>
+  </section>
+  <section id="apps">
+    <h2>Keep the beat through a chord change.</h2>
+    <p>For the next step, try First Pulse on Musia for Mac. Loop 0:06 to 0:10. Strum Em twice and Am twice, then go round again. Use Tap mode to practise landing on the beat.</p>
+    <a class="appshot" href="musia-mac.png" target="_blank" rel="noopener noreferrer"><img src="musia-mac.png" loading="lazy" width="1280" height="800" alt="Musia on Mac showing the Em chord, the next Am chord, and the loop controls at six seconds."></a>
+    <p>This bun game lives here on the web. Musia has guitar shapes, timing practice and A–B loops. It doesn’t listen to your playing.</p>
+    <a class="change" href="./" target="_blank" rel="noopener noreferrer">Try the free Em → Am drill →</a>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store ↗<b>US$2.99</b></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer">Google Play ↗<b>US$2.99</b></a>
+    </div>
+    <small>US prices checked 2 Jan 2027. Separate purchases. Local store prices apply. Streaming needs internet access.</small>
+  </section>
+</main>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">Musia · LazyingArt ↗</a></footer>
+</body>
+</html>

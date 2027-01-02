@@ -131,7 +131,8 @@ for (const [suffix,base] of [['','index'],['-zh','zh'],['-hans','hans']]) {
       const bar=before.match(/<nav class="practice-menu" aria-label="[^"]+">([\s\S]+?)<\/nav>/)[1];
       assert.equal((bar.match(/aria-current="page"/g)||[]).length,1);
       const links=[...bar.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
-      assert.deepEqual(links,detail?[home,home+'#bass','#apps']:['#bass',next,'#apps']);
+      const duet='duet'+suffix+'.html';
+      assert.deepEqual(links,detail?[home,home+'#bass',duet,'#apps']:['#bass',next,duet,'#apps']);
       assert.equal((page.match(/id="apps"/g)||[]).length,1);
       if(!detail)assert.equal((page.match(/id="bass"/g)||[]).length,1);
       const buy=page.split('id="apps"')[1].split('</section>')[0];
