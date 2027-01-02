@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The last egg tart · Where’s the tart? · AiMemo</title>
+  <meta name="description" content="Red, blue or white? Three clues and one egg tart. Only one clue is true. Show someone the puzzle on your phone and keep the solution for later.">
+  <link rel="canonical" href="https://lazying.art/yum-cha/tart-en.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/yum-cha/tart-en.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/yum-cha/tart.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/yum-cha/tart-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/yum-cha/tart-en.html">
+  <meta property="og:title" content="The last egg tart · Where’s the tart? · AiMemo">
+  <meta property="og:description" content="Red, blue or white? Three clues and one egg tart. Only one clue is true. Show someone the puzzle on your phone and keep the solution for later.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lazying.art/yum-cha/tart-en.html">
+  <meta property="og:image" content="https://lazying.art/yum-cha/tart-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="The last egg tart One tart in a red, blue or white box. Only one clue is true. A · It’s in the red box. B · It’s not in the blue box. C · A is wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="tart.css">
+  <script type="module" src="tart.mjs"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand">LazyingArt</a>
+  <nav aria-label="Language"><a href="tart-en.html" lang="en" aria-current="page">English</a><a href="tart.html" lang="zh-Hant">繁體</a><a href="tart-hans.html" lang="zh-Hans">简体</a></nav>
+</header>
+<main>
+  <article class="receipt" id="puzzle" aria-labelledby="title">
+    <div class="awning"></div>
+    <div class="inner">
+      <div class="flag">BAKERY PUZZLE<a href="#diy"><img src="../logos/apps/aimemo.jpg" alt="" width="24" height="24"> AiMemo ↓</a></div>
+      <div class="intro">
+        <svg xmlns="http://www.w3.org/2000/svg" class="pastry" width="164" height="138" viewBox="0 0 164 138" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="custard" x1="0" x2=".8" y2="1">
+      <stop stop-color="#ffbe2d"/><stop offset=".45" stop-color="#ffdd64"/><stop offset="1" stop-color="#ffb216"/>
+    </linearGradient>
+    <path id="edge" d="M27 41Q24 31 36 30Q39 21 50 23Q56 15 66 19Q75 13 84 18Q94 13 102 21Q113 18 119 27Q132 25 134 36Q146 37 143 48Q151 55 143 62Q146 72 134 75Q133 85 121 84Q118 94 105 91Q99 100 87 95Q77 102 68 95Q58 100 50 92Q39 94 36 84Q23 84 24 73Q13 71 17 60Q8 53 19 46Q19 41 27 41Z"/>
+  </defs>
+  <g transform="rotate(-10 82 70)">
+    <ellipse cx="84" cy="102" rx="66" ry="20" fill="#57251d" opacity=".13"/>
+    <path d="M16 55Q22 90 37 102Q45 113 54 111Q66 121 77 116Q92 122 100 113Q114 116 122 104Q139 98 144 56" fill="#c66322" stroke="#4d2718" stroke-width="3.4"/>
+    <g stroke="#814115" stroke-width="3" stroke-linecap="round">
+      <path d="M28 72l10 25M42 84l11 23M59 89l8 20M77 93v19M94 91l-2 16M111 84l-6 22M128 78l-8 21"/>
+    </g>
+    <use href="#edge" transform="translate(0 5)" fill="#ffb044" stroke="#6c2d14" stroke-width="3"/>
+    <use href="#edge" fill="#f3a139" stroke="#4d2718" stroke-width="3.4"/>
+    <use href="#edge" transform="translate(10 8) scale(.875 .85)" fill="#ffc965" stroke="#ffd98b" stroke-width="3"/>
+    <ellipse cx="80" cy="56" rx="49" ry="29" fill="url(#custard)" stroke="#bd6214" stroke-width="3"/>
+    <path d="M41 51Q47 38 70 35M78 35h6" stroke="#fff8cc" stroke-width="5" stroke-linecap="round"/>
+    <path d="M61 55v4M100 55v4M76 61q5 7 10 0" stroke="#4d2718" stroke-linecap="round" stroke-width="4"/>
+    <path d="M49 64h6m51 0h6" stroke="#fa893b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M136 16l4-10m4 17 10-7m-4 15 10 1M11 30l-7-5m16-4-3-8" stroke="#cb4e28" stroke-width="3.6" stroke-linecap="round"/>
+</svg>
+        <h1 id="title">The last egg tart</h1>
+        <p>One of these boxes holds the tart. Only one clue is true.</p>
+      </div>
+      <div class="clues">
+          <div><b>A</b> <span>It’s in the red box.</span></div>
+          <div><b>B</b> <span>It’s not in the blue box.</span></div>
+          <div><b>C</b> <span>A is wrong.</span></div>
+      </div>
+      <section aria-labelledby="ask">
+        <h2 class="ask" id="ask">Where’s the tart?</h2>
+        <div class="box-area" hidden data-js>
+          <div class="boxes">
+            <button type="button" aria-pressed="false" data-box="red" data-message="If it’s red, A and B are both true.">
+              <svg width="100" height="69" viewBox="0 0 100 69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#352b29" stroke-width="2.2">
+    <ellipse cx="51" cy="58" rx="42" ry="9" stroke="none" fill="#432a1c" opacity=".15"/>
+    <path d="M9 26L72 32L90 18V47L72 62L9 55Z" fill="currentColor"/>
+    <path d="M72 31V62L90 47V18Z" fill="#402820" fill-opacity=".18"/>
+    <path d="M6 21L25 8L93 14V27L73 42L6 35Z" fill="currentColor"/>
+    <path d="M6 21L25 8L93 14L73 28Z" fill="#fff3d5" fill-opacity=".21"/>
+    <path d="M73 28V42M11 39L70 45" stroke-opacity=".3"/>
+    <path d="M34 57V25L53 11L65 12L46 26V59" fill="#ffce67"/>
+    <path d="M49 18C19 20 35 2 49 18C72 1 76 23 49 18Z" fill="#ffce67"/>
+    <path d="M49 18L42 6M49 18L61 7" stroke-width="2.6"/>
+  </g>
+</svg>
+              <span>Red</span>
+            </button>
+            <button type="button" aria-pressed="false" data-box="blue" data-message="It’s in the blue box! Only C is true.">
+              <svg width="100" height="69" viewBox="0 0 100 69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#352b29" stroke-width="2.2">
+    <ellipse cx="51" cy="58" rx="42" ry="9" stroke="none" fill="#432a1c" opacity=".15"/>
+    <path d="M9 26L72 32L90 18V47L72 62L9 55Z" fill="currentColor"/>
+    <path d="M72 31V62L90 47V18Z" fill="#402820" fill-opacity=".18"/>
+    <path d="M6 21L25 8L93 14V27L73 42L6 35Z" fill="currentColor"/>
+    <path d="M6 21L25 8L93 14L73 28Z" fill="#fff3d5" fill-opacity=".21"/>
+    <path d="M73 28V42M11 39L70 45" stroke-opacity=".3"/>
+    <path d="M34 57V25L53 11L65 12L46 26V59" fill="#ffce67"/>
+    <path d="M49 18C19 20 35 2 49 18C72 1 76 23 49 18Z" fill="#ffce67"/>
+    <path d="M49 18L42 6M49 18L61 7" stroke-width="2.6"/>
+  </g>
+</svg>
+              <span>Blue</span>
+            </button>
+            <button type="button" aria-pressed="false" data-box="white" data-message="If it’s white, B and C are both true.">
+              <svg width="100" height="69" viewBox="0 0 100 69" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#352b29" stroke-width="2.2">
+    <ellipse cx="51" cy="58" rx="42" ry="9" stroke="none" fill="#432a1c" opacity=".15"/>
+    <path d="M9 26L72 32L90 18V47L72 62L9 55Z" fill="currentColor"/>
+    <path d="M72 31V62L90 47V18Z" fill="#402820" fill-opacity=".18"/>
+    <path d="M6 21L25 8L93 14V27L73 42L6 35Z" fill="currentColor"/>
+    <path d="M6 21L25 8L93 14L73 28Z" fill="#fff3d5" fill-opacity=".21"/>
+    <path d="M73 28V42M11 39L70 45" stroke-opacity=".3"/>
+    <path d="M34 57V25L53 11L65 12L46 26V59" fill="#ffce67"/>
+    <path d="M49 18C19 20 35 2 49 18C72 1 76 23 49 18Z" fill="#ffce67"/>
+    <path d="M49 18L42 6M49 18L61 7" stroke-width="2.6"/>
+  </g>
+</svg>
+              <span>White</span>
+            </button>
+          </div>
+          <p id="response" role="status" data-state="start" data-ready="Pick a box. You can try again.">Pick a box. You can try again.</p>
+        </div>
+        <details id="hint">
+          <summary>Hint</summary><p>Read A and C together.</p>
+        </details>
+        <details id="answer">
+          <summary>See the answer</summary>
+          <p><strong>It’s in the blue box! Only C is true.</strong></p>
+          <p>Clues A and C are opposites. One of them has to be true. That leaves no room for B to be true. The tart must be in the blue box.</p>
+          <details id="bonus" class="bonus">
+            <summary>What if two clues are true?</summary><p>It could be red or white. Red makes A and B true. White makes B and C true.</p>
+          </details>
+          <button id="restart" type="button" data-js hidden>Hide the answer</button>
+        </details>
+      </section>
+      <div class="actions">
+        <button id="copy" type="button" data-js hidden data-ok="Question and three clues copied." data-manual="Select the five lines below and copy them.">Copy the puzzle</button>
+        <a id="walk" href="#instructions">How to show just the clues ↓</a>
+      </div>
+      <span id="copied" role="status"></span>
+      <details id="text" class="paper">
+        <summary>Read or copy the question</summary><pre id="plain" tabindex="-1">The last egg tart
+One tart in a red, blue or white box. Only one clue is true.
+A · It’s in the red box.
+B · It’s not in the blue box.
+C · A is wrong.</pre>
+      </details>
+    </div>
+  </article>
+
+  <section class="lesson" aria-labelledby="diy">
+    <div class="mini"><img src="../logos/apps/aimemo.jpg" width="34" height="34" alt="">AiMemo web · Example</div>
+    <h2 id="diy">Share the puzzle. Keep the answer for later.</h2>
+    <p>Keep the puzzle, the hint and the answer in a single note on AiMemo web. Start with the clues. You can give your friend one more line when they ask.</p>
+    <details class="demo" id="instructions" open>
+      <summary>See how to show only the clues</summary>
+      <ol class="steps">
+          <li>Make a memo. Put the question in the body and each clue, hint and answer in its own checklist item.</li>
+          <li>In the memo menu, tap “Choose what to show”. Tick the title, question and three clues. Press “Show selection”.</li>
+          <li>If your friend asks for a hint, turn the screen back towards you, press Close and repeat with one more line checked.</li>
+      </ol>
+      <p class="notice">Read the screen yourself first. Closing this view returns to your notes. Keep the device in your hands.</p>
+      <details class="screens">
+        <summary>See the setup · contains the answer</summary>
+        <p class="legend">Real AiMemo web screens with a sample note in a test workspace. Tap either screen to enlarge it.</p>
+        <div class="pair">
+          <figure>
+            <a href="tart-en-choices.png" target="_blank" rel="noopener noreferrer" title="Open the full screenshot">
+              <img src="tart-en-choices.png" width="780" height="1600" alt="The first five fields are checked in AiMemo. Hint and answer are visible to the person making the selection but unchecked." loading="lazy" decoding="async">
+            </a>
+            <figcaption>Select the first five fields.</figcaption>
+          </figure>
+          <figure>
+            <a href="tart-en-question.png" target="_blank" rel="noopener noreferrer" title="Open the full screenshot">
+              <img src="tart-en-question.png" width="780" height="1600" alt="The last egg tart with three statements. No hint or answer is shown." loading="lazy" decoding="async">
+            </a>
+            <figcaption>The screen your friend sees.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </details>
+    <div class="details">
+      <a class="launch" href="https://aimemo.lazying.art/" target="_blank" rel="noopener noreferrer">Use AiMemo on the web ↗</a>
+      <a href="../aimemo-plans/">Compare web AI plans</a>
+    </div>
+    <small>You’ll need an account. Manual notes are free on the web. This exercise uses no AI or subscription.</small>
+    <div class="store">
+      <h3>On iPhone and iPad</h3>
+      <p>In version 1.3.3, make a second note containing just the puzzle. Choose “Present this memo” to show its text and visible checklist. Tap Done to return.</p>
+      <a class="launch" href="https://apps.apple.com/app/id6757573920" target="_blank" rel="noopener noreferrer">Get AiMemo · US$0.99 ↗</a>
+      <small>US App Store download price checked 2 January 2027. Prices vary by region. Optional AI subscriptions are separate.</small>
+    </div>
+  </section>
+</main>
+<footer><a href="en.html">← What time is dim sum?</a><a href="../">Lessons and apps ↗</a></footer>
+</body>
+</html>
