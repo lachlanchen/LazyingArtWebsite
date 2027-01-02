@@ -124,3 +124,19 @@ test('Simplified Chinese distinguishes the Singapore downloads, mainland lookup,
   assert.match(html,/AI 订阅可自行选择/);
   assert.doesNotMatch(html,/NT\$|HK\$/);
 });
+
+test('the club opens both Hong Kong time puzzles in the advertised language and keeps the listening challenge', () => {
+  for (const [edition, dimSum, cab] of [
+    ['index.html','en.html','odd.html'], ['zh.html','','odd-zh.html'], ['hans.html','','odd-hans.html']
+  ]) {
+    const page=read('try/'+edition);
+    const twins='/years/'+(edition==='index.html'?'':edition)+'#yang';
+    const pair=page.match(/<div class="time-pair"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(pair);
+    assert.deepEqual([...pair.matchAll(/<a href="([^"]+)"/g)].map(s=>s[1]), ['/yum-cha/'+dimSum,twins]);
+    assert.ok(read('years/'+edition).includes('id="yang"'));
+    assert.ok(read('yum-cha/'+(dimSum||'index.html')).includes('九點四'));
+    assert.ok(page.includes('href="/listen/'+cab+'"'));
+    if(edition==='hans.html') assert.match(pair,/繁体/);
+  }
+});

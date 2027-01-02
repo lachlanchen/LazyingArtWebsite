@@ -27,10 +27,12 @@ h3{margin:0;font-size:1.1rem;letter-spacing:-.02em}
 h3 img{border-radius:9px}
 p{margin:.6rem 0}
 .lead{max-width:32rem}
-.last-train{display:flex;align-items:center;gap:.56rem;padding:.48rem .87rem;background:#ffdb72;color:var(--ink);border:2px solid;border-radius:.7rem;font-size:1.02rem;font-weight:730;text-decoration:none}
-.last-train span{font-size:1.35rem}
-.last-train::after{content:'→';margin-left:auto}
-.last-train:hover,.last-train:focus-visible{text-decoration:underline}
+.time-pair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.time-pair a{padding:.37rem .16rem;border:2px solid;border-radius:.7rem;background:#ffde83;color:var(--ink);text-align:center;text-decoration:none;font-weight:630}
+.time-pair a+a{background:#fad2b4}
+.time-pair strong{display:block;font-size:1.07rem}
+.time-pair a>span{font-size:.88rem}
+.time-pair a:hover,.time-pair a:focus-visible{text-decoration:underline}
 nav{gap:.35rem;margin:1rem 0 1.25rem}
 nav a{background:var(--paper);color:var(--ink);border-radius:2rem;padding:.25rem .9rem;flex:1 1 auto}
 .paper{background:var(--paper);padding:0 .74rem;border-radius:.8rem}
