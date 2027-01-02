@@ -8,6 +8,12 @@ const name=d=>'thanks'+d.slug+'.html';
 const href=d=>base+name(d);
 const art=p=>shop+'media/cantonese/original/'+p+'.png';
 const h=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const market={
+  'zh-Hant':'街市估價 · 一張魚買兩條魚？',
+  'zh-Hans':'菜市场猜价 · 一张鱼买两条鱼？',
+  'en':'A market riddle · Buy two fish with one?',
+  'ja':'市場のなぞなぞ · 魚１枚で２匹買える？'
+};
 const phrases=[
   ['唔該','m4 goi1','02-aya-please'],
   ['多謝','do1 ze6','03-zhuangzi-thanks']
@@ -110,6 +116,7 @@ function render(d){
     </aside>
   </main>
   <footer>
+    <a href="bream${d.slug}.html">${h(market[d.lang])} →</a>
     <a href="order${d.slug}.html">${h(d.notes)} · ${h(d.back)} →</a>
     <p>${h(d.look)}</p>
     ${phrases.map(([s])=>`<a lang="yue-Hant" href="https://words.hk/zidin/${encodeURIComponent(s)}">${s} ↗</a>`).join(' ')}

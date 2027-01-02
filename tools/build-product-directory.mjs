@@ -286,6 +286,7 @@ const exercises = [
   'yum-cha/order.html', 'yum-cha/order-hans.html', 'yum-cha/order-en.html', 'yum-cha/order-ja.html',
   'yum-cha/eight.html', 'yum-cha/eight-zh.html', 'yum-cha/eight-hans.html',
   'years/', 'years/zh.html', 'years/hans.html',
+  'yum-cha/bream.html', 'yum-cha/bream-hans.html', 'yum-cha/bream-en.html', 'yum-cha/bream-ja.html',
   'yum-cha/thanks.html', 'yum-cha/thanks-hans.html', 'yum-cha/thanks-en.html', 'yum-cha/thanks-ja.html',
   'reread/', 'reread/zh.html', 'reread/slip-zh.html', 'reread/slip.html',
   'rewind/', 'rewind/zh.html', 'rewind/hans.html',

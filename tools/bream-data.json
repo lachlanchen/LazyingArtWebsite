@@ -1,0 +1,310 @@
+[
+  {
+    "lang": "zh-Hant",
+    "name": "繁",
+    "slug": "",
+    "title": "一張魚買兩條魚？",
+    "area": "香港街市",
+    "about": "同一個魚檔，兩道廣東話小測驗。一張紅衫魚換到幾多條紅衫魚？試試在街市埋單，再拿兩張粵語貼圖。",
+    "alt": "碟上有兩條紅衫魚。",
+    "case1": [
+      "畀咗",
+      "買咗",
+      "找返"
+    ],
+    "case2": [
+      "第二位客人遞來一張金牛。",
+      "阿姐找返八張紅衫魚，魚價照舊，佢冇買其他嘢。"
+    ],
+    "trans": [
+      "",
+      ""
+    ],
+    "ask": [
+      "兩條同價，一條幾錢？",
+      "今晚有幾多條魚可以煎？"
+    ],
+    "opts": [
+      "3 條",
+      "8 條",
+      "5 條"
+    ],
+    "hint": "畀個提示",
+    "hints": [
+      "收錢嗰個接過一張。煮飯嗰個拎走兩條。",
+      "金牛 = HK$1,000。找返嗰八張都係銀紙。"
+    ],
+    "reveal": "揭曉",
+    "yes": "啱呀！",
+    "wrong": [
+      [
+        "廿蚊係阿姐找返畀你嘅。",
+        "兩條加埋先係八十蚊。"
+      ],
+      [
+        "收咗一千，找返八百。淨低二百蚊。",
+        "八張係找贖。阿姐用袋裝起嗰啲先至係餸。"
+      ]
+    ],
+    "first": "一條四十蚊。",
+    "second": "有五條魚。",
+    "solve": [
+      "一張「紅衫魚」係香港一百蚊銀紙嘅俗稱。用佢買兩條真魚，找返廿蚊，兩條就係八十蚊。",
+      "「金牛」係一千蚊紙。八張「紅衫魚」值八百蚊。用剩低嘅二百蚊，啱啱好買五條。"
+    ],
+    "secondTitle": "魚檔點解會有牛？",
+    "next": "試第二題 · 金牛",
+    "counter": "一張係錢，一條先係餸。",
+    "open": "撳圖開免費 GIF",
+    "sticker": "今晚食魚，點覆屋企人？",
+    "stickers": [
+      "幫手買咗餸",
+      "煎好，試咗一啖"
+    ],
+    "altArt": [
+      "小熊貓攞住書講「唔該」。",
+      "熊貓食緊蛋撻，寫住「好味」。"
+    ],
+    "pack": "我哋整咗 12 款日常粵語貼圖。單張 GIF 可以免費儲存，畀你同朋友傾偈用。想一次過拎晒？US$1 包中、英、日三個 ZIP，唔使開戶。",
+    "buy": "睇全套 12 款 · US$1 ↗",
+    "tag": "原創角色 · AI 輔助插畫",
+    "more": "唔該定多謝？去餅舖試四句 →",
+    "againAll": "再玩一次",
+    "read": "查粵典",
+    "card": "把第一題傳給朋友",
+    "back": "去飲茶",
+    "copy": "複製題目連結",
+    "copied": "已複製"
+  },
+  {
+    "lang": "en",
+    "name": "EN",
+    "slug": "-en",
+    "title": "Buy two fish with one?",
+    "area": "HONG KONG MARKET",
+    "about": "Two Cantonese riddles at a Hong Kong fish stall. Work out your change, then take two free animated stickers home.",
+    "alt": "Two red fish on a plate.",
+    "case1": [
+      "You paid",
+      "You bought",
+      "Change"
+    ],
+    "case2": [
+      "The next customer hands over one 金牛.",
+      "The seller gives back eight 紅衫魚 as change. Same price per fish. Nothing else bought."
+    ],
+    "trans": [
+      "Pay with one ‘red shirt fish’. Get two ‘red shirt fish’ and HK$20 back. Look closely at the words before the fish.",
+      "金牛 literally means ‘golden ox’."
+    ],
+    "ask": [
+      "Both cost the same. How much per fish?",
+      "How many fish can they fry?"
+    ],
+    "opts": [
+      "3 fish",
+      "8 fish",
+      "5 fish"
+    ],
+    "hint": "A clue",
+    "hints": [
+      "張 goes with something flat, like a sheet of paper. 條 is the one for a fish.",
+      "A golden ox is worth HK$1,000. The seller gives back eight notes."
+    ],
+    "reveal": "Show answer",
+    "yes": "Yes!",
+    "wrong": [
+      [
+        "You got $20 back from the seller.",
+        "That pays for both fish."
+      ],
+      [
+        "Take $800 in change from $1,000, then divide by the price of one fish.",
+        "Count the eight in your wallet, then check the bag separately."
+      ]
+    ],
+    "first": "HK$40 a fish.",
+    "second": "Five fish.",
+    "solve": [
+      "In Hong Kong, a 紅衫魚 can be a pinkish fish or a red HK$100 banknote. Hand over the note and get $20 back. That leaves $80 for the pair.",
+      "A 金牛 is a HK$1,000 note. Eight red notes make $800 in change. That leaves $200 for the fish."
+    ],
+    "secondTitle": "Now pay with an ox",
+    "next": "Second round · the golden ox",
+    "counter": "張 counts the note. 條 counts the fish.",
+    "open": "Open a free GIF",
+    "sticker": "What goes in the family chat?",
+    "stickers": [
+      "Thanks for the help",
+      "That first bite"
+    ],
+    "altArt": [
+      "A red panda holding books. 唔該 means thanks for the help.",
+      "A panda eating an egg tart. 好味 means delicious."
+    ],
+    "pack": "We made 12 Cantonese reactions. Save a GIF for free for your own chats. For US$1 you can download all 12 in three ZIPs with Chinese, English and Japanese captions. Pay once. No account needed.",
+    "buy": "See all 12 stickers · US$1 ↗",
+    "tag": "Our characters · AI-assisted art",
+    "more": "Two ways to say thanks at a bakery →",
+    "againAll": "Play again",
+    "read": "Look up the Cantonese",
+    "card": "Send a friend round one",
+    "back": "Go for dim sum",
+    "copy": "Copy puzzle link",
+    "copied": "Link copied"
+  },
+  {
+    "lang": "zh-Hans",
+    "name": "简",
+    "slug": "-hans",
+    "title": "一张鱼买两条鱼？",
+    "area": "香港菜市场",
+    "about": "香港菜市场的两道粤语谜题。一张红衫鱼换几条红衫鱼？算完找零，还能带走两张粤语动图。",
+    "alt": "盘子里有两条红衫鱼。",
+    "case1": [
+      "付了",
+      "买了",
+      "找回"
+    ],
+    "case2": [
+      "下一位客人递过来一张“金牛”。",
+      "老板娘找回八张“红衫鱼”。鱼价没变，客人只买了鱼。"
+    ],
+    "trans": [
+      "付了一张红衫鱼，买了两条红衫鱼，还找回 20 港元。",
+      ""
+    ],
+    "ask": [
+      "两条同价，一条多少钱？",
+      "今晚能煎几条鱼？"
+    ],
+    "opts": [
+      "3 条",
+      "8 条",
+      "5 条"
+    ],
+    "hint": "给个提示",
+    "hints": [
+      "数钞票用“张”，数鱼用“条”。",
+      "一张金牛值 1,000 港元。找回的八张都是钱。"
+    ],
+    "reveal": "看答案",
+    "yes": "答对啦！",
+    "wrong": [
+      [
+        "20 港元是找回的零钱。",
+        "80 港元是两条鱼的钱。"
+      ],
+      [
+        "收到一千，找回八百，还剩两百港元。",
+        "这八张都在钱包里。再看看菜篮子。"
+      ]
+    ],
+    "first": "一条 40 港元。",
+    "second": "五条鱼。",
+    "solve": [
+      "在香港，“红衫鱼”也是红色百元港钞的俗称。付了 100 港元，找回 20 港元，两条鱼一共 80 港元。",
+      "“金牛”是一千元港钞。找回的八张“红衫鱼”值八百港元。剩下的两百港元刚好够买五条。"
+    ],
+    "secondTitle": "鱼摊上怎么还有牛？",
+    "next": "第二题 · 金牛",
+    "counter": "一张是钱，一条才是菜。",
+    "open": "点图打开免费 GIF",
+    "sticker": "今晚吃鱼，怎么回家里人？",
+    "stickers": [
+      "谢谢帮忙买菜",
+      "第一口就好吃"
+    ],
+    "altArt": [
+      "小熊猫抱着书说“唔該”，谢谢帮忙。",
+      "熊猫吃蛋挞，旁边写着“好味”，意思是好吃。"
+    ],
+    "pack": "我们做了 12 款日常粤语表情。可以免费保存单张 GIF 用来聊天。想一次收齐？付 US$1 就能下载中、英、日三个 ZIP，无需注册。",
+    "buy": "看全套 12 款 · US$1 ↗",
+    "tag": "原创角色 · AI 辅助插画",
+    "more": "唔該还是多謝？去饼店试四句 →",
+    "againAll": "再玩一次",
+    "read": "查粤典",
+    "card": "把第一题发给朋友",
+    "back": "去喝早茶",
+    "copy": "复制题目链接",
+    "copied": "链接已复制"
+  },
+  {
+    "lang": "ja",
+    "name": "日本語",
+    "slug": "-ja",
+    "title": "魚１枚で２匹買える？",
+    "area": "香港の市場",
+    "about": "香港の魚屋さんで使う広東語のなぞなぞ。おつりを計算したら、広東語の動くスタンプを２つ持ち帰れます。",
+    "alt": "お皿に赤い魚が２匹。",
+    "case1": [
+      "支払い",
+      "買ったもの",
+      "おつり"
+    ],
+    "case2": [
+      "次のお客さんが「金牛」を１枚出しました。",
+      "おつりの「紅衫魚」は８枚。魚の値段は同じで、ほかには何も買っていません。"
+    ],
+    "trans": [
+      "「紅衫魚」を１枚渡して「紅衫魚」を２匹買うと、20香港ドル戻ってきました。",
+      ""
+    ],
+    "ask": [
+      "２匹とも同じ値段。１匹いくら？",
+      "今夜、何匹焼ける？"
+    ],
+    "opts": [
+      "３匹",
+      "８匹",
+      "５匹"
+    ],
+    "hint": "ヒント",
+    "hints": [
+      "「張」は紙のような薄いもの、「條」は魚を数えるときに使います。",
+      "金牛１枚は1,000香港ドル。おつりの８枚もお札です。"
+    ],
+    "reveal": "答えを見る",
+    "yes": "正解！",
+    "wrong": [
+      [
+        "20香港ドルはおつりです。",
+        "それは２匹分の値段です。"
+      ],
+      [
+        "1,000から800を引くと、魚に払ったのは200香港ドル。",
+        "８枚はお財布の中。袋の中には何匹？"
+      ]
+    ],
+    "first": "１匹40香港ドル。",
+    "second": "５匹です。",
+    "solve": [
+      "香港では魚の名前「紅衫魚」が、赤い100香港ドル札の愛称にもなっています。20香港ドル戻ってきたので、２匹で80香港ドル。",
+      "「金牛」は1,000香港ドル札の愛称。おつりの赤いお札８枚で800香港ドル。残りの200香港ドルで魚を買いました。"
+    ],
+    "secondTitle": "魚屋さんに牛が登場",
+    "next": "第２問へ · 金牛",
+    "counter": "お札なら「張」、魚なら「條」。",
+    "open": "タップで無料のGIFを開く",
+    "sticker": "家族にどっちを送る？",
+    "stickers": [
+      "買ってきてくれてありがとう",
+      "食べてひとこと"
+    ],
+    "altArt": [
+      "本を持ったレッサーパンダと、お礼の「唔該」。",
+      "エッグタルトを食べるパンダと「好味」。おいしいという意味です。"
+    ],
+    "pack": "広東語のスタンプを12種類作りました。個人のチャット用に１点ずつ無料で保存できます。全12種類をまとめて欲しい方は、US$1の買い切りで中国語、英語、日本語のZIPを３つダウンロードできます。登録不要です。",
+    "buy": "全12種類を見る · US$1 ↗",
+    "tag": "オリジナルキャラクター · AI支援によるイラスト",
+    "more": "パン屋さんで使う２つの「ありがとう」 →",
+    "againAll": "もう一度遊ぶ",
+    "read": "粵典で調べる",
+    "card": "第１問を友だちに送る",
+    "back": "飲茶に行こう",
+    "copy": "リンクをコピー",
+    "copied": "コピーしました"
+  }
+]

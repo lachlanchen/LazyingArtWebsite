@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 200" fill="none">
+ <title>紅衫魚 · A pair of threadfin bream</title>
+ <defs>
+  <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse">
+   <path d="M-11 11Q0 26 11 11T33 11 M0 0Q11 15 22 0 M0 22Q11 37 22 22" stroke="#fff6ce" stroke-width="1.8"/>
+  </pattern>
+  <g id="fish">
+   <path d="M48 2L-2-30 10 1-2 29Z" fill="#ef6b48" stroke="#952f29" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M86-18Q97-42 148-39L186-42 198-19 M68 16Q116 41 137 32L175 22" fill="#eba23d" stroke="#952f29" stroke-width="2.5"/>
+   <path d="M105-34L110-19M129-38L131-20M153-37L152-23M179-39L173-20M6-20L23-5M5 20L23 6" stroke="#fff6ce" stroke-width="2"/>
+   <path d="M30 0C87-23 182-70 261-3Q208 63 112 32Q58 11 30 0Z" fill="#ffead2"/>
+   <path d="M31 0C88-26 181-69 260-4Q193 13 116 11L121 25Z" fill="#e23f38"/>
+   <path d="M37 0C91-25 151-46 201-32Q174-24 194 26L106 25Z" fill="url(#mesh)" opacity=".68"/>
+   <path d="M30 0C87-23 182-70 261-3Q208 63 112 32Q58 11 30 0Z" stroke="#952f29" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M42 0Q98-8 180-14M54 2Q122 11 187 6M93 21Q154 32 197 21" stroke="#f8ba30" stroke-width="4.5" stroke-linecap="round"/>
+   <path d="M203-28C181-11 185 12 206 28M246-2L257-1" stroke="#952f29" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M183 0L142 9Q148 22 183 0Z" stroke="#952f29" fill="#f8b642" stroke-width="2"/>
+   <circle cx="222" cy="-10" r="10.8" fill="#fff6ce"/><circle cx="223" cy="-10" r="6.5" fill="#1d353a"/><circle cx="225" cy="-12" r="2.5" fill="white"/>
+  </g>
+ </defs>
+ <path d="M84 90Q309-32 544 86Q521 196 339 190Q140 191 84 90Z" fill="#649489" opacity=".15"/>
+ <g stroke="#236c63" stroke-width="4">
+  <ellipse cx="315" cy="99" rx="232" ry="84" fill="#e8f0d6"/>
+  <ellipse cx="315" cy="98" rx="217" ry="72" stroke-width="2.4" fill="#fbf6dd"/>
+  <ellipse cx="315" cy="99" rx="203" ry="64" stroke-width="1.6" stroke-dasharray="4 10"/>
+  <g stroke-linecap="round">
+   <path d="M59 56L34 36M49 78L16 74M56 104L34 115M568 105L599 93M573 129L616 136M564 148L587 171"/>
+  </g>
+ </g>
+ <g opacity=".13" fill="#7d3024"><ellipse cx="300" cy="116" rx="145" ry="51" transform="rotate(-12 300 116)"/></g>
+ <use href="#fish" transform="translate(415 37) scale(-1.04 1.02) rotate(13)"/>
+ <use href="#fish" transform="translate(212 164) rotate(-14) scale(1.04 1.02)"/>
+ <path d="M473 68l2-16q-1-17 12-21M474 54q6-17 22-10" stroke="#306847" stroke-width="4" stroke-linecap="round"/>
+ <path d="M467 22q26-2 8 23Q457 36 467 22M478 40q12-24 32-14-2 14-32 14" fill="#669355"/>
+</svg>
