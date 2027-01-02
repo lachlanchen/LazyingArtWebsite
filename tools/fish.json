@@ -1,0 +1,61 @@
+{
+  "root": "https://github.com/lachlanchen/bunko-books/blob/f635c70311c8b18cf9a998c1c9952fa079250ec2/books/zhuangzi/",
+  "chapter": "c0017p01-10d3b254f297.json",
+  "sha256": "10d3b254f297d577a8ddfd5ca235b1108316edb2e70d1ec456904f3f59b3ff3c",
+  "ink": [
+    {
+      "url": "https://raw.githubusercontent.com/lachlanchen/LinguaLeaf/c9c8bd43ba1625a60511a35f8468ebdf8f5897ac/docs/pocketpolyglot/books/wenyan-en-jp-zh/zhuangzi/wenyan-main-quadrilingual/color/%E8%8E%8A%E5%AD%90%EF%BC%88%E8%8B%B1%E6%96%87%E3%83%BB%E7%8F%BE%E4%BB%A3%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%BB%E7%8F%BE%E4%BB%A3%E4%B8%AD%E6%96%87%E6%B3%A8%EF%BC%89%E3%83%BB%E6%9C%80%E5%A4%A7%E8%AA%9E%E7%A8%AE%E3%83%BB%E5%A4%A7%E5%AD%97%E7%89%88.pdf",
+      "sha": "889f4e7b6234315e3f96ee98e33932c2fb8940b0f66d81996387850f5d7ff2db",
+      "len": 11444111
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lachlanchen/LinguaLeaf/c9c8bd43ba1625a60511a35f8468ebdf8f5897ac/docs/pocketpolyglot/books/wenyan-en-jp-zh/zhuangzi/wenyan-main-quadrilingual/blackwhite/%E8%8E%8A%E5%AD%90%EF%BC%88%E8%8B%B1%E6%96%87%E3%83%BB%E7%8F%BE%E4%BB%A3%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%BB%E7%8F%BE%E4%BB%A3%E4%B8%AD%E6%96%87%E6%B3%A8%E3%83%BB%E9%BB%91%E7%99%BD%EF%BC%89%E3%83%BB%E6%9C%80%E5%A4%A7%E8%AA%9E%E7%A8%AE%E3%83%BB%E5%A4%A7%E5%AD%97%E7%89%88.pdf",
+      "sha": "33b38af31a37b1ed198889d7a5a5ec4f763cabe0efd6d3af4add1014f86a3a2d",
+      "len": 9544382
+    }
+  ],
+  "data": [
+    {
+      "id": "zhuangzi-chunk-0237-p001",
+      "src": "莊子與惠子遊於濠梁之上。",
+      "en": "Zhuangzi and Huizi were strolling on the bridge over the Hao River.",
+      "zh": "庄子和惠子在濠水上的桥上游玩。",
+      "ja": "荘子と恵子は、濠水にかかる橋の上を散歩していた。"
+    },
+    {
+      "id": "zhuangzi-chunk-0238-p001",
+      "src": "莊子曰：「鯈魚出游從容，是魚之樂也。」",
+      "en": "Zhuangzi said, “The minnows swim out at ease and unhurried; this is the joy of fish.”",
+      "zh": "庄子说：“鲦鱼游出来时悠然自在，这就是鱼儿的快乐。”",
+      "ja": "荘子は言った。「ハヤがゆったりと泳ぎ出ている。これこそ魚の楽しみだ。」"
+    },
+    {
+      "id": "zhuangzi-chunk-0239-p001",
+      "src": "惠子曰：「子非魚，安知魚之樂？」",
+      "en": "Huizi said, “You are not a fish. How do you know the joy of fish?”",
+      "zh": "惠子说：“你不是鱼，怎么知道鱼的快乐呢？”",
+      "ja": "恵子は言った。「あなたは魚ではないのに、どうして魚の楽しさがわかるのですか。」"
+    },
+    {
+      "id": "zhuangzi-chunk-0240-p001",
+      "src": "莊子曰：「子非我，安知我不知魚之樂？」",
+      "en": "Zhuangzi said, “You are not me, so how do you know that I do not know the joy of the fish?”",
+      "zh": "庄子说：“你不是我，怎么知道我不知道鱼的快乐呢？”",
+      "ja": "荘子は言った。「あなたは私ではないのに、どうして私が魚の楽しさを知らないと分かるのですか。」"
+    },
+    {
+      "id": "zhuangzi-chunk-0241-p001",
+      "src": "惠子曰：「我非子，固不知子矣；子固非魚也，子之不知魚之樂，全矣！」",
+      "en": "Huizi said, “I am not you, so of course I do not know you; and you are certainly not a fish, so it is completely certain that you do not know the joy of fish!”",
+      "zh": "惠子说：“我不是你，当然不了解你；你本来也不是鱼，所以你不知道鱼的快乐，这就完全确定了！”",
+      "ja": "恵子は言った。「私はあなたではないから、もちろんあなたのことはわからない。あなたも当然、魚ではない。だからあなたが魚の楽しみを知らないということは、まったく確かだ。」"
+    },
+    {
+      "id": "zhuangzi-chunk-0242-p001",
+      "src": "莊子曰：「請循其本。子曰『汝安知魚樂』云者，既已知吾知之而問我，我知之濠上也。」",
+      "en": "Zhuangzi said, “Let us go back to the beginning of the matter. When you said, ‘How do you know that the fish are happy?’ you already knew that I knew it, and then asked me. I knew it from up here above the Hao.”",
+      "zh": "庄子说：“请让我们回到问题的本源来说。你说‘你怎么知道鱼快乐’这句话，说明你已经知道我知道鱼快乐，却还来问我；我是从濠水桥上知道的。”",
+      "ja": "荘子は言った。「では、もとのところに立ち返って考えてみましょう。あなたが『どうして魚の楽しさがわかるのか』と言ったのは、すでに私がそれを知っているとわかったうえで私に尋ねたということです。私は濠水の橋の上でそれを知ったのです。」"
+    }
+  ]
+}
