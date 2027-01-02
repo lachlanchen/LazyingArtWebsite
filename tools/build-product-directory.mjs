@@ -103,6 +103,7 @@ for (const item of catalog.items) {
   if (item.storeLinks) {
     if (item.releaseNote) {
       assert.equal(typeof item.releaseNote, 'string');
+      assert.ok(item.storeLinks?.some(link => link.store === item.releaseStore), 'Match the release highlight to a live listing');
       assert.ok(item.releaseNote.length <= 240, 'Keep release highlights concise and platform-specific');
     }
     assert.ok(Array.isArray(item.storeLinks));
@@ -193,7 +194,7 @@ const card = item => {
         ${design ? `<p class="card-tagline">${escape(design[2])}</p>` : ''}
         <h3>${escape(item.name)}</h3>
         <p class="work-kind">${escape(item.kind)}</p>
-        <p class="card-description">${escape(item.description)}</p>${item.releaseNote ? `\n        <p class="work-kind release-note">${escape(item.releaseNote)}</p>` : ''}
+        <p class="card-description">${escape(item.description)}</p>${item.releaseNote ? `\n        <p class="work-kind release-note" data-release-store="${escape(item.releaseStore)}">${escape(item.releaseNote)}</p>` : ''}
         ${storeLinks(item)}
         ${secondaryLinks ? `<div class="link-row">${secondaryLinks}</div>` : ''}
       </div>${item.film ? `<figure class="product-film"><video controls playsinline preload="none" width="1080" height="1920" poster="${escape(item.film.poster)}" aria-label="${escape(item.film.title)}" aria-describedby="${escape(item.id)}-film-caption"><source src="${escape(item.film.src)}" type="video/mp4"><a href="${escape(item.film.src)}">Watch ${escape(item.name)}</a></video><figcaption id="${escape(item.id)}-film-caption"><strong>${escape(item.film.title)}</strong><span>${escape(item.film.caption)}</span></figcaption></figure>` : ''}${spotlight ? `<div class="spotlight-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="icon-plinth"><img src="../logos/apps/onlyideas.png" alt="" width="180" height="180" loading="lazy"></div><span class="art-chip chip-one">Equations &amp; figures</span><span class="art-chip chip-two">Parallel text</span><span class="art-caption">A little space for big ideas.</span></div>` : ''}
@@ -222,9 +223,9 @@ const html = `<!doctype html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lazying.art/logos/banner.png">
   <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="stylesheet" href="styles.css?v=20261015-bunko-film">
+  <link rel="stylesheet" href="styles.css?v=20270102-device">
   <link rel="stylesheet" href="/store-links.css?v=20261031-downloads"><script type="module" src="/store-downloads.mjs?v=20261031"></script>
-  <script src="directory.js" defer></script>
+  <script src="directory.js?v=20270102-device" defer></script>
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 </head>
 <body>
@@ -242,10 +243,16 @@ const html = `<!doctype html>
     <div class="discovery-toolbar" id="directory">
       <div class="discovery-heading"><h2>What are you curious about?</h2><label class="search-box" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><span class="sr-only">Search apps, books and tools</span><input type="search" id="product-search" placeholder="Try reading, music, Python…" autocomplete="off"></label></div>
       <nav class="directory-nav" aria-label="Product categories"><a href="#directory" data-filter="all" aria-current="true">Everything <span>${catalog.items.length}</span></a><a href="#apps" data-filter="apps">Apps <span>${apps.length}</span></a>${catalog.groups.map(group => `<a href="#${escape(group.id)}" data-filter="${escape(group.id)}">${escape(categoryLabels[group.id] || group.name)}</a>`).join('')}<a href="#guides" data-filter="guides">Guides</a></nav>
+      <nav class="directory-nav device-nav" aria-label="Apps by device" hidden>
+        <strong>Apps for</strong>
+        <a href="#iphone" id="iphone" data-filter="iphone" data-platform="app-store">iPhone &amp; iPad</a>
+        <a href="#mac" id="mac" data-filter="mac" data-platform="mac-app-store">Mac</a>
+        <a href="#android" id="android" data-filter="android" data-platform="google-play">Android</a>
+      </nav>
       <p class="result-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
     <div class="empty-state" hidden><span aria-hidden="true">✳</span><h2>Not in the collection. Yet.</h2><p>Try a different word, or have a look around.</p><button class="button primary" type="button" data-reset>Show everything</button></div>
-    <section class="work-section apps-section" id="apps" data-section aria-labelledby="apps-title"><div class="work-heading"><div><p class="eyebrow">Ready when you are</p><h2 id="apps-title">Small apps.<br><em>Possibilities, everywhere.</em></h2></div><p>A few minutes to read, practise, create or play. Pick something that feels like you.</p></div><div class="publisher-links" role="group" aria-label="LazyingArt app stores"><span>All LazyingArt apps</span>${publisherLinks}</div><div class="work-grid app-grid">${apps.map(card).join('\n')}</div></section>
+    <section class="work-section apps-section" id="apps" data-section aria-labelledby="apps-title"><div class="work-heading"><div><p class="eyebrow">Apps &amp; downloads</p><h2 id="apps-title">Choose an app<br><em>for your device.</em></h2></div><p>Open the App Store or Google Play link for your device to check the current price in your region.</p></div><div class="publisher-links" role="group" aria-label="LazyingArt app stores"><span>All LazyingArt apps</span>${publisherLinks}</div><div class="work-grid app-grid">${apps.map(card).join('\n')}</div></section>
     ${sections}
     <section class="work-section" id="guides" data-section aria-labelledby="guides-title">
       <div class="work-heading"><h2 id="guides-title">A useful place to start</h2><p>Working through a specific problem? These guides share the checks, trade-offs, and code behind the projects.</p></div>

@@ -26,7 +26,7 @@ const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\
 assert.equal(schema['@type'], 'CollectionPage');
 assert.equal(schema.mainEntity.itemListElement.length, catalog.items.length);
 assert.doesNotMatch(html, /"@type":"(?:Review|AggregateRating|Offer)"/);
-assert.deepEqual([...html.matchAll(/<script(?! type="application\/ld\+json")[^>]*>/g)].map(match => match[0]), ['<script type="module" src="/store-downloads.mjs?v=20261031">', '<script src="directory.js" defer>'], 'Only the first-party directory and local download enhancements are permitted');
+assert.deepEqual([...html.matchAll(/<script(?! type="application\/ld\+json")[^>]*>/g)].map(match => match[0]), ['<script type="module" src="/store-downloads.mjs?v=20261031">', '<script src="directory.js?v=20270102-device" defer>'], 'Only the first-party directory and local download enhancements are permitted');
 const forbidden = /(?:router\.lazying\.art|lazealoptix\.com|blogstudio\.|novelstudio\.|storystudio\.|text-and-speech-api|https:\/\/llm\.|https:\/\/memo\.|https:\/\/api\.|127\.0\.0\.1|ngrok|localhost|github\.io\/|github\.com\/lachlanchen\/(?:EchoMind|AiMemo|LocalSTT|OnlyIdeasWebsite|LazyingArtCoin)(?:["/]|$))/i;
 assert.doesNotMatch(JSON.stringify(catalog), forbidden, 'public data excludes private, retired, and redirect-only destinations');
 assert.doesNotMatch(html, forbidden);
@@ -123,11 +123,17 @@ assert.match(catalog.items.find(item => item.id === 'echomind').description, /ce
 const echoMac = catalog.items.find(item => item.id === 'echomind').storeLinks.find(link => link.store === 'mac-app-store');
 assert.equal(echoMac.url, 'https://apps.apple.com/us/app/echomind-language-research/id6793615455?platform=mac');
 assert.match(echoMac.device, /macOS 13/);
-for (const [id, version] of [['bunko', '1.0.13'], ['aimemo', '1.2'], ['onlyideas', '1.0.7']]) {
+for (const [id, version] of [['bunko', '1.0.17'], ['landn', '1.0.11'], ['aimemo', '1.3.3'], ['onlyideas', '1.0.10']]) {
   const item = catalog.items.find(item => item.id === id);
   assert.ok(item.releaseNote.includes(version));
+  assert.equal(item.releaseStore, 'app-store');
   const card = html.match(new RegExp(`<article id="${id}"[^>]*>([\\s\\S]*?)<\\/article>`))[1];
-  assert.ok(card.includes(item.releaseNote), `Render the verified ${id} release highlight`);
+  assert.match(card, /data-release-store="app-store"/);
+  assert.ok(card.includes(item.releaseNote.replaceAll('&', '&amp;')), `Render the verified ${id} release highlight`);
+}
+for (const [target, store] of [['iphone', 'app-store'], ['mac', 'mac-app-store'], ['android', 'google-play']]) {
+  assert.ok(html.includes(`href="#${target}" id="${target}" data-filter="${target}" data-platform="${store}"`));
+  assert.equal(html.split(`id="${target}"`).length, 2);
 }
 assert.match(catalog.items.find(item => item.id === 'bunko').releaseNote, /^iPhone and iPad /);
 assert.match(catalog.items.find(item => item.id === 'aimemo').releaseNote, /^iPhone and iPad /);

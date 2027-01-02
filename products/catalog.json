@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "title": "LazyingArt products, books and open-source tools",
   "groups": [
     {
@@ -42,7 +42,8 @@
         "title": "Meet Bunko in 20 seconds",
         "caption": "Japanese audio · English, Japanese, Chinese and French subtitles"
       },
-      "releaseNote": "iPhone and iPad 1.0.13: open a passage discussion from the original or its translation, with smoother cached book downloads.",
+      "releaseStore": "app-store",
+      "releaseNote": "iPhone and iPad 1.0.17 lets you choose which languages to include in an EPUB. To find an older book, narrow the library to a year or a period.",
       "webApp": "https://lachlan.lazying.art/Bunko/",
       "storyUrl": "https://blog.lazying.art/html/books/3853/bunko-chinese-japanese-classics-pinyin-furigana.html",
       "group": "learn",
@@ -50,7 +51,7 @@
       "url": "https://lachlan.lazying.art/Bunko/",
       "repository": "https://github.com/lachlanchen/Bunko",
       "kind": "iPhone · iPad · Android · Mac · Apple Watch",
-      "description": "Read classics with furigana, pinyin and line-by-line translations. Download books and optional dictionary packs for offline reading, then select a word to look it up. Send an excerpt from iPhone to Apple Watch with ruby readings and sentence-by-sentence translations; text and ruby sizes adjust separately.",
+      "description": "Read classics with furigana, pinyin and line-by-line translations. Save books and dictionaries for offline use. Send a passage to Apple Watch with ruby readings and sentence-by-sentence translations.",
       "action": "Open the reader",
       "storeLinks": [
         {
@@ -139,6 +140,8 @@
     },
     {
       "id": "landn",
+      "releaseStore": "app-store",
+      "releaseNote": "In L & N 1.0.11 on iPhone and iPad, loop the round you just finished to hear the same words in the same order. You keep your score.",
       "webApp": "https://l-and-n.lazying.art/",
       "storyUrl": "https://blog.lazying.art/html/computer_internet/3849/l-and-n-pronunciation-listening-practice.html",
       "group": "learn",
@@ -195,7 +198,8 @@
     },
     {
       "id": "aimemo",
-      "releaseNote": "iPhone and iPad 1.2: keep voice recordings with their transcripts, expand notes inline and copy chat replies.",
+      "releaseStore": "app-store",
+      "releaseNote": "iPhone and iPad 1.3.3 adds “Present this memo”. Show one note and its visible checklist, then tap Done to return to the list.",
       "webApp": "https://aimemo.lazying.art/",
       "group": "build",
       "name": "AiMemo",
@@ -213,7 +217,8 @@
     },
     {
       "id": "onlyideas",
-      "releaseNote": "Version 1.0.7 is now on iPhone, iPad, Mac and Android: read accessible web articles alongside PDFs, with smoother scrolling and remembered sharing choices.",
+      "releaseStore": "app-store",
+      "releaseNote": "On iPhone and iPad, OnlyIdeas 1.0.10 keeps your place when you switch reading modes or reopen a downloaded paper. You can keep reading while a translation refreshes.",
       "webApp": "https://agent.onlyideas.art/",
       "group": "research",
       "name": "OnlyIdeas",
