@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {lanes, speeds} from '../first-pulse/duet.mjs';
 import {openPageLinksInNewTabs} from './page-link-policy.mjs';
+import { macLibrary } from './musia-library.mjs';
 const base = new URL('../first-pulse/',import.meta.url);
 const web = 'https://lazying.art/first-pulse/';
 const languages = [
@@ -171,6 +172,7 @@ function render(e) {
     <a class="appshot" href="musia-mac.png"><img src="musia-mac.png" loading="lazy" width="1280" height="800" alt="${e.alt}"></a>
     <p>${e.extra}</p>
     <a class="change" href="${e.next}">${e.try} →</a>
+    <p class="mac-library">${macLibrary[e.lang]}</p>
     <div class="stores">
       <a href="https://apps.apple.com/app/id6816265930?mt=12">Mac App Store ↗<b>${e.price[0]}</b></a>
       <a href="https://play.google.com/store/apps/details?id=art.lazying.musia">Google Play ↗<b>${e.price[1]}</b></a>

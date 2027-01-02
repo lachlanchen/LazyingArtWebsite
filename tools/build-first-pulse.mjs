@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { openPageLinksInNewTabs } from './page-link-policy.mjs';
+import { macLibrary } from './musia-library.mjs';
 
 const out = new URL('../first-pulse/', import.meta.url);
 const base = 'https://lazying.art/first-pulse/';
@@ -446,6 +447,7 @@ ${isRing ? openStrings(e) : lesson(e)}
   </div>
   <div class="shops">
     <h2 id="apps">${e.apps}</h2><p>${isRing ? ring[e.lang].buy : e.product}</p>
+    <p class="mac-library">${macLibrary[e.lang]}</p>
     <a href="https://apps.apple.com/app/id6816265930?mt=12"><b>Mac App Store ↗</b><span>${e.price[0]}</span></a>
     <a href="https://play.google.com/store/apps/details?id=art.lazying.musia"><b>Google Play ↗</b><span>${e.price[1]}</span></a>
     <small>${e.note}</small>
