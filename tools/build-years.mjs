@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {puzzleLink} from './puzzle-preview.mjs';
 import {words} from './years-copy.mjs';
 import {stamp} from './year-stamps.mjs';
+import {labels,lookup} from './years-goat.mjs';
 const stem=['甲辰','乙巳','丙午','丁未'];
 const icon=['dragon','snake','horse','goat'];
 const scenes=[
@@ -14,6 +15,7 @@ const linkSite=c=>'https://lazying.art/years/'+c.file;
 const destination = 'target="_blank" rel="noopener noreferrer"';
 
 function html(c) {
+  const extra = labels[c.lang];
   const country='https://www.hko.gov.hk/'+c.hko+'/';
   const refs = ['education/astronomy-and-time/time-service/00506-what-year-is-it-today.html',
     ...['2027/02','2025/01','2025/02'].map(v=>'gts/astron'+v.slice(0,4)+'/files/'+v.slice(0,4)+'cal'+v.slice(5)+'.pdf')];
@@ -101,14 +103,20 @@ function html(c) {
         <button id="again" type="button" hidden>${c.reset} ↑</button>
       </div>
     </details>
+    <a href="#yang" class="shortcut">${extra.jump}</a>
     ${puzzleLink(c.lang)}
   </section>
+  ${lookup(c.lang)}
   <section class="read" aria-labelledby="app">
     <p class="by"><img src="/logos/apps/lazyoracle.png" width="32" height="32" alt="">LazyOracle</p>
     <h2 id="app">${c.app}</h2>
     <p>${c.reading}</p>
     <a class="try" href="https://oracle.lazying.art/" ${destination}>${c.trial}</a>
     <p class="fine">${c.limits}</p>
+    <h3>${extra.app}</h3>
+    <p>${extra.extra}</p>
+    <a class="try" href="https://play.google.com/store/apps/details?id=art.lazying.lazyoracle" ${destination}>${extra.cost}</a>
+    <p class="fine">${extra.tax}</p>
     <a href="/products/#lazyoracle">${c.view} →</a>
   </section>
   <section class="references" aria-labelledby="hko">

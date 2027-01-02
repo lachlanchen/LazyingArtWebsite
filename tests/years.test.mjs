@@ -50,7 +50,7 @@ for(const c of words) test(c.lang+' shows six dated comparisons, sources, no bir
    return [day,pair,...glyphs];
  });
  assert.deepEqual(list,dates);
- assert.equal((page.match(/www\.hko\.gov\.hk\//g)||[]).length,4);
+ assert.equal((page.match(/www\.hko\.gov\.hk\//g)||[]).length,20);
  assert.match(page,/38[^<]+14/);
  assert.match(page,/9:46/);
  assert.match(page,/4\.99/);
@@ -60,6 +60,42 @@ for(const c of words) test(c.lang+' shows six dated comparisons, sources, no bir
  assert.match(page,/<input type="text" readonly hidden/);
  assert.doesNotMatch(page,/<form|<iframe|utm_|type="date"|buy\.stripe\.com|<script[^>]+src="https?:/i);
  assert.doesNotMatch(text('years/years.mjs'),/document\.cookie|XMLHttp|fetch\(|localStorage|sessionStorage|innerHTML|navigator/);
+});
+
+// Hong Kong Observatory Gregorian-Lunar tables for each year and the next.
+// Test the *next* first day independently of the inclusive end dates.
+const boundaries=[
+ ['2027-02-06','2028-01-26'],['2015-02-19','2016-02-08'],
+ ['2003-02-01','2004-01-22'],['1991-02-15','1992-02-04'],
+ ['1979-01-28','1980-02-16'],['1967-02-09','1968-01-30'],
+ ['1955-01-24','1956-02-12'],['1943-02-05','1944-01-25']
+];
+
+for(const c of words) test(c.lang+' gives eight inclusive years and a two-minute New Year boundary',()=>{
+ const page=text('years/'+(c.file||'index.html'));
+ const section=page.split('<section id="yang"')[1].split('</section>')[0];
+ assert.ok(page.includes('href="#yang"'));
+ assert.match(section,/23:59/);
+ assert.match(section,/00:01/);
+ assert.match(section,/辛未/);
+ assert.deepEqual([...section.matchAll(/<use href="#(\w+)"/g)].map(m=>m[1]),['horse','goat']);
+ const t=[...section.matchAll(/datetime="([^"]+T[^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(t,['1991-02-14T23:59:00+08:00','1991-02-15T00:01:00+08:00']);
+ assert.equal(Date.parse(t[1])-Date.parse(t[0]),120000);
+ const cells=[...section.matchAll(/<td><a href="([^"]+)" target="_blank" rel="noopener noreferrer"><time datetime="([^"]+)"/g)];
+ assert.equal(cells.length,16);
+ boundaries.forEach(([date,after],i)=>{
+   const [,left,first]=cells[2*i], [,right,last]=cells[2*i+1];
+   assert.equal(first,date);
+   assert.equal(Date.parse(after)-Date.parse(last),86400000);
+   assert.equal(left,'https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/'+date.slice(0,4)+'e.pdf');
+   assert.equal(right,'https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/'+after.slice(0,4)+'e.pdf');
+ });
+ assert.ok(section.includes((c.lang==='zh-Hans'?'绵':'綿')+'<em>羊</em>'));
+ assert.ok(section.includes('山<em>羊</em>'));
+ assert.doesNotMatch(section,/<input|<script|<form|<iframe/);
+ assert.ok(page.includes('href="https://play.google.com/store/apps/details?id=art.lazying.lazyoracle"'));
+ assert.ok(page.includes({'en':'US$0.99','zh-Hant':'HK$8 ／ NT$33','zh-Hans':'S$1.48'}[c.lang]));
 });
 
 function prepared(alter=()=>{}) {
