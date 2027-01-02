@@ -111,7 +111,10 @@ test('three complete public routes lead to the real exercise and the correct pai
     assert.ok(page.includes('Google Play ↗</b><span>'+android+'</span>'));
     assert.doesNotMatch(page,/<audio|<video|autoplay|<form/);
     assert.doesNotMatch(read('first-pulse/beat.mjs'),/getUserMedia|location|fetch\(|localStorage|setInterval/);
-    for (const link of page.matchAll(/<a [^>]+>/g))assert.ok(link[0].includes('target="_blank" rel="noopener noreferrer"'));
+    for (const [tag] of page.matchAll(/<a [^>]+>/g)) {
+      if (/href="#(bass|apps)"/.test(tag)) assert.doesNotMatch(tag, /target=/);
+      else assert.ok(tag.includes('target="_blank" rel="noopener noreferrer"'));
+    }
   }
   assert.ok(read('products/index.html').includes('href="../first-pulse/"'));
   assert.ok(read('index.html').includes('href="first-pulse/"'));

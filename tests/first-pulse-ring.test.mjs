@@ -122,6 +122,23 @@ test('the written exercise survives missing or denied audio',async()=>{
 });
 
 for (const [suffix,base] of [['','index'],['-zh','zh'],['-hans','hans']]) {
+  test(base+' lets the reader choose a guitar drill or jump straight to both stores',()=>{
+    const home=base==='index'?'./':base+'.html';
+    const next='ring'+suffix+'.html';
+    for (const detail of [false,true]) {
+      const page=read('first-pulse/'+(detail?next:base+'.html'));
+      const before=page.split('<main>')[0];
+      const bar=before.match(/<nav class="practice-menu" aria-label="[^"]+">([\s\S]+?)<\/nav>/)[1];
+      assert.equal((bar.match(/aria-current="page"/g)||[]).length,1);
+      const links=[...bar.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]);
+      assert.deepEqual(links,detail?[home,home+'#bass','#apps']:['#bass',next,'#apps']);
+      assert.equal((page.match(/id="apps"/g)||[]).length,1);
+      if(!detail)assert.equal((page.match(/id="bass"/g)||[]).length,1);
+      const buy=page.split('id="apps"')[1].split('</section>')[0];
+      assert.match(buy,/apps\.apple\.com\/app\/id6816265930\?mt=12/);
+      assert.match(buy,/play\.google\.com\/store\/apps\/details\?id=art\.lazying\.musia/);
+    }
+  });
   test(base+' has correct practice, language, product and sitemap links',()=>{
     const path='first-pulse/ring'+suffix+'.html';
     const page=read(path);
@@ -135,6 +152,9 @@ for (const [suffix,base] of [['','index'],['-zh','zh'],['-hans','hans']]) {
     assert.match(page,/play.google.com\/store\/apps\/details\?id=art.lazying.musia/);
     assert.ok(page.includes('src="musia-mac.png"'));
     assert.doesNotMatch(page+read('first-pulse/ring.mjs'),/getUserMedia|location\.|fetch\(|localStorage|setInterval/);
-    for (const link of page.matchAll(/<a [^>]+>/g)) assert.ok(link[0].includes('target="_blank" rel="noopener noreferrer"'));
+    for (const [tag] of page.matchAll(/<a [^>]+>/g)) {
+      if (tag.includes('href="#apps"')) assert.doesNotMatch(tag, /target=/);
+      else assert.ok(tag.includes('target="_blank" rel="noopener noreferrer"'));
+    }
   });
 }

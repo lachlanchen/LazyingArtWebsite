@@ -373,6 +373,26 @@ ${ear(e)}
 <aside><a class="more-drill" href="${ring[e.lang].file}">${ring[e.lang].mainLink}</a></aside>`;
 }
 
+const practiceLinks = {
+  en: ['Guitar practice and apps', 'Low E', 'C chord', 'App prices'],
+  'zh-Hant': ['吉他練習和下載', '低音 E', 'C 和弦', 'App 價格'],
+  'zh-Hans': ['吉他练习和下载', '低音 E', 'C 和弦', '应用价格']
+};
+
+function practiceMenu(e, isRing) {
+  const [label, bass, chord, prices] = practiceLinks[e.lang];
+  const start = isRing ? path(e) : '';
+  const entry = (href, title) => href
+    ? `<a href="${href}">${title}</a>`
+    : `<span aria-current="page">${title}</span>`;
+  return `<nav class="practice-menu" aria-label="${label}">
+  ${entry(start, 'Em → Am')}
+  ${entry(start + '#bass', bass)}
+  ${entry(isRing ? '' : ring[e.lang].file, chord)}
+  ${entry('#apps', prices)}
+</nav>`;
+}
+
 function render(e, isRing) {
   const route = ed => isRing ? ring[ed.lang].file : path(ed);
   const absolute = ed => new URL(route(ed),base).href;
@@ -406,6 +426,7 @@ function render(e, isRing) {
   <a class="brand" href="../#musia-download-title"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="38" height="38" alt="">Musia</a>
   <nav aria-label="${e.language}">${nav}</nav>
 </header>
+${practiceMenu(e, isRing)}
 ${isRing ? openStrings(e) : lesson(e)}
 <section class="buy" aria-labelledby="apps">
   <div class="practice">
