@@ -59,6 +59,9 @@ for (const [locale, suffix, choose, show, present, price, choices, question] of 
       assert.ok(page.includes('hreflang="' + lang + '" href="https://lazying.art/yum-cha/tart' + ending + '.html"'));
     }
     assert.ok(src(dir + 'late' + suffix + '.html').includes('href="' + slug + '.html"'));
+    const menu = {'-en':'index', '':'zh', '-hans':'hans'}[suffix];
+    const shelf = src('try/' + menu + '.html').split('<div class="paper">')[1].trim();
+    assert.ok(shelf.startsWith('<a href="/yum-cha/' + slug + '.html">'));
   });
 
   test(locale + ' original note screenshots and distinct share card', () => {
