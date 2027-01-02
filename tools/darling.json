@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/lachlanchen/bunko-books",
+  "commit": "f635c70311c8b18cf9a998c1c9952fa079250ec2",
+  "path": "books/dream-red-chamber",
+  "chapters": 120,
+  "paragraphs": 3310,
+  "terms": [
+    "Little ancestor",
+    "Dear little master",
+    "My precious young master",
+    "You troublesome little darling"
+  ],
+  "hits": [
+    {
+      "ch": 9,
+      "part": 4,
+      "key": "dream-red-chamber-s009-p00333",
+      "unit": 6,
+      "excerpt": "小祖宗，誰敢望你請",
+      "exact": 0,
+      "japanese": "若様"
+    },
+    {
+      "ch": 52,
+      "part": 24,
+      "key": "dream-red-chamber-s052-p01746",
+      "unit": 6,
+      "excerpt": "小祖宗！你只管睡罷。",
+      "exact": 1,
+      "japanese": "まあ、若さま！"
+    },
+    {
+      "ch": 73,
+      "part": 4,
+      "key": "dream-red-chamber-s073-p02268",
+      "unit": 4,
+      "excerpt": "小祖宗，你只顧你的罷。",
+      "exact": 2,
+      "japanese": "まあ若様"
+    },
+    {
+      "ch": 94,
+      "part": 20,
+      "key": "dream-red-chamber-s094-p02792",
+      "unit": 16,
+      "excerpt": "皇天菩薩小祖宗，到底你擺在那里去了？",
+      "exact": 2,
+      "japanese": "若様ったら"
+    },
+    {
+      "ch": 94,
+      "part": 23,
+      "key": "dream-red-chamber-s094-p02795",
+      "unit": 16,
+      "excerpt": "小祖宗，你看這玉丟了沒要緊",
+      "exact": 1,
+      "japanese": "若さま"
+    },
+    {
+      "ch": 95,
+      "part": 5,
+      "key": "dream-red-chamber-s095-p02808",
+      "unit": 2,
+      "excerpt": "小祖宗！你到底是那裡丟的",
+      "exact": 3,
+      "japanese": "まあ、困った若旦那様！"
+    }
+  ]
+}

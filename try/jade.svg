@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="stone" x1="0" x2=".6" y1="0" y2="1">
+      <stop stop-color="#b9d9a9"/>
+      <stop offset=".44" stop-color="#7fb99c"/>
+      <stop offset=".74" stop-color="#5c9c80"/>
+      <stop offset="1" stop-color="#3d836e"/>
+    </linearGradient>
+    <path id="side" d="M83 64C102 61 115 73 114 89C113 104 103 102 101 96C99 90 108 88 108 94 M87 77C103 79 95 87 94 91M107 106Q98 107 93 101"/>
+  </defs>
+  <g transform="rotate(12 82 86)">
+    <path stroke="#9f3227" stroke-width="4" d="M69 -5C118 38 58 36 79 55M76 -4C118 34 69 36 84 54"/>
+    <g fill="#d97342" stroke="#83291e" stroke-width="2"><circle cx="80" cy="39" r="7"/><ellipse cx="80" cy="49" rx="8" ry="4"/></g>
+    <path fill="url(#stone)" fill-rule="evenodd" stroke="#28594d" stroke-width="3" d="M80 48a42 42 0 100 84a42 42 0 100-84M80 75a15 15 0 100 30a15 15 0 100-30"/>
+    <circle cx="80" cy="90" r="36" stroke="#dbebbe" stroke-width="2"/>
+    <circle cx="80" cy="90" r="17" stroke="#28594d" stroke-width="2"/>
+    <path stroke="#ecf6d1" stroke-width="3" d="M44 80Q49 61 69 55M54 78Q57 70 66 66M81 109Q93 107 97 100"/>
+    <g stroke="#345f4e" stroke-width="2.6" opacity=".75"><use href="#side"/><use href="#side" transform="rotate(180 80 90)"/></g>
+    <path stroke="#b4432b" stroke-width="4" d="M77 109Q68 137 80 147Q94 129 82 109"/>
+    <path fill="#d65734" stroke="#a93625" stroke-width="2" d="M78 150Q70 164 61 197L73 202L79 183L79 204Q93 203 102 197Q92 177 84 151Z"/>
+    <path stroke="#f69b57" stroke-width="2.5" d="M79 157L70 193M84 165L88 198"/>
+    <g fill="#eaa64a" stroke="#973721" stroke-width="2"><circle cx="81" cy="146" r="7"/><rect x="73" y="151" width="16" height="6" rx="2"/></g>
+  </g>
+</svg>

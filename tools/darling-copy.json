@@ -1,0 +1,209 @@
+[
+  {
+    "suffix": "",
+    "lang": "en",
+    "name": "English",
+    "club": "./",
+    "heading": "Little ancestor or darling?",
+    "intro": "Six times in Dream of the Red Chamber, someone calls Baoyu “little ancestor.” What would you say in English?",
+    "meta": "One nickname, four English translations. Read all six uses of 小祖宗 in Bunko’s Chinese text, with English and Japanese alongside.",
+    "book": "Dream of the Red Chamber",
+    "tag": "A translator’s game",
+    "guess": "Pick a phrase. Then see what Bunko’s AI translation chose.",
+    "agree": "Same choice",
+    "different": "Bunko’s choice",
+    "next": "Next scene",
+    "again": "Play again",
+    "all": "Read all six",
+    "h2": "One nickname in six scenes",
+    "pick": "Which wording fits?",
+    "sequence": "Scene",
+    "sources": "Open the edition on GitHub",
+    "note": "Say “little ancestor” aloud. Now imagine you’re the one who’ll get the blame if Baoyu ignores you. Does it sound different?",
+    "alert": "The last three passages give away a detail about the jade.",
+    "note2": "We searched all 120 chapters in our Bunko edition for the exact characters 小祖宗. These six excerpts keep the source spelling. The English and Japanese come from the book’s AI translations. Other editions may differ.",
+    "web": "Open the free book",
+    "how": "Choose a chapter in the contents. In chapter 52, look for the cloak and the striking clock.",
+    "store": "Read on the train",
+    "benefit": "Download the book in our paid Bunko app before you set out. Read offline with pinyin and translations.",
+    "prices": [
+      "US$0.99",
+      "US$0.99"
+    ],
+    "priceDate": "US prices checked January 2, 2027. Your store shows the local price.",
+    "home": "Pocket Book Club",
+    "more": "Two endings to one game of Go",
+    "choice": "You chose",
+    "list": [
+      [
+        "Li Gui",
+        "Baoyu offers to treat him tomorrow. All Li Gui wants is for the boy to listen, just once.",
+        "The English keeps the joke about rank. A grown man is calling a boy his ancestor."
+      ],
+      [
+        "Qingwen",
+        "She’s ill and still mending Baoyu’s cloak. He brings her a wrap, then a cushion. She’d like him to go to bed.",
+        "Try reading “dear” through clenched teeth. Baoyu keeps interrupting the work he’s worried will tire her out."
+      ],
+      [
+        "Xiren",
+        "Baoyu has one night to study. He’s busy working out when everyone else should go to sleep.",
+        "She gives him an extra grand title and sends him straight back to his books."
+      ],
+      [
+        "Xiren",
+        "The jade has gone missing. Xiren has just realised nobody is joking.",
+        "She appeals to Heaven and the Bodhisattva before she even gets to Baoyu."
+      ],
+      [
+        "Xiren and the others",
+        "Baoyu can do without the jade, he says. The people who look after him will have to explain.",
+        "The English matches Qingwen’s plea at the sewing table. This time there are tears."
+      ],
+      [
+        "Sheyue",
+        "They’ve looked under every stone. Baoyu smiles. Sheyue just wants to know where he lost it.",
+        "Which word would you stress here, “troublesome” or “darling”? The Japanese has both 困った and the respectful 様."
+      ]
+    ],
+    "buy": "Offline app · prices"
+  },
+  {
+    "suffix": "-zh",
+    "lang": "zh-Hant",
+    "name": "繁體",
+    "club": "zh.html",
+    "heading": "「小祖宗」怎麼譯？",
+    "intro": "《紅樓夢》裡這六聲，叫的都是寶玉。哪一聲前面，你最想替說話的人加個「唉」？",
+    "meta": "《紅樓夢》六聲「小祖宗」，Bunko 有四種英譯。讀一段選一個，再看中文原句和英、日對照。",
+    "book": "紅樓夢",
+    "tag": "譯者換你當",
+    "guess": "先選你的譯法，再揭曉 Bunko 的 AI 譯文。",
+    "agree": "你也這樣譯",
+    "different": "書裡的譯法",
+    "next": "下一聲",
+    "again": "再玩一次",
+    "all": "一次讀完六段",
+    "h2": "同一聲，六個場面",
+    "pick": "你會怎麼叫他？",
+    "sequence": "場面",
+    "sources": "在 GitHub 查看這一版",
+    "note": "唸一遍「小祖宗」。先想想寶玉要是不聽，挨罵的會是誰，再唸一遍。哪個字重了？",
+    "alert": "最後三段會讀到寶玉丟了玉的情節。",
+    "note2": "在 Bunko 這一版的 120 回中文正文逐字找「小祖宗」，共六處。引文保留原字，英、日文摘自這一版的 AI 譯文。版本不同，字句也會有出入。",
+    "web": "免費讀《紅樓夢》",
+    "how": "打開目錄選回目。第五十二回，從晴雯補裘讀到自鳴鐘響。",
+    "store": "帶上車慢慢讀",
+    "benefit": "在我們的 Bunko 付費版先把書下載好。離線也能看原文、拼音和譯文。",
+    "prices": [
+      "HK$8 · NT$30",
+      "HK$8 · NT$33"
+    ],
+    "priceDate": "2027 年 1 月 2 日查價。售價以當地商店為準。",
+    "home": "口袋讀書會",
+    "more": "同一盤棋，兩種收筆",
+    "choice": "你選了",
+    "list": [
+      [
+        "李貴",
+        "寶玉笑說明天請客。李貴哪敢讓他請，肯聽他一兩句就好了。",
+        "直譯反而好玩。這麼大個人，還得管眼前這孩子叫祖宗。"
+      ],
+      [
+        "晴雯",
+        "晴雯病著，還在替寶玉補裘。寶玉一會兒給她披斗篷，一會兒又拿靠枕。她只想求他快睡。",
+        "把 dear 咬重一點試試。越是怕她累，就越是來打岔。"
+      ],
+      [
+        "襲人",
+        "只剩一夜可以念書，寶玉還在替大夥兒安排誰先睡。",
+        "稱呼叫得越鄭重，後半句越像一句「你管好自己吧」。"
+      ],
+      [
+        "襲人",
+        "玉找不著了。襲人這才發現，大家真的沒在開玩笑。",
+        "先叫皇天，又叫菩薩，最後才輪到寶玉。"
+      ],
+      [
+        "襲人等",
+        "寶玉說不要這塊玉也罷。可真要追究起來，得交代的是身邊這群人。",
+        "跟晴雯補裘那晚用的是同一句英文。這次喊著喊著就哭了。"
+      ],
+      [
+        "麝月",
+        "石頭底下都找遍了。寶玉只顧傻笑，麝月想問清楚他到底在哪兒弄丟的。",
+        "你會重讀 troublesome 還是 darling？日文把「困った」和敬稱「様」放在一起。"
+      ]
+    ],
+    "buy": "離線讀 · 看售價"
+  },
+  {
+    "suffix": "-hans",
+    "lang": "zh-Hans",
+    "name": "简体",
+    "club": "hans.html",
+    "heading": "“小祖宗”怎么译？",
+    "intro": "《红楼梦》里这六声，叫的都是宝玉。哪一声最让你想在前面加个“唉”？",
+    "meta": "《红楼梦》六声「小祖宗」，Bunko 有四种英译。读一段选一个，再看中文原句和英、日对照。",
+    "book": "红楼梦",
+    "tag": "你来当译者",
+    "guess": "先选你的译法，再揭晓 Bunko 的 AI 译文。",
+    "agree": "你也这样译",
+    "different": "书里的译法",
+    "next": "下一声",
+    "again": "再玩一次",
+    "all": "一次读完六段",
+    "h2": "同一声，六个场面",
+    "pick": "你会怎么叫他？",
+    "sequence": "场面",
+    "sources": "在 GitHub 查看这一版",
+    "note": "念一遍“小祖宗”。先想想宝玉要是不听，挨骂的会是谁，再念一遍。哪个字读重了？",
+    "alert": "最后三段会读到宝玉丢了玉的情节。",
+    "note2": "在 Bunko 这一版的 120 回中文正文里逐字查找“小祖宗”，一共六处。引文保留原字。英、日文摘自这一版的 AI 译文。版本不同，字句也会有出入。",
+    "web": "免费读《红楼梦》",
+    "how": "打开目录选回目。第五十二回，从晴雯补裘读到自鸣钟响。",
+    "store": "路上慢慢读",
+    "benefit": "先在我们的 Bunko 付费版里下载全书，坐车时离线读原文、拼音和译文。",
+    "prices": [
+      "HK$8 · NT$30",
+      "HK$8 · NT$33"
+    ],
+    "priceDate": "2027 年 1 月 2 日查询。售价与供应地区以当地商店为准。",
+    "home": "口袋读书会",
+    "more": "同一盘棋，两种收笔",
+    "choice": "你选了",
+    "list": [
+      [
+        "李贵",
+        "宝玉笑说明天请客。李贵哪敢让他请，肯听他一两句就好了。",
+        "直译反而好玩。这么大个人，还得管眼前这孩子叫祖宗。"
+      ],
+      [
+        "晴雯",
+        "晴雯病着，还在替宝玉补裘。宝玉一会儿给她披斗篷，一会儿又拿靠枕。她只想求他快睡。",
+        "把 dear 咬重一点试试。越是怕她累，就越是来打岔。"
+      ],
+      [
+        "袭人",
+        "只剩一夜可以读书，宝玉还忙着给大家安排谁先睡。",
+        "称呼叫得越郑重，后半句越像一句“你管好自己吧”。"
+      ],
+      [
+        "袭人",
+        "玉找不着了。袭人这才发现，大家真的没在开玩笑。",
+        "先叫皇天，又叫菩萨，最后才轮到宝玉。"
+      ],
+      [
+        "袭人等",
+        "宝玉说不要这块玉也罢。可真要追究起来，得交代的是身边这群人。",
+        "跟晴雯补裘那晚用的是同一句英文。这次喊着喊着就哭了。"
+      ],
+      [
+        "麝月",
+        "石头底下都找遍了。宝玉只顾傻笑，麝月想问清楚他到底在哪儿弄丢的。",
+        "你会重读 troublesome 还是 darling？日语译文把「困った」和敬称「様」放在了一起。"
+      ]
+    ],
+    "buy": "离线读 · 看售价"
+  }
+]
