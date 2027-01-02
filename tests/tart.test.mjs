@@ -64,6 +64,29 @@ for (const [locale, suffix, choose, show, present, price, choices, question] of 
     assert.ok(shelf.startsWith('<a href="/yum-cha/' + slug + '.html">'));
   });
 
+  test(locale + ' free single and optional paid collection only after opening the solution', () => {
+    const en = locale === 'en';
+    const [opener,reveal] = page.split('<details id="answer">');
+    const [tip,bonus] = reveal.split('<details id="bonus"');
+    assert.doesNotMatch(opener + bonus, /aya\.lazying\.art|09-duo-share/);
+    const item = tip.split('<aside class="halves"')[1].split('</aside>')[0];
+    const folder = en ? 'en' : 'original';
+    const preview = en ? 'half-en.png' : 'half-zh.png';
+    assert.match(item, en ? /free GIF/ : /免費|免费/);
+    assert.match(item, /16 [^<]*US\$1 /);
+    assert.deepEqual([...item.matchAll(/href="([^"]+)"/g)].map(m=>m[1]), [
+      'https://aya.lazying.art/media/vol-03/' + folder + '/09-duo-share.gif',
+      'https://aya.lazying.art/pack/vol-03'
+    ]);
+    assert.equal(item.match(/rel="noopener noreferrer"/g).length, 2);
+    assert.ok(item.includes('src="' + preview + '"'));
+    const poster = file(dir + preview);
+    assert.deepEqual([poster.readUInt32BE(16),poster.readUInt32BE(20)],[240,240]);
+    const digest = en ? 'f8b75fd2158d77ffef010fe942f239947ae40223d2ec772e562356b53f4c56a7'
+                      : 'fbf9460125444bdbd1c4e4c460139092b102dd373293585c25254515ef9d373e';
+    assert.equal(createHash('sha256').update(poster).digest('hex'), digest);
+  });
+
   test(locale + ' original note screenshots and distinct share card', () => {
     assert.ok(page.includes('property="og:image" content="' + url + '.png"'));
     for (const [name, sha] of [['-choices',choices],['-question',question],['',null]]) {
