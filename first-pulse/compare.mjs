@@ -1,3 +1,5 @@
+import { strum } from './strings.mjs';
+
 // In standard tuning, 002210 adds just one open string to x02210.
 const open = [40, 45, 50, 55, 59, 64];
 const frets = [0, 0, 2, 2, 1, 0];
@@ -11,26 +13,7 @@ export function notes(lowE, alone, octave) {
 // Sum short, decaying plucked-string harmonics. Leave the five shared
 // strings identical, down to the timing of their individual attacks.
 export function voice(lowE, alone, octave, rate) {
-  const out = new Float32Array(Math.round(2.16 * rate));
-  const gap = Math.round(.036 * rate);
-  for (const [i, note] of notes(lowE, alone, octave).entries()) {
-    const hz = 440 * 2 ** ((note - 69) / 12);
-    const begin = (i + (lowE || alone ? 0 : 1)) * gap;
-    const gain = alone ? .34 : .128;
-    for (let partial = 1; partial <= 11 && partial * hz < rate / 2; partial++) {
-      const omega = 2 * Math.PI * hz * partial / rate;
-      let amp = gain * Math.sin(partial * .69) / partial ** 1.32;
-      const decay = Math.exp(-(1.76 + .81 * partial) / rate);
-      for (let j = begin; j < out.length; j++) {
-        out[j] += amp * Math.sin((j - begin) * omega);
-        amp *= decay;
-      }
-    }
-  }
-  for (let j = 0; j < out.length; j++) {
-    out[j] *= Math.min(1, j / (.004 * rate), (out.length - 1 - j) / (.18 * rate));
-  }
-  return out;
+  return strum(notes(lowE, alone, octave), rate, alone ? .34 : .128, lowE || alone ? 0 : 1);
 }
 
 export function bindBass(root, Context) {

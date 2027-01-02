@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two fingers or three? · Guitar ear test · Musia</title>
+  <meta name="description" content="Five strings sound exactly the same. Play two chords, then listen to the one string that changes from E minor to E major. A free guitar ear test from Musia.">
+  <link rel="canonical" href="https://lazying.art/first-pulse/one.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/one.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/one-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/one-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/one.html">
+  <meta property="og:url" content="https://lazying.art/first-pulse/one.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Two fingers or three? · Guitar ear test">
+  <meta property="og:description" content="Five strings sound exactly the same. Play two chords, then listen to the one string that changes from E minor to E major. A free guitar ear test from Musia.">
+  <meta property="og:image" content="https://lazying.art/first-pulse/one-preview.png">
+  <meta property="og:image:alt" content="Two chord diagrams marked A and B, each with a question mark on the G string.">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="one.css">
+  <script type="module" src="one.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="29" height="29" alt="">Musia</a>
+  <nav aria-label="Language"><a href="one.html" lang="en" hreflang="en" aria-current="page" target="_blank" rel="noopener noreferrer">EN</a><a href="one-zh.html" lang="zh-Hant" hreflang="zh-Hant" target="_blank" rel="noopener noreferrer">繁</a><a href="one-hans.html" lang="zh-Hans" hreflang="zh-Hans" target="_blank" rel="noopener noreferrer">简</a></nav>
+</header>
+<main>
+  <article id="quiz" aria-labelledby="pitch">
+    <div class="overline">Guitar · Ear training</div>
+    <h1 id="pitch">Two fingers or three?</h1>
+    <p class="intro">All six strings ring. Can you hear which chord adds the index finger?</p>
+    <div class="grid">
+        <button type="button" class="chord" data-play="A" disabled>
+          <span class="badge"><span aria-hidden="true">▶</span> Play A <b class="name"></b></span>
+          <svg viewBox="0 0 160 93" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" fill="none">
+              <path d="M15 24h130" stroke-width="5"/><path d="M15 56h130M15 88h130" stroke-width="1.1"/>
+              <path d="M15 24v64" stroke-width="3.2"/><path d="M41 24v64" stroke-width="2.7"/><path d="M67 24v64" stroke-width="2.3"/><path d="M93 24v64" stroke-width="1.8"/><path d="M119 24v64" stroke-width="1.5"/><path d="M145 24v64" stroke-width="1.1"/>
+              <circle cx="15" cy="11" r="5"/><circle cx="119" cy="11" r="5"/><circle cx="145" cy="11" r="5"/>
+              <circle class="open" cx="93" cy="11" r="5"/>
+            </g>
+            <g fill="currentColor"><circle cx="41" cy="72" r="10"/><circle cx="67" cy="72" r="10"/></g>
+            <g class="spot"><circle cx="93" cy="40" r="11"/><text x="93" y="46" text-anchor="middle">?</text></g>
+          </svg>
+        </button>
+        <button type="button" class="chord" data-play="B" disabled>
+          <span class="badge"><span aria-hidden="true">▶</span> Play B <b class="name"></b></span>
+          <svg viewBox="0 0 160 93" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" fill="none">
+              <path d="M15 24h130" stroke-width="5"/><path d="M15 56h130M15 88h130" stroke-width="1.1"/>
+              <path d="M15 24v64" stroke-width="3.2"/><path d="M41 24v64" stroke-width="2.7"/><path d="M67 24v64" stroke-width="2.3"/><path d="M93 24v64" stroke-width="1.8"/><path d="M119 24v64" stroke-width="1.5"/><path d="M145 24v64" stroke-width="1.1"/>
+              <circle cx="15" cy="11" r="5"/><circle cx="119" cy="11" r="5"/><circle cx="145" cy="11" r="5"/>
+              <circle class="open" cx="93" cy="11" r="5"/>
+            </g>
+            <g fill="currentColor"><circle cx="41" cy="72" r="10"/><circle cx="67" cy="72" r="10"/></g>
+            <g class="spot"><circle cx="93" cy="40" r="11"/><text x="93" y="46" text-anchor="middle">?</text></g>
+          </svg>
+        </button>
+    </div>
+    <label class="solo"><input type="checkbox" id="solo" disabled> Just the third string</label>
+    <div class="feedback">
+      <p role="status" aria-live="polite" aria-atomic="true"
+        data-question="Which chord uses three fingers?" data-other="Now listen to {other}." data-silent="No sound? Try the two shapes on a guitar."
+        data-correct="Yes! {answer} is E major. Hear the G rise to G♯?" data-retry="It’s {answer}, E major. Try the third string on its own.">Tap A and B in either order.</p>
+      <div class="grid" id="choices" hidden>
+        <button type="button" data-answer="A" disabled>Pick A</button>
+        <button type="button" data-answer="B" disabled>Pick B</button>
+      </div>
+      <button type="button" id="again" hidden>Shuffle and try again ↻</button>
+    </div>
+    <small>Synthesised strums · No microphone</small>
+    <noscript><p>Try the shapes below with a guitar. Turn on JavaScript to hear them here.</p></noscript>
+    <section id="shapes">
+      <h2>Five strings stay the same.</h2>
+      <div class="chord-map">
+        <span>Thick → thin</span><code>E A D G B e</code>
+        <b>Em</b><code>0 2 2 <strong>0</strong> 0 0</code>
+        <b>E</b><code>0 2 2 <strong>1</strong> 0 0</code>
+      </div>
+      <small>0 means open. Numbers show frets.</small>
+      <p>Put your middle and ring fingers on the A and D strings at fret 2. Strum Em. Now press the third string at fret 1 with your index finger. Strum all six again.</p>
+      <p>The open G rises half a step to G♯. That single note turns E minor into E major.</p>
+    </section>
+  </article>
+  <section id="apps" aria-labelledby="lesson">
+    <div class="overline">Musia · macOS 14+ · Android</div>
+    <h2 id="lesson">Can you change on the beat?</h2>
+    <p>In Musia for Mac, loop the four seconds from 0:06 to 0:10 in First Pulse. Count “three, four” on Em. Land on Am on “one”.</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store ↗<b>US$2.99</b></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer">Google Play ↗<b>US$2.99</b></a>
+    </div>
+    <small>US prices checked 2 Jan 2027. Pay once per platform. Local store prices apply. Streaming needs internet access.</small>
+    <p class="detail">This ear test lives on the web. Musia gives you chord diagrams, adjustable loops and Tap mode for timing. It doesn’t grade your guitar playing.</p>
+    <a class="appshot" href="musia-mac.png" target="_blank" rel="noopener noreferrer"><img src="musia-mac.png" loading="lazy" width="1280" height="800" alt="Musia on Mac showing the Em chord, the next Am chord, and the loop controls at six seconds."></a>
+    <a class="drill" href="./" target="_blank" rel="noopener noreferrer">Try the free Em → Am drill →</a>
+  </section>
+</main>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">Musia · LazyingArt ↗</a></footer>
+</body>
+</html>

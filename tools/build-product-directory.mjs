@@ -292,6 +292,7 @@ const exercises = [
   'first-pulse/', 'first-pulse/zh.html', 'first-pulse/hans.html',
   'first-pulse/ring.html', 'first-pulse/ring-zh.html', 'first-pulse/ring-hans.html',
   'first-pulse/duet.html', 'first-pulse/duet-zh.html', 'first-pulse/duet-hans.html',
+  'first-pulse/one.html', 'first-pulse/one-zh.html', 'first-pulse/one-hans.html',
   'spin/light.html', 'spin/light-zh.html', 'spin/light-hans.html',
   'spin/', 'spin/zh.html', 'try/zh.html', 'try/hans.html',
 ].map(path => new URL(path, 'https://lazying.art/').href);

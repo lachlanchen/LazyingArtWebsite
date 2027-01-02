@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>两根手指，还是三根？ · 吉他听力小测验 · Musia</title>
+  <meta name="description" content="六根弦里，五根的音完全一样。试听两个和弦，再单独听第三弦，找出 Em 和 E 差在哪儿。Musia 免费吉他练习。">
+  <link rel="canonical" href="https://lazying.art/first-pulse/one-hans.html">
+  <link rel="alternate" hreflang="en" href="https://lazying.art/first-pulse/one.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://lazying.art/first-pulse/one-zh.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lazying.art/first-pulse/one-hans.html">
+  <link rel="alternate" hreflang="x-default" href="https://lazying.art/first-pulse/one.html">
+  <meta property="og:url" content="https://lazying.art/first-pulse/one-hans.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="两根手指，还是三根？ · 吉他听力小测验">
+  <meta property="og:description" content="六根弦里，五根的音完全一样。试听两个和弦，再单独听第三弦，找出 Em 和 E 差在哪儿。Musia 免费吉他练习。">
+  <meta property="og:image" content="https://lazying.art/first-pulse/one-preview.png">
+  <meta property="og:image:alt" content="两个吉他和弦图，第三弦各有一个问号。">
+  <link rel="icon" href="../logos/apps/musia.png?v=ribbon-20261006">
+  <link rel="stylesheet" href="one.css">
+  <script type="module" src="one.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../#musia-download-title" target="_blank" rel="noopener noreferrer"><img src="../logos/apps/musia.png?v=ribbon-20261006" width="29" height="29" alt="">Musia</a>
+  <nav aria-label="语言"><a href="one.html" lang="en" hreflang="en" target="_blank" rel="noopener noreferrer">EN</a><a href="one-zh.html" lang="zh-Hant" hreflang="zh-Hant" target="_blank" rel="noopener noreferrer">繁</a><a href="one-hans.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="page" target="_blank" rel="noopener noreferrer">简</a></nav>
+</header>
+<main>
+  <article id="quiz" aria-labelledby="pitch">
+    <div class="overline">吉他 · 练耳</div>
+    <h1 id="pitch">两根手指，还是三根？</h1>
+    <p class="intro">六根弦都扫。哪一次多用食指按了一根弦？</p>
+    <div class="grid">
+        <button type="button" class="chord" data-play="A" disabled>
+          <span class="badge"><span aria-hidden="true">▶</span> 听 A <b class="name"></b></span>
+          <svg viewBox="0 0 160 93" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" fill="none">
+              <path d="M15 24h130" stroke-width="5"/><path d="M15 56h130M15 88h130" stroke-width="1.1"/>
+              <path d="M15 24v64" stroke-width="3.2"/><path d="M41 24v64" stroke-width="2.7"/><path d="M67 24v64" stroke-width="2.3"/><path d="M93 24v64" stroke-width="1.8"/><path d="M119 24v64" stroke-width="1.5"/><path d="M145 24v64" stroke-width="1.1"/>
+              <circle cx="15" cy="11" r="5"/><circle cx="119" cy="11" r="5"/><circle cx="145" cy="11" r="5"/>
+              <circle class="open" cx="93" cy="11" r="5"/>
+            </g>
+            <g fill="currentColor"><circle cx="41" cy="72" r="10"/><circle cx="67" cy="72" r="10"/></g>
+            <g class="spot"><circle cx="93" cy="40" r="11"/><text x="93" y="46" text-anchor="middle">?</text></g>
+          </svg>
+        </button>
+        <button type="button" class="chord" data-play="B" disabled>
+          <span class="badge"><span aria-hidden="true">▶</span> 听 B <b class="name"></b></span>
+          <svg viewBox="0 0 160 93" aria-hidden="true" focusable="false">
+            <g stroke="currentColor" fill="none">
+              <path d="M15 24h130" stroke-width="5"/><path d="M15 56h130M15 88h130" stroke-width="1.1"/>
+              <path d="M15 24v64" stroke-width="3.2"/><path d="M41 24v64" stroke-width="2.7"/><path d="M67 24v64" stroke-width="2.3"/><path d="M93 24v64" stroke-width="1.8"/><path d="M119 24v64" stroke-width="1.5"/><path d="M145 24v64" stroke-width="1.1"/>
+              <circle cx="15" cy="11" r="5"/><circle cx="119" cy="11" r="5"/><circle cx="145" cy="11" r="5"/>
+              <circle class="open" cx="93" cy="11" r="5"/>
+            </g>
+            <g fill="currentColor"><circle cx="41" cy="72" r="10"/><circle cx="67" cy="72" r="10"/></g>
+            <g class="spot"><circle cx="93" cy="40" r="11"/><text x="93" y="46" text-anchor="middle">?</text></g>
+          </svg>
+        </button>
+    </div>
+    <label class="solo"><input type="checkbox" id="solo" disabled> 只听第三弦</label>
+    <div class="feedback">
+      <p role="status" aria-live="polite" aria-atomic="true"
+        data-question="哪个和弦用了三根手指？" data-other="再听听 {other}。" data-silent="没有声音？拿吉他试试下面两个指法。"
+        data-correct="听对了！{answer} 是 E 大三和弦，G 升到 G♯。" data-retry="是 {answer}，E 大三和弦。试试只听第三弦。">A 和 B 各听一次，顺序随你。</p>
+      <div class="grid" id="choices" hidden>
+        <button type="button" data-answer="A" disabled>我选 A</button>
+        <button type="button" data-answer="B" disabled>我选 B</button>
+      </div>
+      <button type="button" id="again" hidden>重新洗牌 ↻</button>
+    </div>
+    <small>合成扫弦声 · 不用麦克风</small>
+    <noscript><p>拿吉他试试这两个指法。开启 JavaScript 就能试听。</p></noscript>
+    <section id="shapes">
+      <h2>另五根弦，音都没变。</h2>
+      <div class="chord-map">
+        <span>由粗到细</span><code>E A D G B e</code>
+        <b>Em</b><code>0 2 2 <strong>0</strong> 0 0</code>
+        <b>E</b><code>0 2 2 <strong>1</strong> 0 0</code>
+      </div>
+      <small>0 是空弦，数字是品位。</small>
+      <p>中指和无名指分别按住第五弦、第四弦的第二品，扫一下 Em。手别移开，用食指按住第三弦第一品，六根弦再扫一次。</p>
+      <p>空弦的 G 升了半音，变成 G♯。就这一个音，让 E 小三和弦变成 E 大三和弦。</p>
+    </section>
+  </article>
+  <section id="apps" aria-labelledby="lesson">
+    <div class="overline">Musia · macOS 14+ · Android</div>
+    <h2 id="lesson">换和弦时，跟得上拍子吗？</h2>
+    <p>用 Mac 版 Musia 练习 First Pulse，把 0:06 到 0:10 这四秒设成循环。按着 Em 数“三、四”，数到“一”就换成 Am。</p>
+    <div class="stores">
+      <a href="https://apps.apple.com/app/id6816265930?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store ↗<b>SG · S$3.98</b></a>
+      <a href="https://play.google.com/store/apps/details?id=art.lazying.musia" target="_blank" rel="noopener noreferrer">Google Play ↗<b>SG · S$3.99</b></a>
+    </div>
+    <small>新加坡价格查于 2027 年 1 月 2 日。各平台单独买断，以当地商店为准。在线播放歌曲需要网络。</small>
+    <p class="detail">这个听力小测验只在网页上玩。Musia 里有和弦指法图、可调整的循环和 Tap 节奏练习。它不会给你的吉他演奏打分。</p>
+    <a class="appshot" href="musia-mac.png" target="_blank" rel="noopener noreferrer"><img src="musia-mac.png" loading="lazy" width="1280" height="800" alt="Mac 版 Musia 停在第六秒，显示 Em 和弦、下一个和弦 Am 和循环按钮。"></a>
+    <a class="drill" href="hans.html" target="_blank" rel="noopener noreferrer">免费试练 Em → Am →</a>
+  </section>
+</main>
+<footer><a href="../products/#musia-app" target="_blank" rel="noopener noreferrer">Musia · LazyingArt ↗</a></footer>
+</body>
+</html>

@@ -202,6 +202,7 @@ const ring = {
       "Hold D at fret 2 and B at fret 1 together. Add your ring finger on A at fret 3 for C. In standard tuning it’s <code>x32010</code>, thick to thin. Skip the thick E. Pick the other five strings one at a time."
     ],
     follow: "Next exercise · Switch Em to Am →",
+    earLink: "Can you hear one more finger? Try Em and E →",
     mainLink: "Does your G string go quiet in C? Hear why →",
     buy: "Look up a chord shape, slow down a phrase and loop the change. Tap mode checks your timing. You listen for muted strings yourself."
   },
@@ -229,6 +230,7 @@ const ring = {
       "中指和食指一起按好，再用無名指按 A 弦第 3 格，C 和弦就按好了。標準調弦下，從粗到細是 <code>x32010</code>。略過最粗的 E 弦，其他五條弦逐條撥一次。"
     ],
     follow: "下一題 · 怎麼從 Em 換到 Am？ →",
+    earLink: "多按一條弦，聽得出來嗎？試試 Em 和 E →",
     mainLink: "按 C 和弦，G 弦卻沒聲了？來聽聽 →",
     buy: "在 Musia 裡看和弦指法，放慢速度，反覆練換和弦的那一小段。Tap 模式只看點按的時間，哪條弦沒響要自己聽。"
   },
@@ -256,6 +258,7 @@ const ring = {
       "中指和食指一起按好，再用无名指按 A 弦第 3 品，C 和弦就按好了。标准调弦下，从粗到细是 <code>x32010</code>。跳过最粗的 E 弦，剩下五根弦逐根拨一遍。"
     ],
     follow: "下一题 · 怎么从 Em 换到 Am？ →",
+    earLink: "多按一根弦，听得出来吗？试试 Em 和 E →",
     mainLink: "按 C 和弦时 G 弦不响？来听听 →",
     buy: "在 Musia 里查和弦指法，放慢速度，反复练换和弦的那一小段。Tap 模式只看点按的时间，哪根弦没响要自己听。"
   }
@@ -370,6 +373,7 @@ function lesson(e) {
   </section>
 </main>
 ${ear(e)}
+<aside><a class="more-drill" href="${ring[e.lang].file.replace('ring', 'one')}">${ring[e.lang].earLink}</a></aside>
 <aside><a class="more-drill" href="${ring[e.lang].file}">${ring[e.lang].mainLink}</a></aside>`;
 }
 
