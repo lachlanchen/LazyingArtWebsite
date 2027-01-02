@@ -79,6 +79,9 @@ strong { background:var(--accent); border-radius:.15rem; box-shadow:0 0 0 .13rem
 .appshot img { width:100%; display:block; height:auto; border-radius:.8rem; }
 .detail { font-size:.95rem; }
 .drill { min-height:3rem; justify-content:center; font-weight:700; }
+.string-check { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--fine); text-align:center; }
+.string-check p { text-wrap:balance; }
+.string-check a { display:inline-flex; align-items:center; min-height:2.75rem; padding:.5rem 0; font-weight:650; text-wrap:balance; }
 footer { text-align:center; padding:1.5rem 0; border-top:1px solid var(--fine); }
 @media (max-width:52rem) {
   body { max-width:35rem; }
