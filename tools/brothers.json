@@ -1,0 +1,158 @@
+[
+  {
+    "buy": "Offline app",
+    "lang": "en",
+    "label": "English",
+    "suffix": "",
+    "home": "index.html",
+    "title": "Two brothers, four blanks",
+    "title1": "Why isn’t he sweating?",
+    "intro": "The emperor asks two brothers why only one of them is sweating. The older one goes first.",
+    "book": "A New Account of Tales of the World",
+    "chapter": "Witty replies",
+    "roles": [
+      "Zhong Yu",
+      "Zhong Hui"
+    ],
+    "first": "“I’m so scared I’m dripping with sweat.”",
+    "prompt": "His brother is just as scared. Finish his reply.",
+    "fill": "Four missing characters",
+    "taps": [
+      "Read the punchline",
+      "See the other excuse"
+    ],
+    "punch": "“Even my sweat was too scared to come out.”",
+    "title2": "Dad’s awake.",
+    "second": "The two boys sneak a sip of their father’s medicinal wine. He’s pretending to sleep. One bows before drinking. His brother skips the bow.",
+    "respect": "“Wine is part of the ritual. How could I skip the bow?”",
+    "ask": "What could his brother possibly say?",
+    "reply": "“Stealing the wine was bad manners to begin with. That’s why I didn’t bow.”",
+    "note": "Two free retellings. The short lines in classical Chinese are from the book.",
+    "full": "Read both stories for free",
+    "fulltip": "Open the fourth entry, 言語第二. Stories 11 and 12 are neighbors.",
+    "sell": "Take the book on the train",
+    "pitch": "We make Bunko. Download the book and a dictionary on Wi-Fi. Read offline and hold a word to look it up.",
+    "amounts": [
+      "US$0.99",
+      "US$0.99"
+    ],
+    "detail": "Paid app. Ordinary reading needs no subscription or account. US prices checked January 2, 2027. Your store sets the local price.",
+    "show": "Where to tap in the app",
+    "captions": [
+      "On the book page, tap “Download for offline”.",
+      "Pick a language to read first. Here, English is above Chinese and Japanese."
+    ],
+    "alt": [
+      "Bunko on iPhone. Sanshirō with the Download for offline button below the reading companion.",
+      "Bunko on iPhone. Short aligned passages with pinyin and Japanese readings."
+    ],
+    "credit": "App Store screenshots of Sanshirō. Books vary in language support. AI translations and pronunciation guides can be wrong.",
+    "another": "More book riddles",
+    "more": "A game of Go in two books",
+    "switcher": "Language"
+  },
+  {
+    "buy": "離線版售價",
+    "lang": "zh-Hant",
+    "label": "繁體",
+    "suffix": "-zh",
+    "home": "zh.html",
+    "title": "兩兄弟的四字填空題",
+    "title1": "弟弟怎麼沒出汗？",
+    "intro": "魏文帝召見鍾家兩兄弟。哥哥滿頭大汗，弟弟臉上一滴也沒有。皇帝問，怎麼回事？",
+    "book": "《世說新語》",
+    "chapter": "言語第二",
+    "roles": [
+      "哥哥鍾毓",
+      "弟弟鍾會"
+    ],
+    "first": "「我好怕，嚇得汗直流。」",
+    "prompt": "弟弟也說自己很怕。換你接後面四個字。",
+    "fill": "空四個字",
+    "taps": [
+      "看弟弟的四個字",
+      "這回弟弟怎麼答？"
+    ],
+    "punch": "「我怕得連汗都不敢出來了。」",
+    "title2": "爸爸其實醒著。",
+    "second": "下一則還是這兩兄弟。他們趁爸爸午睡偷喝藥酒，哥哥先拜再喝，弟弟直接喝。爸爸裝睡，全看見了。",
+    "respect": "「喝酒要講禮數，哪敢不拜？」",
+    "ask": "爸爸轉過頭問弟弟，為什麼不拜？",
+    "reply": "「偷喝本來就沒禮貌，還拜什麼？」",
+    "note": "文言短句出自原書，白話是本頁改寫。",
+    "full": "免費讀這兩則原文",
+    "fulltip": "在目錄選第 4 項〈言語第二〉，第 11、12 則連在一起。",
+    "sell": "上車前，把整本《世說新語》帶走",
+    "pitch": "我們做的 Bunko 可以先下載整本書和字典。搭車沒訊號也能讀，想查一個字，按住它就好。",
+    "amounts": [
+      "NT$30 · HK$8",
+      "NT$33 · HK$8"
+    ],
+    "detail": "付費下載，一般閱讀不用訂閱或註冊。台港售價查於 2027 年 1 月 2 日，以當地商店為準。",
+    "show": "離線下載要點哪裡？",
+    "captions": [
+      "進入書本頁面，點「下載以離線閱讀」。",
+      "主文自己挑。這裡先放英文，下面對照中文和日文。"
+    ],
+    "alt": [
+      "Bunko 的《三四郎》書頁，閱讀助手下方是離線下載按鈕。",
+      "Bunko 的《三四郎》第一章，中文有拼音，日文有假名。"
+    ],
+    "credit": "App Store 截圖以《三四郎》為例。每本書提供的語言不同，AI 譯文與標音可能有誤。",
+    "another": "再猜一本書",
+    "more": "同一盤棋，兩個結尾",
+    "switcher": "頁面語言"
+  },
+  {
+    "buy": "离线版售价",
+    "lang": "zh-Hans",
+    "label": "简体",
+    "suffix": "-hans",
+    "home": "hans.html",
+    "title": "两兄弟的四字填空题",
+    "title1": "弟弟怎么没出汗？",
+    "intro": "魏文帝召见钟家两兄弟。哥哥满头大汗，弟弟脸上一滴也没有。皇帝问，怎么回事？",
+    "book": "《世说新语》",
+    "chapter": "言语第二",
+    "roles": [
+      "哥哥钟毓",
+      "弟弟钟会"
+    ],
+    "first": "「我好怕，吓得汗直流。」",
+    "prompt": "弟弟也说自己很怕。换你接后面四个字。",
+    "fill": "空四个字",
+    "taps": [
+      "看弟弟的四个字",
+      "这回弟弟怎么答？"
+    ],
+    "punch": "「我怕得连汗都不敢出来了。」",
+    "title2": "爸爸其实醒着。",
+    "second": "下一则还是这两兄弟。他们趁爸爸午睡偷喝药酒，哥哥先拜再喝，弟弟直接喝。爸爸装睡，全看见了。",
+    "respect": "「喝酒要讲礼数，哪敢不拜？」",
+    "ask": "爸爸转过头问弟弟，为什么不拜？",
+    "reply": "「偷喝本来就没礼貌，还拜什么？」",
+    "note": "文言短句出自原书，白话是本页改写。",
+    "full": "免费读这两则原文",
+    "fulltip": "在目录中选第 4 项〈言語第二〉，第 11、12 则连在一起。",
+    "sell": "上车前，把整本《世说新语》带走",
+    "pitch": "我们做的 Bunko 可以先下载整本书和词典。路上没信号也能读，想查一个字，按住它就好。",
+    "amounts": [
+      "US$0.99",
+      "US$0.99"
+    ],
+    "detail": "付费下载，普通阅读不需要订阅或注册。美国商店价格查于 2027 年 1 月 2 日，各地供应情况和售价以商店为准。",
+    "show": "离线下载要点哪里？",
+    "captions": [
+      "进入书本页面，点「下载以离线阅读」。",
+      "正文自己选。这里先放英文，下面对照中文和日文。"
+    ],
+    "alt": [
+      "Bunko 的《三四郎》书页，阅读助手下方是离线下载按钮。",
+      "Bunko 的《三四郎》第一章，中文有拼音，日文有假名。"
+    ],
+    "credit": "App Store 截图以《三四郎》为例。每本书提供的语言不同，AI 译文与标音可能有误。",
+    "another": "再猜一本书",
+    "more": "同一盘棋，两个结尾",
+    "switcher": "页面语言"
+  }
+]

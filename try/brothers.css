@@ -1,0 +1,75 @@
+* { box-sizing: border-box }
+:root {
+  --ink:#202c3e;
+  --indigo:#343779;
+  --salt:#f1f3fc;
+  --clay:#983d27;
+  --paper:#fffdf8;
+  --serif: Georgia,"Songti TC","Songti SC","Noto Serif CJK TC","Source Han Serif TC",serif;
+}
+body { margin:0; background:var(--paper); color:var(--ink); font:1.08rem/1.58 system-ui,sans-serif }
+h1:lang(en),h2:lang(en) { font-family:Georgia,"DejaVu Serif",serif }
+:lang(zh) { line-break:strict }
+header,main,footer { width:min(42rem,91%); margin-inline:auto }
+header,nav,.app,footer,.number { display:flex; align-items:center }
+header,footer { flex-wrap:wrap; justify-content:space-between; gap:0 .6rem; font-size:.95rem }
+header { padding:.55rem 0; border-bottom:1px solid #d2cad0 }
+nav { gap:.15em; margin-left:auto }
+a { color:var(--indigo); text-underline-offset:4px }
+header a { text-decoration:none; padding-block:.7em }
+nav a { padding-inline:.45em; font-size:.88rem }
+nav a[aria-current] { color:var(--ink); font-weight:700; text-decoration:underline }
+.app { font-weight:740; gap:.4rem }
+.app img { border-radius:7px }
+.app span { font-weight:550; font-size:.87rem }
+a:focus-visible,summary:focus-visible { outline:3px solid #b45712; outline-offset:4px; border-radius:4px }
+section { padding-top:clamp(1.5rem,4vw,2.65rem) }
+section+section { margin-top:2.5rem; border-top:1px solid #d2cad0 }
+.number { gap:.72rem; font-size:.86em; color:var(--clay); font-weight:650 }
+.number b { letter-spacing:.09em; background:var(--clay); color:white; padding:.12em .39em; border-radius:.12em }
+h1,h2 { font:700 clamp(1.8rem,7.1vw,2.53rem)/1.24 var(--serif); margin:.55em 0 .39em; text-wrap:balance }
+p { margin:.65em 0 1em }
+.line,.answer { padding:.94rem 1.15rem 1rem; border-radius:2px 15px 15px; background:#f9efdf; width:95% }
+.line b,.answer summary>span:first-child { font-size:.88em; color:var(--clay); font-weight:700 }
+q,.blank { font:700 clamp(1.32rem,5.5vw,1.86rem)/1.55 var(--serif); display:block; margin:.13em 0; quotes:none }
+q+span { font-size:.95em }
+.answer { background:var(--salt); color:var(--indigo); margin-left:auto; border-radius:15px 2px 15px 15px }
+.answer summary>span:first-child { display:block; color:inherit }
+summary { list-style:none; cursor:pointer }
+summary::-webkit-details-marker { display:none }
+summary b { display:inline-block; margin-top:.42rem; font-size:.95rem; text-decoration:underline; text-underline-offset:3px }
+summary b::after,.tour summary::after { content:" ＋" }
+details[open] summary b::after,.tour[open] summary::after { content:" −" }
+details[open] .blank { display:none }
+.reply { margin:.82rem 0 .25rem; padding-top:.65rem; border-top:1px dashed #a3aed4 }
+.source { margin:1.2rem 0 1.65rem }
+.source a { display:inline-block; font-weight:700; padding:.64rem 0 .2em }
+.source p { font-size:.91em; margin:0 }
+small { display:block; font-size:.84rem; color:#50556a }
+aside { padding:clamp(1.2rem,5vw,2.2rem); border:1px solid #cdcfe3; border-radius:17px; background:#f7f6ff; scroll-margin:1rem }
+aside h2 { font-size:clamp(1.44rem,5.1vw,2.02rem); margin-top:0 }
+.stores,.screens { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:.6rem }
+.stores a { text-align:center; text-decoration:none; color:white; padding:.65rem .17rem; border-radius:12px; background:var(--indigo); font-weight:670; font-size:clamp(.94rem,3.65vw,1.06rem) }
+.stores a:hover { background:#222551 }
+.stores span { display:block; font-size:.88em; font-weight:480 }
+.stores+small { margin:.73rem 0 .35rem }
+.tour summary { color:var(--indigo); font-size:.95em; font-weight:700; padding:.86em 0 }
+figure { display:flex; flex-direction:column; justify-content:space-between; margin:0; gap:.67rem }
+.tour img { width:min(100%,285px); height:auto; margin:auto auto 0; border-radius:.5rem; border:1px solid #dfdbe3 }
+figcaption { font-size:.9rem }
+.tour small { margin-top:1.1rem }
+footer { margin:1rem auto 3rem }
+footer a { padding:.7rem 0 }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media(max-width:34rem) {
+  body { font-size:1rem }
+  .screens { grid-template-columns:1fr; gap:1.4rem }
+  .line,.answer { padding:.8rem .97rem }
+  .app { font-size:.92rem }
+  nav a { font-size:.82rem }
+}
+@media(max-width:23rem) {
+  nav a { padding-inline:.28rem }
+  .line,.answer { width:98% }
+  .app span { font-size:.78rem }
+}

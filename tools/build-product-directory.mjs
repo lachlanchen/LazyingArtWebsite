@@ -266,6 +266,7 @@ const exercises = [
   'try/blind.html', 'try/blind-zh.html', 'try/blind-hans.html',
   'try/train.html', 'try/train-zh.html', 'try/train-hans.html',
   'try/leaf.html', 'try/leaf-zh.html', 'try/leaf-hans.html',
+  'try/brothers.html', 'try/brothers-zh.html', 'try/brothers-hans.html',
   'try/fish.html', 'try/fish-zh.html', 'try/fish-hans.html',
   'try/darling.html', 'try/darling-zh.html', 'try/darling-hans.html',
   'try/threshold.html', 'try/threshold-zh.html', 'try/threshold-hans.html',
